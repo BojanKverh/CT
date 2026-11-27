@@ -9,6 +9,16 @@ CWidget.setTabOrder(email, submit);
 
 Hidden and disabled controls keep their configured positions but are skipped by Tab. Disabling a parent disables input in its descendants while preserving their own enabled flags. Hiding a focused subtree clears focus and remembers its Tab position.
 
+## Mixing canvas and HTML controls
+
+CT keyboard navigation and clipboard handling leave external HTML controls in charge of their own input. Typing, navigation keys and shortcuts in an HTML editor are not forwarded to the logically focused CT widget. HTML buttons and links likewise retain their normal keyboard behavior. Copy, cut and paste in external controls do not modify the CT editor or its internal clipboard. Event routing accounts for Shadow DOM retargeting.
+
+DOM focus and CT widget focus are separate. CT may retain its current widget while the user interacts with HTML elsewhere on the page; that retained widget does not receive the external control's keyboard input.
+
+A focusable wrapper is also an external focus target. For example, if a canvas sits inside a `<div tabindex="0">` and the div itself has focus, CT ignores keyboard input from that wrapper. Focusing the wrapper is not equivalent to focusing the canvas.
+
+When returning focus programmatically, choose the intended CT widget with `setFocus()` and focus the canvas element with `canvas.focus()`. Make the canvas focusable, for example with `tabindex="0"`. Application shortcuts intended for the whole HTML page should be registered at the page level rather than relying on CT to intercept input owned by another control.
+
 ## Dialog lifetime
 
 `open()` opens a dialog with its current modality, initially non-modal. `exec()` sets modality and opens it. Both return immediately; use signals to receive results.
