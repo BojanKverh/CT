@@ -1477,10 +1477,7 @@ export class CApplication extends CObject {
 	}
 
 	#dispatchKeyEvent(type: CEventType, keyboardEvent: KeyboardEvent): void {
-        // Native DOM editors own all their keyboard input, including shortcuts and navigation.
-        // composedPath exposes editor targets inside shadow roots before event retargeting.
-        const path = keyboardEvent.composedPath?.() ?? [keyboardEvent.target];
-        if (path.some(target => this.#isDomEditor(target))) return;
+        if (this.#isExternalDomEvent(keyboardEvent)) return;
         if (this.#nativeEditor !== null && keyboardEvent.target === this.canvas() &&
             (keyboardEvent.isComposing || keyboardEvent.key === "Process" || keyboardEvent.key === "Dead")) return;
 		if (type === CEventType.KeyPress && keyboardEvent.key === "Escape" &&
@@ -1526,7 +1523,7 @@ export class CApplication extends CObject {
 			altGraph);
 
 		if (type === CEventType.KeyPress && (this.#dispatchShortcut(target, event)
-            || (!this.#isDomEditor(keyboardEvent.target) && this.#dispatchLabelMnemonic(target, event)))) {
+            || this.#dispatchLabelMnemonic(target, event))) {
 			keyboardEvent.preventDefault?.();
 			return;
 		}
@@ -1537,7 +1534,7 @@ export class CApplication extends CObject {
         if (type === CEventType.KeyPress && typeof ClipboardEvent !== "undefined" &&
             (event.ctrl() || event.meta()) && !event.alt() && !event.altGraph() &&
             (!event.shift() || key === "v") && ["c", "x", "v"].includes(key) &&
-            !this.#isDomEditor(keyboardEvent.target) && (key === "c" ? this.#clipboardEditor("copy") :
+            (key === "c" ? this.#clipboardEditor("copy") :
                 key === "v" ? this.#clipboardEditor("paste") : this.#clipboardEditor("cut")) !== null) return;
 
 		while (target !== null) {
@@ -1561,6 +1558,24 @@ export class CApplication extends CObject {
 				keyboardEvent.preventDefault();
 		}
 	}
+
+    #isExternalDomEvent(event: Event): boolean {
+        const canvas = this.canvas();
+        const composed = event.composedPath?.();
+        const path = composed?.length ? composed : [event.target];
+        if (path.includes(canvas)) return false;
+
+        // Native editors may be hidden by shadow-root event retargeting. A focused
+        // external host also protects controls inside a closed shadow root.
+        const document = canvas.ownerDocument;
+        const active = document.activeElement;
+        if (active != null && active !== canvas && active !== document.body
+            && active !== document.documentElement) return true;
+
+        return path.some(target => this.#isDomEditor(target)
+            || (target != null && (target as Element).nodeType === 1
+                && target !== document.body && target !== document.documentElement));
+    }
 
     #isDomEditor(target: EventTarget | null): boolean {
         let element = target as HTMLElement | null;
@@ -1605,7 +1620,7 @@ export class CApplication extends CObject {
     }
 
     #dispatchClipboardEvent(kind: "copy" | "cut" | "paste", event: ClipboardEvent): void {
-        if (event.defaultPrevented || this.#isDomEditor(event.target)) return;
+        if (event.defaultPrevented || this.#isExternalDomEvent(event)) return;
         const data = event.clipboardData;
         if (data == null) return;
         if (kind === "paste") {
