@@ -1477,12 +1477,12 @@ export class CApplication extends CObject {
 	}
 
 	#dispatchKeyEvent(type: CEventType, keyboardEvent: KeyboardEvent): void {
+        // Native DOM editors own all their keyboard input, including shortcuts and navigation.
+        // composedPath exposes editor targets inside shadow roots before event retargeting.
+        const path = keyboardEvent.composedPath?.() ?? [keyboardEvent.target];
+        if (path.some(target => this.#isDomEditor(target))) return;
         if (this.#nativeEditor !== null && keyboardEvent.target === this.canvas() &&
             (keyboardEvent.isComposing || keyboardEvent.key === "Process" || keyboardEvent.key === "Dead")) return;
-        if (this.#isDomEditor(keyboardEvent.target)
-            && ["Enter", "Return"].includes(keyboardEvent.key)) return;
-        if (this.#isDomEditor(keyboardEvent.target) && (keyboardEvent.ctrlKey || keyboardEvent.metaKey) &&
-            ["c", "x", "v"].includes(keyboardEvent.key.toLowerCase())) return;
 		if (type === CEventType.KeyPress && keyboardEvent.key === "Escape" &&
 			this.#m_popupWidgets.length > 0) {
 			const popup = this.#m_popupWidgets[this.#m_popupWidgets.length - 1]!;
@@ -1563,9 +1563,16 @@ export class CApplication extends CObject {
 	}
 
     #isDomEditor(target: EventTarget | null): boolean {
-        const element = target as (HTMLElement | null);
-        return element != null && (element.isContentEditable === true ||
-            ["INPUT", "TEXTAREA", "SELECT"].includes(element.tagName));
+        let element = target as HTMLElement | null;
+        while (element != null) {
+            if (["INPUT", "TEXTAREA", "SELECT"].includes(element.tagName)
+                || element.isContentEditable === true) return true;
+            const editable = element.getAttribute?.("contenteditable");
+            if (editable === "false") return false;
+            if (editable === "" || editable === "true" || editable === "plaintext-only") return true;
+            element = element.parentElement;
+        }
+        return false;
     }
 
     #clipboardEditor(): CClipboardEditor | null;
