@@ -15,9 +15,9 @@ CT keyboard navigation and clipboard handling leave external HTML controls in ch
 
 DOM focus and CT widget focus are separate. CT may retain its current widget while the user interacts with HTML elsewhere on the page; that retained widget does not receive the external control's keyboard input.
 
-A focusable wrapper is also an external focus target. For example, if a canvas sits inside a `<div tabindex="0">` and the div itself has focus, CT ignores keyboard input from that wrapper. Focusing the wrapper is not equivalent to focusing the canvas.
+A focusable wrapper is also an external focus target. For example, if a canvas sits inside a `<div tabindex="0">` and the div itself has focus, CT ignores keyboard input from that wrapper. Focusing the wrapper is not equivalent to focusing the canvas. Clicking the canvas transfers DOM focus to the canvas itself, including in browsers without EditContext.
 
-When returning focus programmatically, choose the intended CT widget with `setFocus()` and focus the canvas element with `canvas.focus()`. Make the canvas focusable, for example with `tabindex="0"`. Application shortcuts intended for the whole HTML page should be registered at the page level rather than relying on CT to intercept input owned by another control.
+When returning focus programmatically, choose the intended CT widget with `setFocus()` and focus the canvas element with `canvas.focus()`. CApplication adds `tabindex="0"` when the canvas has no configured tabindex, and preserves explicit values such as `tabindex="-1"`. Application shortcuts intended for the whole HTML page should be registered at the page level rather than relying on CT to intercept input owned by another control.
 
 ## Dialog lifetime
 

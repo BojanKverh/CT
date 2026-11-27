@@ -80,6 +80,24 @@ describe("system clipboard events", () => {
             clipboardEvent("paste", "", []); clipboardEvent("paste", "");
             expect(text(edit)).toBe("ABC def");
         });
+        test(`${kind}: Paste accepts real text when WebKit omits MIME types`, () => {
+            const edit = editor(); edit.setCursorPosition(0);
+            const result = clipboardEvent("paste", "FROMHTML", []);
+            expect(text(edit)).toBe("FROMHTMLABC def");
+            expect(result.preventDefault).toHaveBeenCalledOnce();
+        });
+        test(`${kind}: empty Paste preserves the selected text and cached clipboard`, () => {
+            const edit = editor(); edit.setSelection(0, 3);
+            const clipboard = CApplication.instance().clipboard();
+            clipboard.withNativeClipboard(() => clipboard.setText("Old"));
+            for (const types of [[], ["text/plain"], ["image/png"]]) {
+                expect(clipboardEvent("paste", "", types).preventDefault).not.toHaveBeenCalled();
+                expect(text(edit)).toBe("ABC def");
+                expect(clipboard.text()).toBe("Old");
+                expect(edit.selectionStart()).toBe(0);
+                expect(edit.selectionEnd()).toBe(3);
+            }
+        });
         test(`${kind}: system Paste command reads the current system clipboard`, async () => {
             const edit = editor(); edit.setCursorPosition(0);
             await edit.pasteFromSystem(); expect(text(edit)).toBe("ExternalABC def");

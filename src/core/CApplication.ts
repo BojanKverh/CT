@@ -127,10 +127,10 @@ export class CApplication extends CObject {
         if (canvas.editContext !== context) canvas.editContext = context;
     }
 
-    #focusNativeCanvas(): void {
+    #focusCanvas(): void {
         const canvas = this.canvas();
-        if (this.#nativeEditor !== null && canvas.ownerDocument.activeElement !== canvas)
-            canvas.focus({ preventScroll: true });
+        if (canvas.ownerDocument.activeElement !== canvas)
+            canvas.focus?.({ preventScroll: true });
     }
     #m_canvasObserver: ResizeObserver | null = null;
     #syncCanvasSize = (): void => {
@@ -193,7 +193,7 @@ export class CApplication extends CObject {
             if (this.#beginTouchPan(event)) return;
         }
 		this.#dispatchMouseEvent(CEventType.MousePress, event);
-        this.#focusNativeCanvas();
+        this.#focusCanvas();
 	};
 
 	#onDoubleClick = (event: MouseEvent): void => {
@@ -212,7 +212,7 @@ export class CApplication extends CObject {
             if (pan.mode === "pending" && this.#m_mouseGrabber === null
                 && this.#touchTargetAt(position) === pan.target) {
                 this.#dispatchMouseEvent(CEventType.MousePress, event);
-                this.#focusNativeCanvas();
+                this.#focusCanvas();
             } else {
                 this.#releasePointerCapture(event.pointerId);
                 return;
@@ -323,6 +323,7 @@ export class CApplication extends CObject {
 
     /**
     * Creates the application for an HTML canvas element.
+    * Adds tabindex="0" when no tabindex is configured; explicit tabindex values are preserved.
     * @param canvas Canvas used for rendering and pointer input.
     * @param paintDevice Optional paint device targeting the same canvas. Defaults to Canvas 2D.
     * @throws Error if another CApplication instance already exists.
@@ -334,6 +335,7 @@ export class CApplication extends CObject {
 			throw new Error("Only one CApplication instance can exist.");
 
 		this.#m_canvas = canvas;
+        if (canvas.hasAttribute?.("tabindex") === false) canvas.tabIndex = 0;
 		this.#m_paintDevice = paintDevice ?? new CCanvasPaintDevice(canvas);
 		CApplication.#m_instance = this;
         const EditContext = (globalThis as { EditContext?: new () => CNativeEditContext }).EditContext;
@@ -640,7 +642,7 @@ export class CApplication extends CObject {
         this.#syncNativeEditor();
         const canvas = this.canvas();
         if (this.#nativeEditor !== null && canvas.ownerDocument.activeElement === canvas.ownerDocument.body)
-            this.#focusNativeCanvas();
+            this.#focusCanvas();
     }
 
     /**
@@ -1626,10 +1628,12 @@ export class CApplication extends CObject {
         if (kind === "paste") {
             const target = this.#clipboardEditor("paste");
             if (target === null || target.isReadOnly?.() || target.canPaste?.() === false) return;
-            // An empty clipboard must not cause insertion of old internal data.
-            if (!Array.from(data.types).includes("text/plain")) return;
+            // WebKit may expose plain text while reporting no MIME types.
+            // Empty data must not insert cached text or erase the current selection.
+            const text = data.getData("text/plain");
+            if (text === "") return;
             this.#m_clipboard.withNativeClipboard(() => {
-                this.#m_clipboard.setText(data.getData("text/plain"));
+                this.#m_clipboard.setText(text);
                 target.paste();
             });
         } else {

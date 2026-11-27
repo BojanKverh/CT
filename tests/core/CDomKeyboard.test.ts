@@ -10,7 +10,6 @@ let editor: CLineEdit;
 beforeEach(() => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(createTestCanvas().getContext("2d"));
     canvas = document.createElement("canvas");
-    canvas.tabIndex = 0;
     document.body.append(canvas);
     new CApplication(canvas);
     editor = new CLineEdit();
@@ -134,6 +133,18 @@ describe("clipboard ownership in native DOM controls", () => {
         }
     );
 
+    test("body-targeted WebKit paste accepts text with an empty MIME list", () => {
+        canvas.focus();
+        editor.setCursorPosition(0);
+        const event = new Event("paste", { bubbles: true, cancelable: true });
+        const getData = vi.fn(() => "FROMHTML");
+        Object.defineProperty(event, "clipboardData", { value: { types: [], getData } });
+        document.body.dispatchEvent(event);
+        expect(event.defaultPrevented).toBe(true);
+        expect(getData).toHaveBeenCalledWith("text/plain");
+        expect(editor.text()).toBe("FROMHTMLOriginal");
+    });
+
     test("canvas copy, cut and paste still work after returning from an HTML input", () => {
         const input = document.createElement("input");
         document.body.append(input);
@@ -177,5 +188,38 @@ describe("keyboard ownership of HTML buttons and links", () => {
         expect(key(target, "keydown", "k", true).defaultPrevented).toBe(false);
         expect(editor.text()).toBe("Original");
         expect(activated).not.toHaveBeenCalled();
+    });
+});
+
+
+describe("pointer focus without EditContext", () => {
+    test.each(["focusable wrapper", "external input"])("a canvas click takes DOM focus back from %s", kind => {
+        expect("editContext" in canvas).toBe(false);
+        editor.setGeometry(0, 0, 200, 35);
+        const wrapper = document.createElement("div");
+        wrapper.tabIndex = 0;
+        document.body.append(wrapper);
+        wrapper.append(canvas);
+        const external = kind === "focusable wrapper" ? wrapper : document.body.appendChild(document.createElement("input"));
+        external.focus();
+        expect(document.activeElement).toBe(external);
+        Object.assign(canvas, { setPointerCapture: vi.fn(), hasPointerCapture: () => false });
+        const down = new MouseEvent("pointerdown", { bubbles: true, button: 0, clientX: 10, clientY: 10 });
+        Object.defineProperties(down, { pointerId: { value: 1 }, pointerType: { value: "mouse" } });
+        canvas.dispatchEvent(down);
+        expect(document.activeElement).toBe(canvas);
+        expect(canvas.getAttribute("tabindex")).toBe("0");
+        editor.setText("");
+        key(canvas, "keydown", "a");
+        expect(editor.text()).toBe("a");
+    });
+
+    test("preserves an explicitly configured canvas tabindex", () => {
+        editor.destroy();
+        CApplication.instance().destroy();
+        canvas.tabIndex = -1;
+        new CApplication(canvas);
+        editor = new CLineEdit();
+        expect(canvas.getAttribute("tabindex")).toBe("-1");
     });
 });
