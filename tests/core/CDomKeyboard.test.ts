@@ -3,6 +3,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { CApplication } from "../../src/core/CApplication.js";
 import { CShortcut } from "../../src/core/CShortcut.js";
 import { CFocusPolicy } from "../../src/gui/CFocusPolicy.js";
+import { CTagEdit } from "../../src/widgets/CTagEdit.js";
+import { CCompleter } from "../../src/widgets/CCompleter.js";
+import { CPopupWidget } from "../../src/widgets/CPopupWidget.js";
+import { CDialog } from "../../src/dialogs/CDialog.js";
 import { CLineEdit } from "../../src/widgets/CLineEdit.js";
 import { createTestCanvas } from "../helpers/createTestCanvas.js";
 
@@ -299,4 +303,67 @@ describe("Tab handoff between canvas and native HTML", () => {
         canvas.focus();
         expect(CApplication.instance().focusWidget()).toBe(second);
     });
+});
+
+ describe("keyboard input while completion suggestions are open", () => {
+    test("keeps typing, deletion and completion navigation in the editor", () => {
+        editor.setText("");
+        const completion = new CCompleter(["Credit notes", "Croatia"]);
+        editor.setCompleter(completion);
+        key(canvas, "keydown", "C");
+        expect(completion.popup().isOpen()).toBe(true);
+        key(canvas, "keydown", "r");
+        key(canvas, "keydown", "o");
+        expect(editor.text()).toBe("Cro");
+        key(canvas, "keydown", "Backspace");
+        expect(editor.text()).toBe("Cr");
+        key(canvas, "keydown", "ArrowDown");
+        key(canvas, "keydown", "Enter");
+        expect(editor.text()).toMatch(/^Cr(edit notes|oatia)$/);
+        expect(completion.popup().isOpen()).toBe(false);
+        completion.destroy();
+    });
+
+    test("allows native paste into the owner while suggestions are open", () => {
+        editor.setText("C");
+        const completion = new CCompleter(["Credit", "Croatia"]);
+        editor.setCompleter(completion); completion.complete();
+        const paste = new Event("paste", { bubbles: true, cancelable: true });
+        Object.defineProperty(paste, "clipboardData", { value: { types: ["text/plain"], getData: () => "r" } });
+        canvas.dispatchEvent(paste);
+        expect(editor.text()).toBe("Cr");
+        expect(paste.defaultPrevented).toBe(true);
+        completion.destroy();
+    });
+
+    test("a focusing popup still blocks typing into the underlying editor", () => {
+        const popup = new CPopupWidget(); popup.open();
+        key(canvas, "keydown", "x");
+        expect(editor.text()).toBe("Original");
+        popup.close(); popup.destroy();
+    });
+
+    test("a non-focusing popup cannot bypass a modal dialog", () => {
+        const modal = new CDialog(); modal.exec();
+        editor.setFocus();
+        const popup = new CPopupWidget(); popup.open(false);
+        key(canvas, "keydown", "x");
+        expect(editor.text()).toBe("Original");
+        popup.close(); popup.destroy(); modal.destroy();
+    });
+});
+
+ test("tag completion in a modal dialog keeps accepting text and commits the chosen tag", () => {
+    const dialog = new CDialog(); dialog.setMinimumSize(400, 240);
+    const tags = new CTagEdit(dialog);
+    const completion = new CCompleter(["Credit notes", "Croatia"]);
+    tags.setCompleter(completion);
+    dialog.exec(); tags.lineEdit().setFocus();
+    for (const character of "Cro") key(canvas, "keydown", character);
+    expect(tags.lineEdit().text()).toBe("Cro");
+    expect(completion.popup().isOpen()).toBe(true);
+    key(canvas, "keydown", "ArrowDown"); key(canvas, "keydown", "Enter");
+    expect(tags.tags()).toEqual(["Croatia"]);
+    expect(tags.lineEdit().text()).toBe("");
+    completion.destroy(); dialog.destroy();
 });

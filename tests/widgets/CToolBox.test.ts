@@ -500,7 +500,7 @@ describe("CToolBox section chevrons", () => {
         option.text = "General"; option.current = current;
         option.state = enabled ? CStyleState.Enabled : 0;
         const painter = {
-            setFillStyle: vi.fn(), fillRect: vi.fn(), setStrokeStyle: vi.fn(),
+            setBrush: vi.fn(), fillRect: vi.fn(),
             drawLine: vi.fn(), setPen: vi.fn(), setFont: vi.fn(),
             setTextAlign: vi.fn(), setTextBaseline: vi.fn(), drawText: vi.fn(),
             save: vi.fn(), restore: vi.fn(), clipRect: vi.fn(), setLineWidth: vi.fn()
@@ -520,16 +520,16 @@ describe("CToolBox section chevrons", () => {
     });
     test("normal chevron uses the text color", () => {
         const { option, painter } = paint(false);
-        expect(painter.setStrokeStyle).toHaveBeenCalledWith(option.palette.color(CPaletteColorRole.Text).toCss());
+        expect(painter.setPen).toHaveBeenCalledWith(option.palette.color(CPaletteColorRole.Text).toCss());
     });
     test("open chevron uses highlighted text color", () => {
         const { option, painter } = paint(true);
-        expect(painter.setStrokeStyle).toHaveBeenCalledWith(option.palette.color(CPaletteColorRole.HighlightedText).toCss());
+        expect(painter.setPen).toHaveBeenCalledWith(option.palette.color(CPaletteColorRole.HighlightedText).toCss());
     });
     for (const current of [false, true]) {
         test(`disabled ${current ? "open" : "closed"} chevron uses DisabledText`, () => {
             const { option, painter } = paint(current, false);
-            expect(painter.setStrokeStyle).toHaveBeenCalledWith(option.palette.color(CPaletteColorRole.DisabledText).toCss());
+            expect(painter.setPen).toHaveBeenCalledWith(option.palette.color(CPaletteColorRole.DisabledText).toCss());
         });
     }
     test("caption reserves space for the chevron", () => {

@@ -195,9 +195,8 @@ describe("CToolBoxButton", () => {
 		button.setPalette(palette);
 
 		const painter = {
-			setFillStyle: vi.fn(),
+			setBrush: vi.fn(),
 			fillRect: vi.fn(),
-			setStrokeStyle: vi.fn(),
 			drawLine: vi.fn(),
 			setFont: vi.fn(),
 			setTextAlign: vi.fn(),

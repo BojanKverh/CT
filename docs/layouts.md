@@ -11,12 +11,14 @@ layout.setSpacing(8);
 const action = new CPushButton(panel);
 action.setText("Apply");
 action.setMaximumSize(150, 36);
-layout.addWidget(action);
+layout.addWidget(action, 0, CAlignment.Center);
 layout.addWidget(editor, 1);
 panel.setLayout(layout);
 ```
 
-`CHBoxLayout` distributes space horizontally and `CVBoxLayout` vertically. Stretch factors allocate distributable space within size constraints. `addStretch(1)` reserves flexible space without a visible control.
+`CHBoxLayout` distributes space horizontally and `CVBoxLayout` vertically. Positive stretch factors receive extra space before items with zero stretch, within size constraints. If stretched items reach their maximum sizes, remaining space can go to other growable items. `addStretch(1)` reserves flexible space without a visible control.
+
+For box layouts, the argument order is `addWidget(widget, stretch, alignment)`. To center a widget without requesting extra stretch, use `addWidget(widget, 0, CAlignment.Center)`. Passing the alignment as the second argument sets a numeric stretch factor instead. For a widget already in the layout, `setAlignment(widget, CAlignment.Center)` avoids positional arguments.
 
 `CGridLayout` uses zero-based rows and columns. Spans follow the coordinates.
 

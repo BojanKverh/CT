@@ -8,7 +8,7 @@ import {CApplication, CWidget, CPainter, CRect, CMouseEvent, CMouseButton, CPush
 
 class RedWidget extends CWidget {
     protected override paintEvent(painter: CPainter): void {
-        painter.setFillStyle("red");
+        painter.setBrush("red");
         painter.fillRect(
             new CRect(0, 0, this.width(), this.height())
         );
@@ -19,7 +19,7 @@ class BlueWidget extends CWidget {
 	#m_color = "blue";
 
 	protected override paintEvent(painter: CPainter): void {
-		painter.setFillStyle(this.#m_color);
+		painter.setBrush(this.#m_color);
 		painter.fillRect(new CRect(0, 0, this.width(), this.height()));
 	}
 
@@ -38,11 +38,11 @@ class BlueWidget extends CWidget {
 
 class ScrollContentWidget extends CWidget {
 	protected override paintEvent(painter: CPainter): void {
-		painter.setFillStyle("#ffffff");
+		painter.setBrush("#ffffff");
 		painter.fillRect(new CRect(0, 0, this.width(), this.height()));
 
-		painter.setStrokeStyle("#d0d0d0");
-		painter.setFillStyle("#202020");
+		painter.setPen("#d0d0d0");
+		painter.setBrush("#202020");
 		painter.setFont(new CFont("sans-serif", 14));
 
 		for (let x = 0; x <= this.width(); x += 100) {
@@ -55,16 +55,16 @@ class ScrollContentWidget extends CWidget {
 			painter.drawText(`${y}`, 4, y + 18);
 		}
 
-		painter.setFillStyle("#f0f0f0");
+		painter.setBrush("#f0f0f0");
 		painter.fillRect(new CRect(120, 100, 220, 120));
 
-		painter.setFillStyle("#202020");
+		painter.setBrush("#202020");
 		painter.drawText("Top-left area", 140, 140);
 
-		painter.setFillStyle("#f0f0f0");
+		painter.setBrush("#f0f0f0");
 		painter.fillRect(new CRect(700, 500, 220, 120));
 
-		painter.setFillStyle("#202020");
+		painter.setBrush("#202020");
 		painter.drawText("Bottom-right area", 720, 540);
 	}
 }

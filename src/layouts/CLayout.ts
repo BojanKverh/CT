@@ -7,7 +7,15 @@ import type { CLayoutItem } from "./CLayoutItem.js";
 import { CBoxLayoutItem } from "./CBoxLayoutItem.js";
 import { CSize } from "../geometry/CSize.js";
 
-interface CLayoutAxisBounds { minimum: number; preferred: number; maximum: number; }
+/** Sizing bounds for one layout axis, expressed in logical pixels. */
+export interface CLayoutAxisBounds {
+    /** Smallest permitted extent. */
+    minimum: number;
+    /** Preferred extent before distributing available space. */
+    preferred: number;
+    /** Largest permitted extent, possibly positive infinity. */
+    maximum: number;
+}
 
 /**
  * Margins around a layout's contents, in pixels.

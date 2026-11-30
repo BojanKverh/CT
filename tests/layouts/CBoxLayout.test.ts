@@ -30,6 +30,34 @@ class HintWidget extends CWidget {
 }
 
 describe("CBoxLayout", () => {
+    test.each([CBoxLayoutDirection.LeftToRight, CBoxLayoutDirection.TopToBottom])(
+        "fixed stretched control reserves extra space without enlarging its siblings (%s)", direction => {
+            const root = new CWidget(); root.resize(600, 600);
+            const layout = new CBoxLayout(direction); layout.setContentsMargins(0, 0, 0, 0); layout.setSpacing(0);
+            const before = new HintWidget(40, 40), fixed = new HintWidget(30, 30), after = new HintWidget(50, 50);
+            fixed.setSizePolicy(CSizePolicyType.Fixed, CSizePolicyType.Fixed);
+            layout.addWidget(before); layout.addWidget(fixed, 1); layout.addWidget(after); root.setLayout(layout);
+            const extent = (widget: CWidget): number => direction === CBoxLayoutDirection.LeftToRight ? widget.width() : widget.height();
+            const position = (widget: CWidget): number => direction === CBoxLayoutDirection.LeftToRight ? widget.x() : widget.y();
+            expect([extent(before), extent(fixed), extent(after)]).toEqual([40, 30, 50]);
+            expect(position(after)).toBe(550);
+        });
+
+    test.each([CBoxLayoutDirection.LeftToRight, CBoxLayoutDirection.TopToBottom])(
+        "allocates surplus to explicit stretch before unstretched siblings (%s)", direction => {
+            const parent = new CWidget(); parent.resize(600, 600);
+            const layout = new CBoxLayout(direction); layout.setContentsMargins(0, 0, 0, 0); layout.setSpacing(0);
+            const first = new HintWidget(50, 50), center = new HintWidget(100, 100), last = new HintWidget(30, 30);
+            layout.addWidget(first); layout.addWidget(center, 1); layout.addWidget(last);
+            parent.setLayout(layout);
+            const extent = (widget: CWidget): number => direction === CBoxLayoutDirection.LeftToRight ? widget.width() : widget.height();
+            expect([extent(first), extent(center), extent(last)]).toEqual([50, 520, 30]);
+            center.setMaximumSize(200, 200);
+            layout.update();
+            expect(extent(center)).toBe(200);
+            expect(extent(first) + extent(center) + extent(last)).toBe(600);
+        });
+
 	const spacing: number = 6;
 	const margin: number = 6;
 	beforeEach(() => {
@@ -662,11 +690,12 @@ describe("CBoxLayout size policies", () => {
         expect(a.width()).toBe(80); expect(a.height()).toBe(30);
         a.setMaximumSize(90, 40); expect(a.width()).toBe(80);
     });
-    test("explicit stretch cannot expand a Fixed item", () => {
+    test("explicit stretch grows the cell while preserving the Fixed widget size", () => {
         const { layout, a, b } = setup(); layout.clear();
         a.setSizePolicy(CSizePolicyType.Fixed, CSizePolicyType.Fixed);
         layout.addWidget(a, 10); layout.addWidget(b, 1);
-        expect(a.width()).toBe(50); expect(b.width()).toBe(250);
+        expect(a.width()).toBe(50); expect(b.width()).toBeCloseTo(50 + 200 / 11);
+        expect(b.x()).toBeCloseTo(a.x() + 50 + 200 * 10 / 11);
     });
     test("policy stretch distributes extra space proportionally", () => {
         const { a, b } = setup();
@@ -690,9 +719,9 @@ describe("CBoxLayout size policies", () => {
         const { root, a, b } = setup(); a.setSizePolicy(CSizePolicyType.Preferred, CSizePolicyType.Fixed);
         root.resize(400, 150); expect(a.height()).toBe(20); expect(b.height()).toBe(150);
     });
-    test("default policies preserve mixed explicit and implicit stretch weights", () => {
+    test("explicit stretch takes surplus before a default-policy sibling", () => {
         const { layout, a, b } = setup(); layout.clear(); layout.addWidget(a, 3); layout.addWidget(b);
-        expect(a.width()).toBe(200); expect(b.width()).toBe(100);
+        expect(a.width()).toBe(250); expect(b.width()).toBe(50);
     });
 });
 

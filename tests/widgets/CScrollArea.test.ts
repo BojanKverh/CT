@@ -1,3 +1,8 @@
+import { CSize } from "../../src/geometry/CSize.js";
+import { CDialog } from "../../src/dialogs/CDialog.js";
+import { CVBoxLayout } from "../../src/layouts/CVBoxLayout.js";
+import { CLabel } from "../../src/widgets/CLabel.js";
+import { CPushButton } from "../../src/widgets/CPushButton.js";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import { CApplication } from "../../src/core/CApplication.js";
@@ -9,6 +14,34 @@ import { CWheelEvent } from "../../src/events/CWheelEvent.js";
 import { CFrame } from "../../src/index.js";
 
 describe("CScrollArea", () => {
+    test("reports explicit content size including the frame", () => {
+        const area = new CScrollArea();
+        const content = new CWidget(); content.resize(360, 280);
+        area.setWidget(content);
+        const frame = 2 * area.frameWidth();
+        expect(area.sizeHint()).toEqual(new CSize(360 + frame, 280 + frame));
+        expect(area.hasHeightForWidth()).toBe(false);
+        expect(area.heightForWidth(200)).toBe(-1);
+    });
+
+    test("an automatically sized dialog reserves room for wrapped scroll content", () => {
+        const dialog = new CDialog(); dialog.setMinimumSize(400, 240); dialog.setMaximumSize(400, 1000);
+        const layout = new CVBoxLayout(); layout.setContentsMargins(16, 16, 16, 16); layout.setSpacing(12);
+        const area = new CScrollArea(dialog);
+        const content = new CWidget(); const fields = new CVBoxLayout();
+        const label = new CLabel(content); label.setWordWrap(true);
+        label.setText("A long explanation that wraps across multiple lines when the dialog becomes narrow. ".repeat(4));
+        fields.addWidget(label);
+        const field = new CWidget(content); field.setFixedSize(250, 180); fields.addWidget(field);
+        content.setLayout(fields); area.setWidget(content);
+        layout.addWidget(area, 1);
+        const close = new CPushButton(dialog); close.setText("Close"); close.setMaximumSize(100, 30); layout.addWidget(close);
+        dialog.setLayout(layout); dialog.open();
+        expect(area.hasHeightForWidth()).toBe(true);
+        expect(area.height()).toBeGreaterThanOrEqual(area.heightForWidth(area.width()));
+        expect(dialog.height()).toBeGreaterThan(240);
+        expect(close.y() + close.height()).toBeLessThanOrEqual(dialog.height());
+    });
 	beforeEach(() => {
 		Object.defineProperty(globalThis, "window", {
 			value: createTestWindow(),

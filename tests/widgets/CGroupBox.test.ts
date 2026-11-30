@@ -305,7 +305,7 @@ describe("CGroupBox collapsing", () => {
     });
     test("noncollapsible styling retains the original title and frame geometry", () => {
         const o = new CStyleOptionGroupBox(); o.title = "Settings"; o.rect = new CRect(0, 0, 300, 150);
-        const p = { setStrokeStyle: vi.fn(), setFillStyle: vi.fn(), setFont: vi.fn(), drawLine: vi.fn(), setTextAlign: vi.fn(), setTextBaseline: vi.fn(), drawText: vi.fn() };
+        const p = { setPen: vi.fn(), setBrush: vi.fn(), setFont: vi.fn(), drawLine: vi.fn(), setTextAlign: vi.fn(), setTextBaseline: vi.fn(), drawText: vi.fn() };
         new CDefaultStyle().drawGroupBox(p as unknown as CPainter, o);
         expect(p.drawText).toHaveBeenCalledWith("Settings", 12, 8);
         expect(p.drawLine).toHaveBeenCalledWith(0.5, 8.5, 0.5, 149.5);

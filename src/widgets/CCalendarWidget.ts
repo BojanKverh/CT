@@ -320,7 +320,7 @@ export class CCalendarWidget extends CWidget
 	{
 		const palette = this.palette();
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.Base).toCss()
 		);
 		painter.fillRect(this.rect());
@@ -335,12 +335,12 @@ export class CCalendarWidget extends CWidget
 		const palette = this.palette();
 		const headerHeight = this.#headerHeight();
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.Button).toCss()
 		);
 		painter.fillRect(new CRect(0, 0, this.width(), headerHeight));
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.Text).toCss()
 		);
 		painter.setFont(this.font());
@@ -366,12 +366,12 @@ export class CCalendarWidget extends CWidget
 		const height = this.#weekDayHeight();
 		const width = this.width() / 7;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.Window).toCss()
 		);
 		painter.fillRect(new CRect(0, y, this.width(), height));
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.Text).toCss()
 		);
 		painter.setFont(this.font());

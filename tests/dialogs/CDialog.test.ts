@@ -1,3 +1,4 @@
+import { CSize } from "../../src/geometry/CSize.js";
 import { CSplashScreen } from "../../src/widgets/CSplashScreen.js";
 import { CPixmap } from "../../src/painting/CPixmap.js";
 import { CAlignment } from "../../src/core/CAlignment.js";
@@ -29,6 +30,40 @@ describe("CDialog", () =>
 			CApplication.instance().destroy();
 	});
 
+
+    test("opens at its minimum size without explicit geometry and centers the resulting size", () => {
+        const device = CApplication.instance().paintDevice();
+        vi.spyOn(device, "width").mockReturnValue(1200);
+        vi.spyOn(device, "height").mockReturnValue(800);
+        const dialog = new CDialog();
+        dialog.setMinimumSize(400, 240);
+        dialog.open();
+        expect(dialog.isVisible()).toBe(true);
+        expect([dialog.width(), dialog.height(), dialog.x(), dialog.y()]).toEqual([400, 240, 400, 270]);
+    });
+
+    test("uses preferred dimensions within constraints when opening modally", () => {
+        const dialog = new CDialog();
+        vi.spyOn(dialog, "sizeHint").mockReturnValue(new CSize(600, 300));
+        dialog.setMinimumSize(400, 240);
+        dialog.setMaximumSize(500, 400);
+        dialog.exec();
+        expect([dialog.width(), dialog.height()]).toEqual([500, 300]);
+        dialog.resize(450, 280);
+        dialog.close();
+        dialog.open();
+        expect([dialog.width(), dialog.height()]).toEqual([450, 280]);
+    });
+
+    test("preserves an explicit axis and calculates the missing height at that width", () => {
+        const dialog = new CDialog();
+        dialog.resize(420, 0);
+        vi.spyOn(dialog, "sizeHint").mockReturnValue(new CSize(600, 300));
+        const heightForWidth = vi.spyOn(dialog, "heightForWidth").mockReturnValue(260);
+        dialog.open();
+        expect(heightForWidth).toHaveBeenCalledWith(420);
+        expect([dialog.width(), dialog.height()]).toEqual([420, 260]);
+    });
 
     // Canvas centering: use logical dimensions, independently of bitmap DPI and owner geometry.
     test("centers on open by default even with an explicit initial position", () => {

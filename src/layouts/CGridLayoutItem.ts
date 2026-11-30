@@ -3,7 +3,7 @@ import { CLayoutItem } from "./CLayoutItem.js";
 import type { CWidget } from "../widgets/CWidget.js";
 
 /**
- * Layout item that stores a widget's position and span in a grid.
+ * @internal Layout storage for a widget's grid position and span.
  */
 export class CGridLayoutItem extends CLayoutItem
 {

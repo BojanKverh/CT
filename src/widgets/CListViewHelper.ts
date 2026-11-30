@@ -19,7 +19,7 @@ export enum CListViewMode {
     IconMode
 }
 
-/** Internal shared geometry and caption painting for the two list implementations. */
+/** @internal Shared geometry and caption painting for the two list implementations. */
 export class CListViewHelper {
     /**
     * Current list or icon-grid arrangement.

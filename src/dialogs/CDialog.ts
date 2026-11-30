@@ -300,12 +300,20 @@ export class CDialog extends CWidget
     }
 
     /**
-    * Opens the dialog.
+    * Opens the dialog. Unset dimensions use the preferred content size, constrained by minimum and maximum sizes.
     */
     open(): void
 	{
 		if (this.#m_open)
 			return;
+
+        const hint = this.sizeHint();
+        const width = Math.max(this.minimumWidth(), Math.min(this.maximumWidth(),
+            this.width() > 0 ? this.width() : hint.width()));
+        const preferredHeight = this.heightForWidth(width);
+        const height = Math.max(this.minimumHeight(), Math.min(this.maximumHeight(),
+            this.height() > 0 ? this.height() : preferredHeight >= 0 ? preferredHeight : hint.height()));
+        this.resize(width, height);
 
 		if (this.#m_centerOnOpen)
 			this.centerOnCanvas();

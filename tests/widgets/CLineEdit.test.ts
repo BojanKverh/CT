@@ -2198,8 +2198,7 @@ function recordingPainter() {
 	let font = new CFont();
 	let pen = "";
 	const draws: Array<{ text: string; x: number; y: number; font: CFont; pen: string }> = [];
-	const painter = {
-		setFillStyle: vi.fn(), fillRect: vi.fn(), setStrokeStyle: vi.fn(),
+	const painter = { fillRect: vi.fn(),
 		strokeRect: vi.fn(), save: vi.fn(), restore: vi.fn(), clipRect: vi.fn((_rect: CRect) => {}),
 		setTextAlign: vi.fn(), setTextBaseline: vi.fn(), setBrush: vi.fn(),
 		drawLine: vi.fn(),
@@ -2514,8 +2513,7 @@ describe("CLineEdit clear button", () => {
         const edit = new PaintableLineEdit(); edit.resize(160, 28);
         edit.setClearButtonEnabled(enabled); edit.setReadOnly(readOnly); edit.setText(text);
         edit.setEnabled(!disabled);
-        const painter = { save: vi.fn(), restore: vi.fn(), clipRect: vi.fn(),
-            setFillStyle: vi.fn(), fillRect: vi.fn(), setStrokeStyle: vi.fn(),
+        const painter = { save: vi.fn(), restore: vi.fn(), clipRect: vi.fn(), fillRect: vi.fn(),
             setLineWidth: vi.fn(), drawLine: vi.fn(), setBrush: vi.fn(),
             fillEllipse: vi.fn(), setPen: vi.fn() };
         edit.paint(painter as unknown as CPainter);
@@ -2546,7 +2544,7 @@ describe("CLineEdit clear button", () => {
     });
     test("enabled circle uses PlaceholderText over the Base background", () => {
         const { edit, painter } = painted();
-        expect(painter.setFillStyle).toHaveBeenCalledWith(
+        expect(painter.setBrush).toHaveBeenCalledWith(
             edit.palette().color(CPaletteColorRole.Base).toCss());
         expect(painter.setBrush).toHaveBeenCalledWith(
             edit.palette().color(CPaletteColorRole.PlaceholderText).toCss());
@@ -2557,8 +2555,7 @@ describe("CLineEdit clear button", () => {
     test("pressing the round button thickens the cross", () => {
         const { edit } = painted();
         mouse(edit, CEventType.MousePress);
-        const painter = { save: vi.fn(), restore: vi.fn(), clipRect: vi.fn(),
-            setFillStyle: vi.fn(), fillRect: vi.fn(), setBrush: vi.fn(),
+        const painter = { save: vi.fn(), restore: vi.fn(), clipRect: vi.fn(), fillRect: vi.fn(), setBrush: vi.fn(),
             fillEllipse: vi.fn(), setPen: vi.fn(), setLineWidth: vi.fn(), drawLine: vi.fn() };
         edit.paint(painter as unknown as CPainter);
         expect(painter.setLineWidth).toHaveBeenCalledWith(3);

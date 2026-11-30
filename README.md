@@ -2,7 +2,7 @@
 
 Canvas Toolkit is a framework-independent TypeScript UI toolkit that renders widgets directly onto an HTML `<canvas>`. Its object ownership, signals, widgets, layouts and model/view APIs are inspired by Qt. It does not require React, Vue or Angular.
 
-The package is currently version **0.9.0**. The API is under active development and may change.
+The package is currently version **0.9.0**. The API is under active development and may change. See the [changelog](CHANGELOG.md) for notable changes and migration notes.
 
 ## Getting started
 
@@ -120,6 +120,12 @@ examples/
 tests/        Vitest tests grouped by subsystem
 dist/         Generated JavaScript, declarations and source maps
 ```
+
+## Public API
+
+Import runtime classes, enums and public types from `canvas-toolkit-lib`. The entry point includes extension bases for widgets, models, layouts, styles and animations, along with types used in their public signatures. Deep imports into `dist` or `src`, declarations tagged `@internal` and implementation helpers are outside the supported package API.
+
+`CFontWeight` specifies numeric font weights. Rich-text character formatting uses the separate `CTextFontWeight` string type (`"normal"` or `"bold"`).
 
 ## Documentation
 

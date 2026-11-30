@@ -520,9 +520,8 @@ function recordPainting() {
     const stack: string[] = [];
     const painter = {
         setBrush: vi.fn((color: string) => { fill = color; }),
-        setFillStyle: vi.fn((color: string) => { fill = color; }),
         fillRect: vi.fn((rect: CRect) => { fills.push({ rect, color: fill }); }),
-        setPen: vi.fn(), setStrokeStyle: vi.fn(), setFont: vi.fn(),
+        setPen: vi.fn(), setFont: vi.fn(),
         setTextAlign: vi.fn(), setTextBaseline: vi.fn(), drawText: vi.fn(),
         drawRoundedRect: vi.fn(), strokeRect: vi.fn(), drawLine: vi.fn(),
         drawEllipse: vi.fn(), fillEllipse: vi.fn(), drawPixmap: vi.fn(),

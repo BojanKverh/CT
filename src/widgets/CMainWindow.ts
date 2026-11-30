@@ -16,7 +16,7 @@ import { CPaletteColorRole } from "../gui/CPalette.js";
  */
 export interface CMainWindowDockState {
     /**
-    * Stable objectName used to match an existing dock during restoration.
+    * Stable workspaceId used to match an existing dock during restoration.
     */
     id: string;
     /**
@@ -62,7 +62,7 @@ export interface CMainWindowDockState {
  */
 export interface CMainWindowToolBarState {
     /**
-    * Stable objectName used to match an existing toolbar.
+    * Stable workspaceId used to match an existing toolbar.
     */
     id: string;
     /**
@@ -80,7 +80,7 @@ export interface CMainWindowToolBarState {
 }
 
 /**
- * Versioned main-window layout snapshot returned by saveState() and consumed by restoreState().
+ * Current layout snapshot shape encoded as JSON by saveState(). Both saveState() and restoreState() use serialized strings.
  */
 export interface CMainWindowState {
     /**

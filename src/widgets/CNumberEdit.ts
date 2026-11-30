@@ -176,7 +176,7 @@ export class CNumberEdit extends CLineEdit {
         this.style().drawLineEdit(painter, option);
         if (this.hasValidationError()) {
             painter.save();
-            painter.setStrokeStyle("#d32f2f");
+            painter.setPen("#d32f2f");
             painter.setLineWidth(2);
             painter.strokeRect(new CRect(1, 1,
                 Math.max(0, this.width() - 2), Math.max(0, this.height() - 2)));

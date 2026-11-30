@@ -2,13 +2,13 @@
 /**
  * Defines the supported font weights.
  */
-export type CFontWeight = "normal" | "bold";
+export type CTextFontWeight = "normal" | "bold";
 
 /**
  * Describes character-level formatting in a rich-text document.
  */
 export class CTextCharFormat {
-	#m_fontWeight: CFontWeight = "normal";
+	#m_fontWeight: CTextFontWeight = "normal";
 	#m_italic = false;
 	#m_foreground: string | null = null;
 	#m_fontFamily: string | null = null;
@@ -43,14 +43,14 @@ export class CTextCharFormat {
     /**
     * Normal or bold character weight; newly constructed formats use normal.
     */
-    fontWeight(): CFontWeight {
+    fontWeight(): CTextFontWeight {
 		return this.#m_fontWeight;
 	}
 
     /**
     * Chooses normal or bold character weight.
     */
-    setFontWeight(weight: CFontWeight): void {
+    setFontWeight(weight: CTextFontWeight): void {
 		this.#m_fontWeight = weight;
 	}
 

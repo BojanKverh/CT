@@ -314,7 +314,7 @@ describe("CNumberEdit", () => {
         edit.setExpression("1/0");
         const draw = vi.spyOn(edit.style(), "drawLineEdit").mockImplementation(() => {});
         const painter = {
-            save: vi.fn(), restore: vi.fn(), setStrokeStyle: vi.fn(), setLineWidth: vi.fn(),
+            save: vi.fn(), restore: vi.fn(), setLineWidth: vi.fn(),
             strokeRect: vi.fn(), clipRect: vi.fn(), setFont: vi.fn(),
             setTextAlign: vi.fn(), setTextBaseline: vi.fn(), setPen: vi.fn(), drawText: vi.fn()
         };

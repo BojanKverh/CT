@@ -1,5 +1,3 @@
-import { CNumberEdit } from "./widgets/CNumberEdit.js";
-
 export { CObject } from "./core/CObject.js";
 export { CUndoCommand } from "./core/CUndoCommand.js";
 export { CUndoStack } from "./core/CUndoStack.js";
@@ -60,7 +58,7 @@ export { CComboBox } from "./widgets/CComboBox.js";
 export { CCompleter, CCompleterCaseSensitivity } from "./widgets/CCompleter.js";
 export { CFormLayout } from "./layouts/CFormLayout.js";
 export { CToolButton } from "./widgets/CToolButton.js";
-export { CToolButtonStyle } from "./gui/CToolButtonStyle.js"
+export { CToolButtonStyle } from "./gui/CToolButtonStyle.js";
 export { CToolBar, CToolBarArea } from "./widgets/CToolBar.js";
 export { CStatusBar } from "./widgets/CStatusBar.js";
 export { CDockArea, CDockWidgetArea } from "./widgets/CDockArea.js";
@@ -110,18 +108,18 @@ export { CStyleOptionComboBox } from "./gui/CStyleOptionComboBox.js";
 export { CStyleOptionLineEdit } from "./gui/CStyleOptionLineEdit.js";
 export { CDial } from "./widgets/CDial.js";
 export { CTextBrowser } from "./widgets/CTextBrowser.js";
-export { CValidator } from "./util/CValidator.js"
-export { CIntValidator } from "./util/CIntValidator.js"
-export { CDoubleValidator } from "./util/CDoubleValidator.js"
+export { CValidator } from "./util/CValidator.js";
+export { CIntValidator } from "./util/CIntValidator.js";
+export { CDoubleValidator } from "./util/CDoubleValidator.js";
 export { CRegularExpressionValidator } from "./util/CRegularExpressionValidator.js";
-export { CIntItemDelegate } from "./widgets/CIntItemDelegate.js"
-export { CDoubleItemDelegate } from "./widgets/CDoubleItemDelegate.js"
+export { CIntItemDelegate } from "./widgets/CIntItemDelegate.js";
+export { CDoubleItemDelegate } from "./widgets/CDoubleItemDelegate.js";
 export { CComboBoxItemDelegate } from "./widgets/CComboBoxItemDelegate.js";
 export { CDataWidgetMapper, CDataWidgetMapperSubmitPolicy } from "./widgets/CDataWidgetMapper.js";
 export { CDateItemDelegate } from "./widgets/CDateItemDelegate.js";
 export { CTimeItemDelegate } from "./widgets/CTimeItemDelegate.js";
 export { CDateTimeItemDelegate } from "./widgets/CDateTimeItemDelegate.js";
-export { CSortOrder } from "./gui/CSortOrder.js"
+export { CSortOrder } from "./gui/CSortOrder.js";
 export { CSortFilterProxyModel } from "./models/CSortFilterProxyModel.js";
 export { CSqlTableModel } from "./models/CSqlTableModel.js";
 export { CSqlTableAdapter, type CSqlRow, type CSqlSelectRequest, type CSqlSelectResult } from "./models/CSqlTableAdapter.js";
@@ -170,3 +168,61 @@ export { CStyleOptionToggleSwitch } from "./gui/CStyleOptionToggleSwitch.js";
 
 export { CCategoryButton } from "./widgets/CCategoryButton.js";
 export { CStyleOptionCategoryButton, type CCategoryButtonSegment } from "./gui/CStyleOptionCategoryButton.js";
+
+// Public extension points and types referenced by the API.
+export { CAbstractAnimation } from "./animation/CAbstractAnimation.js";
+export { CAnimationGroup } from "./animation/CAnimationGroup.js";
+export { CEasingCurve } from "./animation/CEasingCurve.js";
+export { type CAnimationValue, type CAnimationKeyValue } from "./animation/CVariantAnimation.js";
+export { type CApplicationPaintDevice } from "./core/CApplication.js";
+export { CTimer } from "./core/CTimer.js";
+export { CDialogResult } from "./dialogs/CDialog.js";
+export { CInputDialogInputMode } from "./dialogs/CInputDialog.js";
+export { CMessageBoxIcon } from "./dialogs/CMessageBox.js";
+export { CWizardButton } from "./dialogs/CWizardDialog.js";
+export { CContextMenuReason } from "./events/CContextMenuEvent.js";
+export { CKeyboardModifier } from "./events/CMouseEvent.js";
+export { CWheelEvent } from "./events/CWheelEvent.js";
+export { CDefaultStyle } from "./gui/CDefaultStyle.js";
+export { CFontMetrics } from "./gui/CFontMetrics.js";
+export { CIconMode, CIconState } from "./gui/CIcon.js";
+export { CStyle } from "./gui/CStyle.js";
+export { CStyleOptionButton } from "./gui/CStyleOptionButton.js";
+export { CStyleOptionCheckBox } from "./gui/CStyleOptionCheckBox.js";
+export { CStyleOptionFrame } from "./gui/CStyleOptionFrame.js";
+export { CStyleOptionGroupBox } from "./gui/CStyleOptionGroupBox.js";
+export { CStyleOptionKeySequenceEdit } from "./gui/CStyleOptionKeySequenceEdit.js";
+export { CStyleOptionLabel } from "./gui/CStyleOptionLabel.js";
+export { CStyleOptionProgressBar } from "./gui/CStyleOptionProgressBar.js";
+export { CStyleOptionRadioButton } from "./gui/CStyleOptionRadioButton.js";
+export { CStyleOptionScrollBar } from "./gui/CStyleOptionScrollBar.js";
+export { CStyleOptionSizeGrip } from "./gui/CStyleOptionSizeGrip.js";
+export { CStyleOptionSlider } from "./gui/CStyleOptionSlider.js";
+export { CStyleOptionSplitterHandle } from "./gui/CStyleOptionSplitterHandle.js";
+export { type CStyleOptionTab, CStyleOptionTabWidget } from "./gui/CStyleOptionTabWidget.js";
+export { CStyleOptionToolBar } from "./gui/CStyleOptionToolBar.js";
+export { CStyleOptionToolBoxButton } from "./gui/CStyleOptionToolBoxButton.js";
+export { CStyleOptionToolTipWidget } from "./gui/CStyleOptionToolTipWidget.js";
+export { type CTextFontWeight, CTextCharFormat } from "./gui/CTextCharFormat.js";
+export { type CTextFormatRange, CTextDocument } from "./gui/CTextDocument.js";
+export { CBoxLayoutDirection, CBoxLayout } from "./layouts/CBoxLayout.js";
+export { CFormLayoutItemRole } from "./layouts/CFormLayout.js";
+export { type CLayoutAxisBounds, type CMargins, CLayout } from "./layouts/CLayout.js";
+export { CLayoutItem } from "./layouts/CLayoutItem.js";
+export { CSpacerItem } from "./layouts/CSpacerItem.js";
+export { CWidgetItem } from "./layouts/CWidgetItem.js";
+export { CItemSelectionModel } from "./models/CItemSelectionModel.js";
+export { CValidatorState } from "./util/CValidator.js";
+export { CAbstractButton } from "./widgets/CAbstractButton.js";
+export { CAbstractItemDelegate } from "./widgets/CAbstractItemDelegate.js";
+export { CAbstractItemView } from "./widgets/CAbstractItemView.js";
+export { CHeaderView } from "./widgets/CHeaderView.js";
+export { CItemDelegate } from "./widgets/CItemDelegate.js";
+export { CEchoMode, type CLineEditValidator } from "./widgets/CLineEdit.js";
+export { type CMainWindowDockState, type CMainWindowToolBarState, type CMainWindowState } from "./widgets/CMainWindow.js";
+export { CPopupWidget } from "./widgets/CPopupWidget.js";
+export { type CLineEditSection, CSectionLineEdit } from "./widgets/CSectionLineEdit.js";
+export { CSplitterHandle } from "./widgets/CSplitterHandle.js";
+export { CToolBoxButton } from "./widgets/CToolBoxButton.js";
+export { CToolTipWidget } from "./widgets/CToolTipWidget.js";
+export { CBoxLayoutItem } from "./layouts/CBoxLayoutItem.js";

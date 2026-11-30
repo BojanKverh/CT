@@ -232,20 +232,20 @@ override splitterHandleWidth(): number
 		const boxSize = 16;
 		const boxY = (option.rect.height() - boxSize) / 2;
 
-		painter.setFillStyle(option.palette.color(CPaletteColorRole.Base).toCss());
+		painter.setBrush(option.palette.color(CPaletteColorRole.Base).toCss());
 		painter.fillRect(new CRect(0, boxY, boxSize, boxSize));
 
-		painter.setStrokeStyle(option.palette.color(CPaletteColorRole.WindowText).toCss());
+		painter.setPen(option.palette.color(CPaletteColorRole.WindowText).toCss());
 		painter.strokeRect(new CRect(0, boxY, boxSize, boxSize));
 
 		if (checked) {
-			painter.setFillStyle(option.palette.color(CPaletteColorRole.Highlight).toCss());
+			painter.setBrush(option.palette.color(CPaletteColorRole.Highlight).toCss());
 			painter.fillRect(new CRect(3, boxY + 3, boxSize - 6, boxSize - 6));
 		}
 
 		const textRole = enabled? CPaletteColorRole.Text : CPaletteColorRole.DisabledText;
 
-		painter.setFillStyle(option.palette.color(textRole).toCss());
+		painter.setBrush(option.palette.color(textRole).toCss());
 		painter.setFont(option.font);
 		painter.setTextAlign("left");
 		painter.setTextBaseline("middle");
@@ -277,10 +277,10 @@ override splitterHandleWidth(): number
 		const focused = (option.state & CStyleState.HasFocus) !== 0;
 		const hasSelection = option.selectionStart !== option.selectionEnd;
 
-		painter.setFillStyle(option.palette.color(CPaletteColorRole.Base).toCss());
+		painter.setBrush(option.palette.color(CPaletteColorRole.Base).toCss());
 		painter.fillRect(option.rect);
 
-		painter.setStrokeStyle(option.palette.color(CPaletteColorRole.WindowText).toCss());
+		painter.setPen(option.palette.color(CPaletteColorRole.WindowText).toCss());
 		painter.strokeRect(option.rect);
 
 		painter.save();
@@ -333,7 +333,7 @@ override splitterHandleWidth(): number
 			const beforeCursor = option.text.slice(0, option.cursorPosition);
 			const cursorX = textX + metrics.textWidth(beforeCursor);
 
-			painter.setStrokeStyle(option.palette.color(CPaletteColorRole.Text).toCss());
+			painter.setPen(option.palette.color(CPaletteColorRole.Text).toCss());
 			painter.drawLine(cursorX, 4, cursorX, option.rect.height() - 4);
 		}
         painter.restore();
@@ -354,7 +354,7 @@ override splitterHandleWidth(): number
 		const grooveY = (option.rect.height() - grooveHeight) / 2;
 		const grooveWidth = Math.max(0, option.rect.width() - handleW);
 
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Window).toCss());
 		painter.fillRect(
 			new CRect(grooveX, grooveY, grooveWidth, grooveHeight));
@@ -366,7 +366,7 @@ override splitterHandleWidth(): number
 		const handleCenterX = grooveX + grooveWidth * ratio;
 		const handleY = (option.rect.height() - handleH) / 2;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Highlight).toCss());
 
 		painter.fillRect(new CRect(handleCenterX - handleW / 2,
@@ -388,11 +388,11 @@ override splitterHandleWidth(): number
 		if (radius <= 0)
 			return;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Base).toCss());
 		painter.fillEllipse(centerX, centerY, radius, radius);
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			option.palette.color(CPaletteColorRole.WindowText).toCss());
 		painter.setLineWidth(1);
 		painter.drawEllipse(centerX, centerY, radius, radius);
@@ -407,20 +407,20 @@ override splitterHandleWidth(): number
 		const needleX = centerX + Math.cos(angle) * needleLength;
 		const needleY = centerY + Math.sin(angle) * needleLength;
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			option.palette.color(CPaletteColorRole.Highlight).toCss());
 		painter.setLineWidth(2);
 		painter.drawLine(centerX, centerY, needleX, needleY);
 
 		const centerRadius = Math.max(2, radius * 0.08);
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Highlight).toCss());
 		painter.fillEllipse(centerX, centerY, centerRadius, centerRadius);
 		const tickCount = 11;
 		const tickOuterRadius = radius - 5;
 		const tickInnerRadius = radius - 11;
 
-		painter.setStrokeStyle(option.palette.color(CPaletteColorRole.WindowText).toCss());
+		painter.setPen(option.palette.color(CPaletteColorRole.WindowText).toCss());
 		painter.setLineWidth(1);
 
 		for (let i = 0; i < tickCount; ++i) {
@@ -441,7 +441,7 @@ override splitterHandleWidth(): number
 			{ ratio: 1, value: option.maximum }
 		];
 
-		painter.setFillStyle(option.palette.color(CPaletteColorRole.WindowText).toCss());
+		painter.setBrush(option.palette.color(CPaletteColorRole.WindowText).toCss());
 
 			painter.setFont(new CFont("sans-serif", 11));
 		painter.setTextAlign("center");
@@ -472,16 +472,16 @@ override splitterHandleWidth(): number
 			: (option.value - option.minimum) / range;
 		const fillWidth = option.rect.width() * ratio;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Base).toCss());
 		painter.fillRect(option.rect);
 
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Highlight).toCss());
 		painter.fillRect(new CRect(0, 0, fillWidth,
 			option.rect.height()));
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			option.palette.color(CPaletteColorRole.WindowText).toCss());
 		painter.strokeRect(option.rect);
 
@@ -490,7 +490,7 @@ override splitterHandleWidth(): number
 		const textRole = enabled? CPaletteColorRole.Text
 			: CPaletteColorRole.DisabledText;
 
-		painter.setFillStyle(option.palette.color(textRole).toCss());
+		painter.setBrush(option.palette.color(textRole).toCss());
 		painter.setFont(option.font);
 		painter.setTextAlign("center");
 		painter.setTextBaseline("middle");
@@ -541,14 +541,14 @@ override splitterHandleWidth(): number
 		const titlePadding = 4;
 		const frameY = 8;
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			palette.color(CPaletteColorRole.WindowText).toCss()
 		);
 
 		const textRole = option.state & CStyleState.Enabled ?
 			CPaletteColorRole.Text : CPaletteColorRole.DisabledText;
 
-		painter.setFillStyle(palette.color(textRole).toCss());
+		painter.setBrush(palette.color(textRole).toCss());
 		painter.setFont(option.font);
 
 		if (title.length === 0) {
@@ -605,11 +605,11 @@ override splitterHandleWidth(): number
     override drawScrollBar(painter: CPainter, option: CStyleOptionScrollBar): void {
 		const enabled = (option.state & CStyleState.Enabled) !== 0;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Base).toCss());
 		painter.fillRect(option.rect);
 
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Button).toCss());
 
 		if (option.orientation === COrientation.Horizontal) {
@@ -619,12 +619,12 @@ override splitterHandleWidth(): number
 				option.rect.width() - option.buttonSize, 0,
 				option.buttonSize, option.rect.height()));
 
-			painter.setFillStyle(
+			painter.setBrush(
 				option.palette.color(CPaletteColorRole.Window).toCss());
 			painter.fillRect(new CRect(option.trackStart, 0,
 				option.trackLength, option.rect.height()));
 
-			painter.setFillStyle(
+			painter.setBrush(
 				option.palette.color(CPaletteColorRole.Highlight).toCss());
 			painter.fillRect(new CRect(option.thumbStart, 0,
 				option.thumbLength, option.rect.height()));
@@ -635,12 +635,12 @@ override splitterHandleWidth(): number
 				option.rect.height() - option.buttonSize,
 				option.rect.width(), option.buttonSize));
 
-			painter.setFillStyle(
+			painter.setBrush(
 				option.palette.color(CPaletteColorRole.Window).toCss());
 			painter.fillRect(new CRect(0, option.trackStart,
 				option.rect.width(), option.trackLength));
 
-			painter.setFillStyle(
+			painter.setBrush(
 				option.palette.color(CPaletteColorRole.Highlight).toCss());
 			painter.fillRect(new CRect(0, option.thumbStart,
 				option.rect.width(), option.thumbLength));
@@ -649,12 +649,12 @@ override splitterHandleWidth(): number
 		const textRole = enabled? CPaletteColorRole.ButtonText
 			: CPaletteColorRole.DisabledText;
 
-		painter.setFillStyle(option.palette.color(textRole).toCss());
+		painter.setBrush(option.palette.color(textRole).toCss());
 		painter.setFont(option.font);
 		painter.setTextAlign("center");
 		painter.setTextBaseline("middle");
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			option.palette.color(CPaletteColorRole.WindowText).toCss());
 		painter.strokeRect(option.rect);
 	}
@@ -675,18 +675,18 @@ override splitterHandleWidth(): number
 		const centerX = indicatorX + indicatorSize / 2;
 		const centerY = indicatorY + indicatorSize / 2;
 
-		painter.setFillStyle(option.palette.color(CPaletteColorRole.Base).toCss());
+		painter.setBrush(option.palette.color(CPaletteColorRole.Base).toCss());
 		painter.fillRect(option.rect);
 
-		painter.setStrokeStyle(option.palette.color(CPaletteColorRole.WindowText).toCss());
+		painter.setPen(option.palette.color(CPaletteColorRole.WindowText).toCss());
 		painter.drawEllipse(centerX, centerY, indicatorSize / 2, indicatorSize / 2);
 
 		if (checked) {
-			painter.setFillStyle(option.palette.color(CPaletteColorRole.Highlight).toCss());
+			painter.setBrush(option.palette.color(CPaletteColorRole.Highlight).toCss());
 			painter.fillEllipse(centerX, centerY, 4, 4);
 		}
 
-		painter.setFillStyle(option.palette.color(enabled ? CPaletteColorRole.Text
+		painter.setBrush(option.palette.color(enabled ? CPaletteColorRole.Text
 					: CPaletteColorRole.DisabledText).toCss());
 
 		painter.setFont(option.font);
@@ -721,7 +721,7 @@ override splitterHandleWidth(): number
 		const palette = option.palette;
 		const tabHeight = option.tabHeight;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.Base).toCss()
 		);
 		painter.fillRect(
@@ -746,10 +746,10 @@ override splitterHandleWidth(): number
 				backgroundRole = CPaletteColorRole.Hover;
 			}
 
-			painter.setFillStyle(
+			painter.setBrush(
 				palette.color(backgroundRole).toCss()
 			);
-			painter.setStrokeStyle(
+			painter.setPen(
 				palette.color(foregroundRole).toCss()
 			);
 			painter.drawRoundedRect(
@@ -763,7 +763,7 @@ override splitterHandleWidth(): number
 			else if (tab.current || tab.pressed || tab.hovered)
 				textRole = CPaletteColorRole.HighlightedText;
 
-			painter.setFillStyle(palette.color(textRole).toCss());
+			painter.setBrush(palette.color(textRole).toCss());
 			painter.setFont(option.font);
 			painter.setTextAlign("center");
 			painter.setTextBaseline("middle");
@@ -782,17 +782,17 @@ override splitterHandleWidth(): number
     override drawToolTip(painter: CPainter, option: CStyleOptionToolTipWidget): void {
 		const palette = option.palette;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.ToolTipBase).toCss()
 		);
 		painter.fillRect(option.rect);
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			palette.color(CPaletteColorRole.WindowText).toCss()
 		);
 		painter.strokeRect(option.rect);
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.ToolTipText).toCss()
 		);
 		painter.setFont(option.font);
@@ -959,7 +959,7 @@ override splitterHandleWidth(): number
 			const backgroundRole = active? CPaletteColorRole.Highlight
 				: CPaletteColorRole.Button;
 
-			painter.setFillStyle(palette.color(backgroundRole).toCss());
+			painter.setBrush(palette.color(backgroundRole).toCss());
 			painter.fillRect(rect);
 		}
 
@@ -1105,11 +1105,11 @@ override splitterHandleWidth(): number
     * @param option Option.
     */
     override drawToolBar(painter: CPainter, option: CStyleOptionToolBar): void {
-		painter.setFillStyle(
+		painter.setBrush(
 			option.palette.color(CPaletteColorRole.Window).toCss());
 		painter.fillRect(option.rect);
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			option.palette.color(CPaletteColorRole.Mid).toCss());
 		painter.strokeRect(option.rect);
 	}
@@ -1165,11 +1165,11 @@ override splitterHandleWidth(): number
 		const rect = option.rect;
 
         const focused = (option.state & CStyleState.HasFocus) !== 0;
-        painter.setFillStyle(palette.color(focused
+        painter.setBrush(palette.color(focused
             ? CPaletteColorRole.Highlight : CPaletteColorRole.Window).toCss());
         painter.fillRect(rect);
 
-        painter.setStrokeStyle(palette.color(focused
+        painter.setPen(palette.color(focused
             ? CPaletteColorRole.HighlightedText : CPaletteColorRole.Mid).toCss());
         painter.setLineWidth(3);
 
@@ -1226,10 +1226,10 @@ override splitterHandleWidth(): number
 			textRole = CPaletteColorRole.Text;
 		}
 
-		painter.setFillStyle(palette.color(backgroundRole).toCss());
+		painter.setBrush(palette.color(backgroundRole).toCss());
 		painter.fillRect(option.rect);
 
-		painter.setStrokeStyle(palette.color(CPaletteColorRole.Mid).toCss());
+		painter.setPen(palette.color(CPaletteColorRole.Mid).toCss());
 		painter.drawLine(0, option.rect.height() - 0.5,
 			option.rect.width(), option.rect.height() - 0.5
 		);
@@ -1244,7 +1244,7 @@ override splitterHandleWidth(): number
         painter.save();
         try {
             painter.clipRect(option.rect);
-            painter.setStrokeStyle(palette.color(textRole).toCss());
+            painter.setPen(palette.color(textRole).toCss());
             painter.setLineWidth(1);
             if (option.current) {
                 painter.drawLine(centerX - 4, centerY - 2, centerX, centerY + 2);
@@ -1270,12 +1270,12 @@ override splitterHandleWidth(): number
 			? CPaletteColorRole.Text
 			: CPaletteColorRole.DisabledText;
 
-		painter.setFillStyle(
+		painter.setBrush(
 			palette.color(CPaletteColorRole.Base).toCss()
 		);
 		painter.fillRect(option.rect);
 
-		painter.setStrokeStyle(
+		painter.setPen(
 			palette.color(CPaletteColorRole.WindowText).toCss()
 		);
 		painter.strokeRect(option.rect);
@@ -1303,7 +1303,7 @@ override splitterHandleWidth(): number
         const bottom = Math.floor(rect.y() + rect.height() - inset - 1);
         if (right <= left || bottom <= top) return;
         painter.save();
-        painter.setFillStyle(option.palette.color(colorRole).toCss());
+        painter.setBrush(option.palette.color(colorRole).toCss());
         for (let x = left; x <= right; x += 2) {
             painter.fillRect(new CRect(x, top, 1, 1));
             painter.fillRect(new CRect(x, bottom, 1, 1));

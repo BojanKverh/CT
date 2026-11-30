@@ -40,7 +40,8 @@ export enum CEchoMode {
     NoEcho
 }
 
-type CLineEditValidator = CValidator | ((text: string) => boolean);
+/** Validator object with three-state validation, or a predicate that accepts or rejects the complete input text. */
+export type CLineEditValidator = CValidator | ((text: string) => boolean);
 
 type CLineEditState = { text: string; cursorPosition: number; selectionAnchor: number };
 type CLineEditUndoGroup = "insert" | "backspace" | "delete" | null;
@@ -327,7 +328,7 @@ export class CLineEdit extends CWidget {
         painter.save();
         painter.clipRect(rect);
         // Erase text, selection and caret underneath the complete button area.
-        painter.setFillStyle(palette.color(CPaletteColorRole.Base).toCss());
+        painter.setBrush(palette.color(CPaletteColorRole.Base).toCss());
         painter.fillRect(rect);
         const bg = palette.color(this.isEnabled()
             ? CPaletteColorRole.PlaceholderText : CPaletteColorRole.DisabledText).toCss();
@@ -697,7 +698,7 @@ export class CLineEdit extends CWidget {
 
 		if (this.#m_validationError) {
 			painter.save();
-			painter.setStrokeStyle("#d32f2f");
+			painter.setPen("#d32f2f");
 			painter.setLineWidth(2);
 			painter.strokeRect(new CRect(1, 1,
 				Math.max(0, this.width() - 2), Math.max(0, this.height() - 2)));

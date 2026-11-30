@@ -77,20 +77,6 @@ export class CPainter {
     }
 
     /**
-    * Changes the brush color used for subsequent filled shapes. Widget code normally uses CPainter.setBrush().
-    */
-    setFillStyle(style: string): void {
-        this.#m_engine.setFillStyle(style);
-    }
-
-    /**
-    * Changes the pen color used for subsequent text and outlines. Widget code normally uses CPainter.setPen().
-    */
-    setStrokeStyle(style: string): void {
-        this.#m_engine.setStrokeStyle(style);
-    }
-
-    /**
     * Changes outline thickness in logical pixels for subsequent drawing.
     */
     setLineWidth(width: number): void {
@@ -177,7 +163,7 @@ export class CPainter {
         this.#m_engine.setFillStyle(brush);
     }
 
-    /** Sets the pen used for stroking shapes. */
+    /** Sets the pen color used for text, lines and shape outlines. */
     setPen(pen: string): void {
         this.#m_engine.setStrokeStyle(pen);
     }

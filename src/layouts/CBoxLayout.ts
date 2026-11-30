@@ -35,7 +35,12 @@ export class CBoxLayout extends CLayout {
 		return this.#m_direction;
 	}
 
-    /** Adds a widget with an optional stretch factor. */
+    /**
+     * Adds a widget with an optional stretch factor and alignment within its allocated space.
+     * @param widget Control managed by this layout.
+     * @param stretch Relative share of extra space along the box axis. Defaults to 0.
+     * @param alignment Alignment flags. This is the third argument; pass 0 for stretch when only alignment is needed.
+     */
     override addWidget(widget: CWidget, stretch = 0, alignment: CAlignment | 0 = 0): void {
         const item = new CBoxLayoutItem(widget, stretch);
         item.setAlignment(alignment);
@@ -53,7 +58,12 @@ export class CBoxLayout extends CLayout {
             horizontal ? CSizePolicyType.Minimum : CSizePolicyType.Fixed));
     }
 
-    /** Adds all widgets from another layout with an optional stretch factor. */
+    /**
+     * Wraps another layout in a child widget and adds it with the specified stretch and alignment.
+     * @param layout Layout installed on the generated child widget.
+     * @param stretch Relative share of extra space along the box axis. Defaults to 0.
+     * @param alignment Alignment flags, supplied after the stretch argument.
+     */
     addLayout(layout: CLayout, stretch = 0, alignment: CAlignment | 0 = 0): void {
 		const widget = new CWidget();
 		widget.setLayout(layout);
@@ -222,6 +232,11 @@ export class CBoxLayout extends CLayout {
         const weights: number[] = [], priorities: number[] = [];
         const horizontal = this.#m_direction === CBoxLayoutDirection.LeftToRight;
         const hasSpacer = this.#hasStretchSpacer();
+        const hasExplicitStretch = this.items().some(item => {
+            const policy = item.sizePolicy();
+            return (item as CBoxLayoutItem).stretch() > 0
+                || (horizontal ? policy.horizontalStretch() : policy.verticalStretch()) > 0;
+        });
         const hasExpanding = this.items().some(item => {
             const policy = item.sizePolicy();
             const axis = horizontal ? policy?.horizontalPolicy() : policy?.verticalPolicy();
@@ -236,17 +251,19 @@ export class CBoxLayout extends CLayout {
             const policy = item instanceof CSpacerItem ? item.sizePolicy() : widget?.sizePolicy();
             const axisPolicy = horizontal ? policy?.horizontalPolicy() : policy?.verticalPolicy();
             const stretch = item.stretch() || (horizontal ? policy?.horizontalStretch() : policy?.verticalStretch()) || 0;
-            minimums.push(bounds.minimum); preferred.push(bounds.preferred); maximums.push(CLayout.itemAxisAlignment(item, horizontal) ? Number.MAX_SAFE_INTEGER : bounds.maximum);
+            minimums.push(bounds.minimum); preferred.push(bounds.preferred); maximums.push(CLayout.itemAxisAlignment(item, horizontal)
+                || (stretch > 0 && axisPolicy === CSizePolicyType.Fixed)
+                ? Number.MAX_SAFE_INTEGER : bounds.maximum);
             weights.push(stretch || 1);
             priorities.push(stretch > 0 ? 3
-                : axisPolicy !== undefined && CSizePolicy.isExpanding(axisPolicy) ? 2 : hasSpacer ? 0 : hasExpanding ? 1 : 3);
+                : axisPolicy !== undefined && CSizePolicy.isExpanding(axisPolicy) ? 2 : hasSpacer ? 0 : hasExpanding || hasExplicitStretch ? 1 : 3);
         }
         const totalPreferred = preferred.reduce((a, b) => a + b, 0);
         const totalMinimum = minimums.reduce((a, b) => a + b, 0);
         if (available >= totalPreferred) {
             const sizes = [...preferred];
             let extra = available - totalPreferred;
-            // Prefer expanding policies while retaining legacy stretch ratios when none expand.
+            // Allocate to explicit stretch first, then expanding policies, then other growable items.
             for (const priority of [3, 2, 1]) {
                 while (extra > 1e-9) {
                     const active = sizes.map((_, i) => i).filter(i =>

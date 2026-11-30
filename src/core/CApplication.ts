@@ -74,7 +74,9 @@ type CNativeTextEditor = CWidget & {
 
 type TabPosition = { widgets: CWidget[]; index: number };
 type SavedFocus = { boundary: CWidget | null; widget: CWidget | null; position: TabPosition | null };
-type CApplicationPaintDevice = CPaintDevice & {
+/** Paint device accepted by CApplication, with viewport resizing in logical pixels and a device pixel ratio. */
+export type CApplicationPaintDevice = CPaintDevice & {
+    /** Resize the backing surface; return true when the surface dimensions or pixel ratio changed. */
     resize(width: number, height: number, pixelRatio: number): boolean;
 };
 
@@ -1501,6 +1503,18 @@ export class CApplication extends CObject {
 		}
 	}
 
+    #keyboardBoundary(): CWidget | null {
+        const focus = this.#m_focusWidget;
+        for (let i = this.#m_popupWidgets.length - 1; i >= 0; --i) {
+            const popup = this.#m_popupWidgets[i]!;
+            if (focus !== null && this.#belongsToModal(focus, popup)) return popup;
+            // A non-focusing popup shares keyboard input only with its original owner.
+            if (popup.takesKeyboardFocus() || focus === null || this.#m_popupFocus.get(popup) !== focus)
+                return popup;
+        }
+        return this.topModalWidget();
+    }
+
 	#dispatchKeyEvent(type: CEventType, keyboardEvent: KeyboardEvent): void {
         if (this.#isExternalDomEvent(keyboardEvent)) return;
         if (this.#nativeEditor !== null && keyboardEvent.target === this.canvas() &&
@@ -1513,8 +1527,7 @@ export class CApplication extends CObject {
 			return;
 		}
 
-        const boundary = this.#m_popupWidgets[this.#m_popupWidgets.length - 1]
-            ?? this.topModalWidget();
+        const boundary = this.#keyboardBoundary();
         const focus = this.#m_focusWidget;
         let target = (focus !== null && focus.isVisible() && focus.isEnabled()
             && (boundary === null || this.#belongsToModal(focus, boundary)) ? focus : null)
@@ -1627,7 +1640,7 @@ export class CApplication extends CObject {
     #clipboardEditor(mode: "cut"): CClipboardEditor | CClipboardCutTarget | null;
     #clipboardEditor(mode: "copy" | "paste" | "cut" | "edit" = "edit"): CClipboardSource | CClipboardPasteTarget | CClipboardCutTarget | null {
         let widget = this.#m_focusWidget;
-        const boundary = this.#m_popupWidgets[this.#m_popupWidgets.length - 1] ?? this.topModalWidget();
+        const boundary = this.#keyboardBoundary();
         if (widget === null || (boundary !== null && boundary !== undefined && !this.#belongsToModal(widget, boundary))) return null;
         // Validate the whole ancestry before touching the clipboard.
         for (let owner: CWidget | null = widget; owner !== null; owner = owner.parent()) {
@@ -1700,8 +1713,7 @@ export class CApplication extends CObject {
 	#dispatchShortcut(focused: CWidget, event: CKeyEvent): boolean {
 		const recorder = focused as CWidget & { capturesShortcuts?: () => boolean };
 		if (recorder.capturesShortcuts?.() === true) return false;
-		const boundary = this.#m_popupWidgets[this.#m_popupWidgets.length - 1]
-			?? this.topModalWidget();
+		const boundary = this.#keyboardBoundary();
 		if (boundary && !this.#belongsToModal(focused, boundary)) return false;
 		const path: CWidget[] = [];
 		let current: CWidget | null = focused;

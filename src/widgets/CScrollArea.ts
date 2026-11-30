@@ -1,4 +1,5 @@
 /** @module Widgets/CScrollArea */
+import { CSize } from "../geometry/CSize.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CWidget } from "./CWidget.js";
 import { CFrame } from "./CFrame.js";
@@ -45,6 +46,29 @@ export class CScrollArea extends CFrame {
 		this.#updateGeometry();
 	}
 
+    /** Preferred viewport size based on the content's layout hint or explicit size, including the frame. */
+    override sizeHint(): CSize {
+        const content = this.#m_widget;
+        if (content === null) return super.sizeHint();
+        const hint = content.sizeHint();
+        const frame = 2 * this.frameWidth();
+        return new CSize(
+            Math.max(content.minimumWidth(), Math.min(content.maximumWidth(), hint.width() || content.width())) + frame,
+            Math.max(content.minimumHeight(), Math.min(content.maximumHeight(), hint.height() || content.height())) + frame);
+    }
+
+    override hasHeightForWidth(): boolean {
+        return this.#m_widget?.hasHeightForWidth() ?? false;
+    }
+
+    override heightForWidth(width: number): number {
+        const content = this.#m_widget;
+        if (content === null || !content.hasHeightForWidth()) return -1;
+        const frame = 2 * this.frameWidth();
+        const height = content.heightForWidth(Math.max(0, width - frame));
+        return height < 0 ? -1 : Math.max(content.minimumHeight(), Math.min(content.maximumHeight(), height)) + frame;
+    }
+
     /**
     * Returns the clipped container displaying the scrolled content. Its size excludes visible scroll bars and the frame.
     */
@@ -73,6 +97,7 @@ export class CScrollArea extends CFrame {
 
 		this.#m_widget = widget;
 		widget.setParent(this.#m_viewport);
+        this.updateGeometry();
 
 		this.#m_scrollX = 0;
 		this.#m_scrollY = 0;

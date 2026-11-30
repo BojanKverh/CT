@@ -362,7 +362,7 @@ function showLogoAnimationDemo(parent: CWidget): void {
 class RedWidget extends CWidget {
 	#m_color: string = "#ffa0a0";
     protected override paintEvent(painter: CPainter): void {
-        painter.setFillStyle(this.#m_color);
+        painter.setBrush(this.#m_color);
         painter.fillRect(
             new CRect(0, 0, this.width(), this.height())
         );
@@ -383,7 +383,7 @@ class RedWidget extends CWidget {
 class GreenWidget extends CWidget {
 	#m_color: string = "#00a000";
     protected override paintEvent(painter: CPainter): void {
-        painter.setFillStyle(this.#m_color);
+        painter.setBrush(this.#m_color);
         painter.fillRect(
             new CRect(0, 0, this.width(), this.height())
         );
@@ -406,7 +406,7 @@ class BlueWidget extends CWidget {
 	#m_color = "blue";
 
 	protected override paintEvent(painter: CPainter): void {
-		painter.setFillStyle(this.#m_color);
+		painter.setBrush(this.#m_color);
 		painter.fillRect(new CRect(0, 0, this.width(), this.height()));
 	}
 
@@ -425,11 +425,11 @@ class BlueWidget extends CWidget {
 
 class ScrollContentWidget extends CWidget {
 	protected override paintEvent(painter: CPainter): void {
-		painter.setFillStyle("#ffffff");
+		painter.setBrush("#ffffff");
 		painter.fillRect(new CRect(0, 0, this.width(), this.height()));
 
-		painter.setStrokeStyle("#d0d0d0");
-		painter.setFillStyle("#202020");
+		painter.setPen("#d0d0d0");
+		painter.setBrush("#202020");
 		painter.setFont(new CFont("sans-serif", 14));
 
 		for (let x = 0; x <= this.width(); x += 100) {
@@ -442,16 +442,16 @@ class ScrollContentWidget extends CWidget {
 			painter.drawText(`${y}`, 4, y + 18);
 		}
 
-		painter.setFillStyle("#f0f0f0");
+		painter.setBrush("#f0f0f0");
 		painter.fillRect(new CRect(120, 100, 220, 120));
 
-		painter.setFillStyle("#202020");
+		painter.setBrush("#202020");
 		painter.drawText("Top-left area", 140, 140);
 
-		painter.setFillStyle("#f0f0f0");
+		painter.setBrush("#f0f0f0");
 		painter.fillRect(new CRect(700, 500, 220, 120));
 
-		painter.setFillStyle("#202020");
+		painter.setBrush("#202020");
 		painter.drawText("Bottom-right area", 720, 540);
 	}
 }
@@ -800,10 +800,10 @@ class DragSourceWidget extends CWidget {
 	}
 
 	protected override paintEvent(painter: CPainter): void {
-		painter.setFillStyle("#4080e0");
+		painter.setBrush("#4080e0");
 		painter.fillRect(new CRect(0, 0, this.width(), this.height()));
 
-		painter.setFillStyle("#ffffff");
+		painter.setBrush("#ffffff");
 		painter.drawText("Drag me", 20, 35);
 	}
 
@@ -859,10 +859,10 @@ class DropTargetWidget extends CWidget {
 	}
 
 	protected override paintEvent(painter: CPainter): void {
-		painter.setFillStyle(this.#m_dragOver ? "#80d080" : "#50a050");
+		painter.setBrush(this.#m_dragOver ? "#80d080" : "#50a050");
 		painter.fillRect(new CRect(0, 0, this.width(), this.height()));
 
-		painter.setFillStyle("#ffffff");
+		painter.setBrush("#ffffff");
 		painter.drawText(this.#m_text, 15, 35);
 	}
 
@@ -1201,7 +1201,10 @@ function showCategoryButtonDemo(parent: CWidget): void {
     const status = new CLabel(dialog); status.setText("Period: Week"); layout.addWidget(status);
     period.currentIndexChanged.connect(() => status.setText(`Period: ${period.currentText() || "none"}`));
     const disable = new CCheckBox(dialog); disable.setText("Disable Week"); disable.toggled.connect(value => period.setItemEnabled(1, !value)); layout.addWidget(disable);
-    const close = new CPushButton(dialog); close.setText("Close"); close.clicked.connect(() => dialog.reject()); layout.addWidget(close);
+    const close = new CPushButton(dialog); 
+    close.setText("Close"); 
+    close.clicked.connect(() => dialog.reject()); 
+    layout.addWidget(close, 0, CAlignment.Center);
     dialog.setLayout(layout); dialog.open(); mode.setFocus();
 }
 
@@ -1220,7 +1223,10 @@ function showToggleSwitchDemo(parent: CWidget, darkThemeAction: CAction): void {
     const status = new CLabel(dialog); status.setText("Notifications: on");
     notifications.toggled.connect(checked => status.setText(`Notifications: ${checked ? "on" : "off"}`)); layout.addWidget(status);
     const disabled = new CToggleSwitch(dialog); disabled.setText("Disabled switch"); disabled.setChecked(true); disabled.setEnabled(false); layout.addWidget(disabled);
-    const close = new CPushButton(dialog); close.setText("Close"); close.clicked.connect(() => dialog.reject()); layout.addWidget(close);
+    const close = new CPushButton(dialog); 
+    close.setText("Close"); 
+    close.clicked.connect(() => dialog.reject()); 
+    layout.addWidget(close, 0, CAlignment.Center);
     dialog.setLayout(layout); dialog.open(); theme.setFocus();
 }
 
@@ -1526,7 +1532,7 @@ class CollapsibleGroupScrollArea extends CScrollArea {
 
 function showCollapsibleGroupDemo(parent: CWidget): void {
     const dialog = new CDialog(parent); dialog.setWindowTitle("Collapsible group boxes");
-    dialog.setMinimumSize(400, 240); dialog.setGeometry(0, 0, 640, 520);
+    dialog.setMinimumSize(400, 240);
     const layout = new CVBoxLayout(); layout.setContentsMargins(16, 16, 16, 16); layout.setSpacing(12);
     const scrollArea = new CollapsibleGroupScrollArea(dialog);
     const content = new CWidget();
@@ -1559,7 +1565,11 @@ function showCollapsibleGroupDemo(parent: CWidget): void {
     disableFields.toggled.connect(disabled => scrollArea.setEnabled(!disabled));
     layout.addWidget(disableFields);
     layout.addWidget(scrollArea, 1);
-    const close = new CPushButton(dialog); close.setText("Close"); close.clicked.connect(() => dialog.reject()); layout.addWidget(close);
+    const close = new CPushButton(dialog);
+    close.setText("Close");
+    close.setMinimumSize(120, 36);
+    close.clicked.connect(() => dialog.reject());
+    layout.addWidget(close, 0, CAlignment.Center);
     dialog.setLayout(layout); dialog.open();
 }
 
@@ -1573,7 +1583,11 @@ function showLabelLinksDemo(parent: CWidget): void {
     const status = new CLabel(dialog); status.setWordWrap(true); status.setText("External opening is off: links only update this message."); layout.addWidget(status);
     links.linkActivated.connect(url => status.setText(`linkActivated: ${url}`));
     const external = new CCheckBox(dialog); external.setText("Open external links in the browser"); external.toggled.connect(value => links.setOpenExternalLinks(value)); layout.addWidget(external);
-    const close = new CPushButton(dialog); close.setText("Close"); close.clicked.connect(() => dialog.reject()); layout.addWidget(close);
+    const close = new CPushButton(dialog); 
+    close.setText("Close"); 
+    close.clicked.connect(() => dialog.reject()); 
+    layout.addWidget(close, 0, CAlignment.Center);
+    close.setMinimumSize(120, 36);
     dialog.setLayout(layout); dialog.open(); links.setFocus();
 }
 
@@ -1626,7 +1640,10 @@ function showFlowLayoutDemo(parent: CWidget): void {
     const vertical = new CSpinBox(settings); vertical.setRange(0, 32); vertical.setValue(10);
     vertical.valueChanged.connect(value => flow.setVerticalSpacing(value)); form.addRow("Vertical gap:", vertical);
     settings.setLayout(form); layout.addWidget(settings);
-    const close = new CPushButton(dialog); close.setText("Close"); close.clicked.connect(() => dialog.reject()); layout.addWidget(close);
+    const close = new CPushButton(dialog); 
+    close.setText("Close"); 
+    close.clicked.connect(() => dialog.reject()); 
+    layout.addWidget(close, 0, CAlignment.Right);
     dialog.setLayout(layout); dialog.open();
 }
 
@@ -1642,7 +1659,7 @@ function showLoadingOverlayDemo(parent: CWidget): void {
     target.setLayout(form); row.addWidget(target);
     const other = new CWidget(panels); const otherForm = new CFormLayout();
     const editable = new CLineEdit(other); editable.setText("This field stays available"); otherForm.addRow("Other panel:", editable);
-    other.setLayout(otherForm); row.addWidget(other); panels.setLayout(row); layout.addWidget(panels);
+    other.setLayout(otherForm); row.addWidget(other); panels.setLayout(row); layout.addWidget(panels, 1);
     const overlay = new CLoadingOverlay(target);
     const controls = new CWidget(dialog); const buttons = new CHBoxLayout(); buttons.setContentsMargins(0, 0, 0, 0);
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -1668,7 +1685,7 @@ function showBusyIndicatorDemo(parent: CWidget): void {
     const panel = new CWidget(dialog); const row = new CHBoxLayout(); row.setContentsMargins(0, 0, 0, 0);
     const busy = new CBusyIndicator(panel); busy.setIndicatorSize(48); row.addWidget(busy);
     const message = new CLabel(panel); message.setText("Working…"); row.addWidget(message); row.addStretch(1);
-    panel.setLayout(row); layout.addWidget(panel);
+    panel.setLayout(row); layout.addWidget(panel, 1);
     const formPanel = new CWidget(dialog); const form = new CFormLayout();
     const duration = new CSpinBox(formPanel); duration.setRange(100, 3000); duration.setValue(1000);
     duration.valueChanged.connect(value => busy.setCycleDuration(value)); form.addRow("Cycle (ms):", duration);
@@ -1706,7 +1723,7 @@ function showRatingDemo(parent: CWidget): void {
     readOnly.toggled.connect(value => rating.setReadOnly(value));
     const disabled = new CCheckBox(settings); disabled.setText("Disabled"); form.addRow(disabled);
     disabled.toggled.connect(value => rating.setEnabled(!value));
-    settings.setLayout(form); layout.addWidget(settings);
+    settings.setLayout(form); layout.addWidget(settings, 1);
     const controls = new CWidget(dialog); const buttons = new CHBoxLayout(); buttons.setContentsMargins(0, 0, 0, 0);
     const clear = new CPushButton(controls); clear.setText("Clear rating");
     clear.clicked.connect(() => rating.setValue(0)); buttons.addWidget(clear); buttons.addStretch(1);
@@ -1724,7 +1741,7 @@ function showNavigationPathDemo(parent: CWidget): void {
     hint.setWordWrap(true); layout.addWidget(hint);
     const navigation = new CNavigationPath(dialog);
     const fullPath = ["Company", "Sales", "Financial year 2026", "Issued documents", "Invoices", "Invoice 2026-0042"];
-    navigation.setPath(fullPath); layout.addWidget(navigation);
+    navigation.setPath(fullPath); layout.addWidget(navigation, 1);
     const current = new CLabel(dialog); current.setText("Current page: Invoice 2026-0042"); layout.addWidget(current);
     navigation.activated.connect((index, text) => {
         navigation.setPath(navigation.path().slice(0, index + 1));
@@ -1762,14 +1779,15 @@ function showSplitButtonDemo(parent: CWidget): void {
     });
     button.setDefaultAction(actions[0]!);
     button.setMenu(menu);
-    layout.addWidget(button);
+    layout.addWidget(button, 0, CAlignment.Right);
     layout.addWidget(result);
     const enabled = new CCheckBox(dialog);
     enabled.setText("Enable split button"); enabled.setChecked(true);
     enabled.toggled.connect(value => actions[0]!.setEnabled(value));
     layout.addWidget(enabled);
+    layout.addStretch(1);
     const close = new CPushButton(dialog); close.setText("Close");
-    close.clicked.connect(() => dialog.reject()); layout.addWidget(close);
+    close.clicked.connect(() => dialog.reject()); layout.addWidget(close, 0, CAlignment.Center);
     dialog.setLayout(layout);
     // The popup and actions are borrowed by the button, so the demo releases them.
     const cleanup = (): void => {
@@ -1879,7 +1897,7 @@ mainWindow.setGeometry(0, 0, canvas.width, canvas.height);
 class DemoSurface extends RedWidget {
     #background: string | null = null;
     protected override paintEvent(painter: CPainter): void {
-        painter.setFillStyle(this.color());
+        painter.setBrush(this.color());
         painter.fillRect(this.rect());
     }
     override color(): string { return this.#background ?? this.palette().color(CPaletteColorRole.Window).toHex(); }
@@ -3269,7 +3287,15 @@ uploadDemoAction.triggered.connect(() => {
     const layout = new CVBoxLayout();
     layout.addWidget(files, 1);
     layout.addWidget(status);
-    layout.addWidget(submit);
+    const hbox = new CHBoxLayout;
+    hbox.addWidget(submit);
+    hbox.addStretch(1);
+    const close = new CPushButton(dialog);
+    close.setText("Close");
+    close.setMaximumSize(150, 36);
+    close.clicked.connect(() => dialog.close());
+    hbox.addWidget(close);
+    layout.addLayout(hbox);
     dialog.setLayout(layout);
     dialog.exec();
 });

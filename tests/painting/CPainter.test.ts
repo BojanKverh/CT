@@ -100,20 +100,20 @@ describe("CPainter", () => {
         );
     });
 
-    test("sets fill style", () => {
+    test("sets brush", () => {
         const device = new TestPaintDevice();
         const painter = new CPainter(device);
 
-        painter.setFillStyle("#ff0000");
+        painter.setBrush("#ff0000");
 
         expect(device.engine.setFillStyle).toHaveBeenCalledWith("#ff0000");
     });
 
-    test("sets stroke style", () => {
+    test("sets pen", () => {
         const device = new TestPaintDevice();
         const painter = new CPainter(device);
 
-        painter.setStrokeStyle("#00ff00");
+        painter.setPen("#00ff00");
 
         expect(device.engine.setStrokeStyle).toHaveBeenCalledWith("#00ff00");
     });

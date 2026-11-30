@@ -86,7 +86,7 @@ class CoveringGame extends CWidget {
         font.setPixelSize(15);
         painter.setFont(font);
         painter.setTextBaseline("middle");
-        painter.setFillStyle("#172b4d");
+        painter.setBrush("#172b4d");
         painter.drawText("Board", board.x + size / 2, board.y - 11);
         painter.drawText("Tiles", tray.x + size / 2, tray.y - 11);
 
@@ -94,9 +94,9 @@ class CoveringGame extends CWidget {
         painter.setFont(font);
 
         const draw = (x: number, y: number, text: string, fill: string, color = "#172b4d") => {
-            painter.setFillStyle(fill);
+            painter.setBrush(fill);
             painter.fillRect(new CRect(x + 1, y + 1, Math.max(0, cell - 2), Math.max(0, cell - 2)));
-            painter.setFillStyle(color);
+            painter.setBrush(color);
             painter.drawText(text, x + cell / 2, y + cell / 2);
         };
 

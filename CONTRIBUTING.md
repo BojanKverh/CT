@@ -11,7 +11,7 @@ npm run docs
 
 Open `docs-site/index.html` after the build. The output directory is generated and ignored by Git. On PowerShell, use `npm.cmd` if execution policy blocks the npm PowerShell wrapper.
 
-`typedoc.json` expands the source modules, including base classes and types referenced by the package API. Some documented source modules require source imports because the package entry point does not export them. Package examples use the `canvas-toolkit-lib` exports.
+`typedoc.json` expands the source modules, including base classes and types referenced by the package API. The supported package API is exported from `canvas-toolkit-lib`. Internal source modules are not application import paths.
 
 The generator excludes `@internal` and private declarations, keeps inherited members visible and groups members tagged `@group Signals`. A small plugin removes unused-parameter underscores from rendered parameter names. The TypeScript source signatures remain intact.
 
@@ -21,7 +21,7 @@ For a stricter build, run the generator with warnings treated as errors.
 npm run docs -- --treatWarningsAsErrors
 ```
 
-The intentionally unexported type list contains three implementation aliases that appear in public signatures. Adding a new alias to this list should follow a review of whether users need a separately documented type.
+Public signature types and extension bases must be importable from the package entry point. No TypeDoc exclusions are used to excuse missing public type exports.
 
 When documenting an API, verify defaults and behavior against its implementation and callers. Describe arguments, units, invalid input, return values, ownership, signals and effects on focus or undo history where relevant. Add short examples for operations whose call order matters.
 
@@ -41,3 +41,9 @@ The older Python audit is retained for comparisons. It uses text heuristics and 
 `npm run docs:examples` compiles every TypeScript block in source `@example` tags as a separate module against `src/index.ts`, using the project strict compiler options. The check injects no imports, variables or callbacks. Include imports from `canvas-toolkit-lib` and declare context explicitly, for example as typed parameters of a factory function. Creating widgets at runtime still requires an existing `CApplication`.
 
 Use small examples that demonstrate setup order, signals and failure handling where relevant. The checker validates types, not runtime behavior or network responses. The complete TypeScript examples in Signals and slots and Model/View are checked by the same command. Contextual fragments in the other conceptual guides remain outside this check.
+
+## Checking the package API
+
+Run `npm run test:package` after changing exports or public signatures. The check builds and packs the library, verifies that named public signature types are exported, installs the archive into a temporary consumer, and compiles `tests/public-api-consumer.mts` with strict TypeScript settings and library declaration checking enabled. Runtime imports are checked separately. No package is published by this command.
+
+Implementation classes such as the shared animation driver and list/grid rendering helpers remain outside the package entry point and are marked internal in the reference. Export additions should represent supported application or extension APIs, rather than every source symbol.

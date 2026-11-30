@@ -22,11 +22,11 @@ class SizePanel extends CWidget {
     }
 
     protected override paintEvent(painter: CPainter): void {
-        painter.setFillStyle("#eaf0f7");
+        painter.setBrush("#eaf0f7");
         painter.fillRect(this.rect());
-        painter.setStrokeStyle("#8294a8");
+        painter.setPen("#8294a8");
         painter.strokeRect(this.rect());
-        painter.setFillStyle("#192a3d");
+        painter.setBrush("#192a3d");
         painter.setFont(this.font());
         painter.drawText(`${this.label} · ${this.width()} × ${this.height()} px`, 10, 20);
         if (this.editor !== undefined) {

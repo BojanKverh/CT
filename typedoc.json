@@ -46,11 +46,6 @@
     "notExported": true
   },
   "entryPointStrategy": "expand",
-  "intentionallyNotExported": [
-    "CApplicationPaintDevice",
-    "CLineEditValidator",
-    "CLayoutAxisBounds"
-  ],
   "plugin": [
     "./tools/typedoc-parameters.mjs"
   ]

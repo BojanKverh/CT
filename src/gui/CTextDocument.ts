@@ -10,7 +10,7 @@ export type CTextFormatRange = {
 	 */
 start: number;
 		/**
-	 * Returns the number of characters in the document.
+	 * Number of UTF-16 code units covered by this range.
 	 */
 length: number;
 		/**
