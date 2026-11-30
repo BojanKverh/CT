@@ -2,7 +2,7 @@
 
 Canvas Toolkit is a framework-independent TypeScript UI toolkit that renders widgets directly onto an HTML `<canvas>`. Its object ownership, signals, widgets, layouts and model/view APIs are inspired by Qt. It does not require React, Vue or Angular.
 
-The package is currently version **0.9.0**. The API is under active development and may change. See the [changelog](CHANGELOG.md) for notable changes and migration notes.
+The package is currently version **0.9.0**. Before 1.0, the API is under active development and may change; see the [API stability policy](#api-stability-and-versioning). See the [changelog](CHANGELOG.md) for notable changes and migration notes.
 
 ## Getting started
 
@@ -126,6 +126,18 @@ dist/         Generated JavaScript, declarations and source maps
 Import runtime classes, enums and public types from `canvas-toolkit-lib`. The entry point includes extension bases for widgets, models, layouts, styles and animations, along with types used in their public signatures. Deep imports into `dist` or `src`, declarations tagged `@internal` and implementation helpers are outside the supported package API.
 
 `CFontWeight` specifies numeric font weights. Rich-text character formatting uses the separate `CTextFontWeight` string type (`"normal"` or `"bold"`).
+
+## API stability and versioning
+
+The current 0.9.0 release is pre-1.0: breaking API changes are still possible and are recorded in the [changelog](CHANGELOG.md) with migration notes.
+
+Starting with 1.0, Canvas Toolkit will follow semantic versioning for the supported public API described above:
+
+- **Major versions** may introduce breaking changes to public signatures or documented behavior and will include migration notes.
+- **Minor versions** add functionality while preserving compatibility with existing applications using the supported API.
+- **Patch versions** fix bugs and correct documentation without intentionally breaking the supported API. A correction that restores documented behavior may still change an application's observed behavior; significant corrections will be noted in the changelog.
+
+These guarantees cover public and protected extension points exposed by the package entry point. Internal helpers, deep imports, generated documentation structure and undocumented implementation details are excluded. Exact pixel output is not a compatibility guarantee; significant layout and interaction changes will be documented.
 
 ## Documentation
 

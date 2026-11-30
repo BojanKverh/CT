@@ -8,9 +8,9 @@ The repository currently declares package version **0.9.0** and has no release t
 
 ### Added
 
+- A public API stability and versioning policy in `README.md`, defining the compatibility guarantees planned for version 1.0 and later.
 - Package entry-point exports for public enums, style options, extension bases and signature types, including echo modes, validators, icons, layouts, delegates and animation configuration.
 - A strict TypeScript consumer check against the packed library, plus validation that public declaration signatures do not require unexported named types.
-
 - Optional `wrap` argument to `CApplication.focusNextWidget(forward, wrap)`. Direct calls retain circular traversal by default; pass `false` to stop at the end of the sequence.
 - Reproducible TypeDoc configuration, user guides and a separate documentation maintenance guide in `CONTRIBUTING.md`.
 - Standalone API examples with explicit imports and typed context, plus practical Signals and slots and Model/View guides.
@@ -18,8 +18,8 @@ The repository currently declares package version **0.9.0** and has no release t
 
 ### Changed
 
+- `CBoxLayout` allocates extra space to positive stretch factors before zero-stretch siblings. A stretched item with a `Fixed` size policy keeps its preferred widget size while its layout cell can grow. Existing layouts may change: for example, two 50-pixel items in 300 pixels with stretch factors 3 and 0 now receive widths 250 and 50 instead of 200 and 100. Review layouts that relied on zero-stretch items sharing surplus space.
 - Renamed the rich-text weight type in `gui/CTextCharFormat` to `CTextFontWeight` to distinguish it from the numeric `CFontWeight` enum. This type is now exported from the package entry point; source imports of the old rich-text type name need updating.
-
 - Canvas elements receive `tabindex="0"` if no tabindex is configured. Explicit tabindex values are preserved.
 - Tab and Shift+Tab can leave the canvas at the ends of the normal widget sequence. Keyboard re-entry selects the first or last eligible widget according to direction. Modal dialogs and popups retain circular traversal.
 - API reference pages show inherited members and a Signals group, hide `@internal` members and omit unused-parameter underscores from rendered signatures.
@@ -30,6 +30,9 @@ The repository currently declares package version **0.9.0** and has no release t
 
 ### Fixed
 
+- `CDialog.open()` and `exec()` initialize unset dimensions from the content size hint, including height-for-width, within minimum and maximum bounds before centering. Existing positive dimensions are retained within those bounds.
+- `CScrollArea` reports a preferred size from its content and frame, including width-dependent content height, so automatically sized dialogs reserve space for scrollable content.
+- Non-focusing completion popups no longer block typing, deletion or clipboard operations in their original editor. Focusing popups and modal boundaries continue to restrict input.
 - Typing and shortcuts in external HTML editors no longer modify the focused CT widget or prevent the HTML control's normal input handling.
 - External HTML buttons and links retain their keyboard interactions without also activating CT controls.
 - Clipboard events from external HTML controls are left to the browser, including controls inside Shadow DOM.
