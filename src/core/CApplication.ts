@@ -144,6 +144,15 @@ export class CApplication extends CObject {
 	#m_hoverWidget: CWidget | null = null;
 	#m_focusWidget: CWidget | null = null;
     #m_hiddenFocusTabPosition: TabPosition | null = null;
+    #tabEntryDirection: boolean | null = null;
+    #onCanvasFocus = (): void => {
+        const forward = this.#tabEntryDirection;
+        this.#tabEntryDirection = null;
+        if (forward === null) return;
+        this.setFocusWidget(null);
+        this.#m_hiddenFocusTabPosition = null;
+        this.focusNextWidget(forward, false);
+    };
     // Weak keys do not retain destroyed widgets or their window hierarchies.
     #m_tabOrder = new WeakMap<CWidget, { root: CWidget; position: number }>();
 	#m_updatesEnabled = false;
@@ -188,6 +197,7 @@ export class CApplication extends CObject {
 	static readonly #TOOL_TIP_OFFSET_Y = 18;
 
 	#onPointerDown = (event: PointerEvent): void => {
+        this.#tabEntryDirection = null;
         if (event.pointerType === "touch") {
             if (event.isPrimary === false) return;
             if (this.#beginTouchPan(event)) return;
@@ -255,9 +265,12 @@ export class CApplication extends CObject {
     #onCut = (event: ClipboardEvent): void => { this.#dispatchClipboardEvent("cut", event); };
     #onPaste = (event: ClipboardEvent): void => { this.#dispatchClipboardEvent("paste", event); };
     #onKeyDown = (event: KeyboardEvent): void => {
+        this.#tabEntryDirection = event.key === "Tab" && !event.ctrlKey && !event.altKey && !event.metaKey
+            ? !event.shiftKey : null;
 		this.#dispatchKeyEvent(CEventType.KeyPress, event);
 	};
 	#onKeyUp = (event: KeyboardEvent): void => {
+        if (event.key === "Tab") this.#tabEntryDirection = null;
 		this.#dispatchKeyEvent(CEventType.KeyRelease, event);
 	};
 
@@ -354,6 +367,7 @@ export class CApplication extends CObject {
         }
         if (typeof window !== "undefined") window.addEventListener("resize", this.#syncCanvasSize);
 
+        canvas.addEventListener("focus", this.#onCanvasFocus);
         canvas.addEventListener("pointerdown", this.#onPointerDown);
 		canvas.addEventListener("dblclick", this.#onDoubleClick);
 		canvas.addEventListener("pointerup", this.#onPointerUp);
@@ -413,7 +427,8 @@ export class CApplication extends CObject {
         if (typeof window !== "undefined") window.removeEventListener("resize", this.#syncCanvasSize);
 
 		const canvas = this.canvas();
-		canvas.removeEventListener("pointerdown", this.#onPointerDown);
+		canvas.removeEventListener("focus", this.#onCanvasFocus);
+        canvas.removeEventListener("pointerdown", this.#onPointerDown);
 		canvas.removeEventListener("dblclick", this.#onDoubleClick);
 		canvas.removeEventListener("pointerup", this.#onPointerUp);
 		canvas.removeEventListener("pointermove", this.#onPointerMove);
@@ -927,9 +942,11 @@ export class CApplication extends CObject {
     /**
     * Moves keyboard focus to the next or previous focusable widget.
     * @param forward `true` to move forward; `false` to move backward.
+    * @param wrap Whether to continue at the opposite end of the sequence. Defaults to true for direct calls.
+    * Keyboard Tab uses false outside modal dialogs and popups so the browser can move focus out of the canvas.
     * @returns `true` if focus was moved.
     */
-    focusNextWidget(forward = true): boolean {
+    focusNextWidget(forward = true, wrap = true): boolean {
 		const widgets = this.#focusableWidgets();
 
 		if (widgets.length === 0)
@@ -939,9 +956,12 @@ export class CApplication extends CObject {
 		let index = widgets.findIndex(widget => widget.focusTarget() === current);
 
 		if (index < 0)
-            index = this.#indexAfterHiddenFocus(widgets, forward);
-        else
-            index = (index + (forward ? 1 : -1) + widgets.length) % widgets.length;
+            index = this.#indexAfterHiddenFocus(widgets, forward, wrap);
+        else {
+            index += forward ? 1 : -1;
+            if (wrap) index = (index + widgets.length) % widgets.length;
+        }
+        if (index < 0 || index >= widgets.length) return false;
 
         const widget = widgets[index]!;
         widget.setFocus();
@@ -970,18 +990,21 @@ export class CApplication extends CObject {
         return index < 0 ? null : { widgets, index };
     }
 
-    #indexAfterHiddenFocus(widgets: CWidget[], forward: boolean): number {
+    #indexAfterHiddenFocus(widgets: CWidget[], forward: boolean, wrap = true): number {
         const position = this.#m_hiddenFocusTabPosition;
         if (position !== null) {
             const step = forward ? 1 : -1;
             const available = new Map(widgets.map((widget, index) => [widget.focusTarget(), index]));
             const count = position.widgets.length;
             for (let offset = 1; offset < count; offset++) {
-                const previousIndex = (position.index + offset * step + count) % count;
+                const next = position.index + offset * step;
+                if (!wrap && (next < 0 || next >= count)) return -1;
+                const previousIndex = (next + count) % count;
                 const index = available.get(position.widgets[previousIndex]!.focusTarget());
                 if (index !== undefined) return index;
             }
         }
+        if (position !== null && !wrap) return -1;
         return forward ? 0 : widgets.length - 1;
     }
 
@@ -1555,10 +1578,16 @@ export class CApplication extends CObject {
 			return;
 		}
 
-		if (type === CEventType.KeyPress && keyboardEvent.key === "Tab") {
-			if (this.focusNextWidget(!keyboardEvent.shiftKey) || boundary !== null)
-				keyboardEvent.preventDefault();
-		}
+        if (type === CEventType.KeyPress && keyboardEvent.key === "Tab"
+            && !keyboardEvent.ctrlKey && !keyboardEvent.altKey && !keyboardEvent.metaKey) {
+            if (this.focusNextWidget(!keyboardEvent.shiftKey, boundary !== null) || boundary !== null) {
+                keyboardEvent.preventDefault();
+            } else {
+                // Leave the DOM default Tab action intact at the canvas boundary.
+                this.setFocusWidget(null);
+                this.#m_hiddenFocusTabPosition = null;
+            }
+        }
 	}
 
     #isExternalDomEvent(event: Event): boolean {

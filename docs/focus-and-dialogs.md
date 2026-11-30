@@ -9,6 +9,10 @@ CWidget.setTabOrder(email, submit);
 
 Hidden and disabled controls keep their configured positions but are skipped by Tab. Disabling a parent disables input in its descendants while preserving their own enabled flags. Hiding a focused subtree clears focus and remembers its Tab position.
 
+Outside an active modal dialog or popup, Tab on the last eligible CT control and Shift+Tab on the first leave the browser default action intact, allowing focus to move beyond the canvas. On keyboard entry into the canvas, forward Tab chooses the first eligible CT control and Shift+Tab chooses the last. Hidden and disabled controls are skipped. Modal dialogs and popups retain their own circular Tab sequence. Controls that explicitly accept Tab keep their custom behavior.
+
+Direct calls to `CApplication.focusNextWidget(forward, wrap)` still wrap by default; pass `false` as the second argument to request a move that stops at the end.
+
 ## Mixing canvas and HTML controls
 
 CT keyboard navigation and clipboard handling leave external HTML controls in charge of their own input. Typing, navigation keys and shortcuts in an HTML editor are not forwarded to the logically focused CT widget. HTML buttons and links likewise retain their normal keyboard behavior. Copy, cut and paste in external controls do not modify the CT editor or its internal clipboard. Event routing accounts for Shadow DOM retargeting.

@@ -2095,7 +2095,7 @@ describe("CApplication", () => {
 		expect(area.scrollY()).toBe(second.y());
 	});
 
-	test("Tab wraps focus from last widget to first widget", () => {
+	test("Tab leaves the canvas after the last widget", () => {
 		const app = new CApplication(createTestCanvas());
 		const widget1 = new CWidget();
 		const widget2 = new CWidget();
@@ -2114,10 +2114,10 @@ describe("CApplication", () => {
 			preventDefault: vi.fn()
 		} as unknown as KeyboardEvent);
 
-		expect(app.focusWidget()).toBe(widget1);
+		expect(app.focusWidget()).toBeNull();
 	});
 
-	test("Shift+Tab wraps focus from first widget to last widget", () => {
+	test("Shift+Tab leaves the canvas before the first widget", () => {
 		const app = new CApplication(createTestCanvas());
 		const widget1 = new CWidget();
 		const widget2 = new CWidget();
@@ -2136,7 +2136,7 @@ describe("CApplication", () => {
 			preventDefault: vi.fn()
 		} as unknown as KeyboardEvent);
 
-		expect(app.focusWidget()).toBe(widget2);
+		expect(app.focusWidget()).toBeNull();
 	});
 
 	test("Tab skips widgets without TabFocus", () => {
@@ -3496,7 +3496,7 @@ describe("modal Tab focus boundaries", () => {
         separate.setFocusPolicy(CFocusPolicy.NoFocus);
         const c = field(separate); separate.open();
         a.setFocus();
-        for (const expected of [b, c, a]) {
+        for (const expected of [b, c, null]) {
             pressTab(); expect(app.focusWidget()).toBe(expected);
         }
     });

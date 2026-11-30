@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { CApplication } from "../../src/core/CApplication.js";
 import { CShortcut } from "../../src/core/CShortcut.js";
+import { CFocusPolicy } from "../../src/gui/CFocusPolicy.js";
 import { CLineEdit } from "../../src/widgets/CLineEdit.js";
 import { createTestCanvas } from "../helpers/createTestCanvas.js";
 
@@ -221,5 +222,81 @@ describe("pointer focus without EditContext", () => {
         new CApplication(canvas);
         editor = new CLineEdit();
         expect(canvas.getAttribute("tabindex")).toBe("-1");
+    });
+});
+
+describe("Tab handoff between canvas and native HTML", () => {
+    function tab(target: EventTarget, forward: boolean): KeyboardEvent {
+        const event = new KeyboardEvent("keydown", { key: "Tab", shiftKey: !forward,
+            bubbles: true, cancelable: true, composed: true });
+        target.dispatchEvent(event);
+        return event;
+    }
+
+    test.each([true, false])("hands focus to HTML at the edge and re-enters from the correct end (forward=%s)", forward => {
+        const second = new CLineEdit(editor);
+        const first = forward ? editor : second;
+        const last = forward ? second : editor;
+        first.setFocus();
+        expect(tab(canvas, forward).defaultPrevented).toBe(true);
+        expect(CApplication.instance().focusWidget()).toBe(last);
+        expect(tab(canvas, forward).defaultPrevented).toBe(false);
+        expect(CApplication.instance().focusWidget()).toBeNull();
+        // jsdom does not execute the browser default Tab action: simulate only
+        // its DOM focus moves, while all CT routing uses real bubbling events.
+        const external = document.createElement("input");
+        document.body.append(external);
+        external.focus();
+        expect(tab(external, !forward).defaultPrevented).toBe(false);
+        canvas.focus();
+        expect(CApplication.instance().focusWidget()).toBe(last);
+    });
+
+    test("a single CT control does not trap Tab in either direction", () => {
+        expect(tab(canvas, true).defaultPrevented).toBe(false);
+        editor.setFocus();
+        expect(tab(canvas, false).defaultPrevented).toBe(false);
+    });
+
+    test("Tab entry skips unavailable controls and respects direction", () => {
+        const hidden = new CLineEdit(editor); hidden.hide();
+        const disabled = new CLineEdit(editor); disabled.setEnabled(false);
+        const last = new CLineEdit(editor);
+        const external = document.createElement("input"); document.body.append(external);
+        external.focus(); tab(external, true); canvas.focus();
+        expect(CApplication.instance().focusWidget()).toBe(editor);
+        external.focus(); tab(external, false); canvas.focus();
+        expect(CApplication.instance().focusWidget()).toBe(last);
+    });
+
+    test.each([true, false])("hiding the edge control still permits exiting (forward=%s)", forward => {
+        editor.setFocusPolicy(CFocusPolicy.NoFocus);
+        const first = new CLineEdit(editor);
+        const last = new CLineEdit(editor);
+        const hidden = forward ? last : first;
+        hidden.setFocus(); hidden.hide();
+        expect(tab(canvas, forward).defaultPrevented).toBe(false);
+        expect(CApplication.instance().focusWidget()).toBeNull();
+    });
+
+    test("direct focus traversal can request or suppress wrapping", () => {
+        const app = CApplication.instance();
+        const second = new CLineEdit(editor);
+        second.setFocus();
+        expect(app.focusNextWidget(true, false)).toBe(false);
+        expect(app.focusWidget()).toBe(second);
+        expect(app.focusNextWidget()).toBe(true);
+        expect(app.focusWidget()).toBe(editor);
+        expect(app.focusNextWidget(false, false)).toBe(false);
+        expect(app.focusWidget()).toBe(editor);
+    });
+
+    test("non-keyboard canvas focus retains the chosen CT control", () => {
+        const second = new CLineEdit(editor);
+        second.setFocus();
+        const external = document.createElement("input"); document.body.append(external);
+        external.focus();
+        canvas.focus();
+        expect(CApplication.instance().focusWidget()).toBe(second);
     });
 });
