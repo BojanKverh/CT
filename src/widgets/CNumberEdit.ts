@@ -11,9 +11,18 @@ import { CLineEdit } from "./CLineEdit.js";
 import type { CWidget } from "./CWidget.js";
 
 /**
- * An arithmetic line editor. The underlying text is always the expression,
- * so changing focus does not replace it or clear its undo history.
- * When unfocused, painting shows the committed value or a red ERR marker.
+ * An arithmetic line editor. The underlying text is always the expression, so changing focus does not
+ * replace it or clear its undo history. When unfocused, painting shows the committed value or a red ERR
+ * marker.
+ *
+ * Use this line editor when users may enter arithmetic expressions instead of only literal numbers.
+ * expression() retains what was typed and commit() evaluates it; value() exposes the committed numeric
+ * result.
+ *
+ * Focused editing shows the expression, while unfocused presentation shows the result or an error marker
+ * without replacing the original text/history. Decimal configuration affects result presentation. It is
+ * not a spreadsheet formula engine: expression text and numeric output are local to this editor unless
+ * application code explicitly stores them.
  */
 export class CNumberEdit extends CLineEdit {
     /**

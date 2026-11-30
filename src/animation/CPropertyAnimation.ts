@@ -5,10 +5,19 @@ import { CEasingCurve, CEasingCurveType } from "./CEasingCurve.js";
 import { CVariantAnimation, type CAnimationValue, type CAnimationKeyValue } from "./CVariantAnimation.js";
 
 /**
- * Animation bound to a setter, for example value => widget.setOpacity(value).
- * Configuration while stopped does not touch the target. Starting, seeking and
- * applyCurrentValue() write it explicitly, even when the numeric value is unchanged.
- * Stop or destroy the animation before disposing of a target captured by the setter.
+ * Animation bound to a setter, for example value => widget.setOpacity(value). Configuration while stopped
+ * does not touch the target. Starting, seeking and applyCurrentValue() write it explicitly, even when the
+ * numeric value is unchanged. Stop or destroy the animation before disposing of a target captured by the
+ * setter.
+ *
+ * Binds an interpolated value to a setter callback so application properties, widget opacity or geometry
+ * can follow the animation timeline. Configure endpoints, duration and easing before starting;
+ * configuration while stopped does not itself apply a target value.
+ *
+ * Starting, seeking and applyCurrentValue() explicitly write through the setter. The callback can capture
+ * a target object, but that capture does not transfer lifetime ownership to the animation. Stop or destroy
+ * the animation before disposing of the target, and use groups for coordinated sequences or parallel
+ * effects.
  */
 export class CPropertyAnimation<T extends CAnimationValue = number> extends CVariantAnimation<T> {
     #setter: ((value: T) => void) | null;

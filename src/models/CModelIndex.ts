@@ -5,6 +5,15 @@ import type { CAbstractItemModel } from "./CAbstractItemModel.js";
  * Identifies an item in an item model by row and column.
  *
  * An invalid index has negative coordinates or is not associated with a model.
+ *
+ * Carries row, column, model identity and optional internal data for one item-model position. Obtain
+ * indexes from the owning model, and use model.data(index) to retrieve displayed data; index.data()
+ * exposes the internal payload, not that display lookup.
+ *
+ * Validity only establishes non-negative coordinates and a model reference; it does not guarantee the same
+ * record remains at that position after sorting, filtering or resetting. Proxy and source indexes belong
+ * to different models and must be mapped explicitly. Store an application record key when durable identity
+ * is needed.
  */
 export class CModelIndex {
 	#m_row = -1;

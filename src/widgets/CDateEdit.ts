@@ -21,7 +21,17 @@ interface CDateSectionInfo
 	length: number;
 }
 
-/** Section-based date input with validation and an optional calendar popup. */
+/**
+ * Section-based date input with validation and an optional calendar popup.
+ *
+ * Provides a compact date field with editable day/month/year sections, step controls and an optional popup
+ * calendar. Configure the display pattern and local-calendar bounds; dateChanged emits an independent Date
+ * after a valid bounded value change.
+ *
+ * lineEdit() and calendarWidget() expose owned components for customization. The value represents a
+ * calendar date rather than a timezone-conversion service, so do not interpret local date sections as an
+ * automatic UTC serialization. Disable the calendar popup when only section editing should be available.
+ */
 export class CDateEdit extends CWidget
 {
     /**

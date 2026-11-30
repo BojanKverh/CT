@@ -4,7 +4,17 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CSize } from "../geometry/CSize.js";
 import { CStyleOptionProgressBar } from "../gui/CStyleOptionProgressBar.js";
 
-/** Bounded progress display whose fill follows its current value and range. */
+/**
+ * Bounded progress display whose fill follows its current value and range.
+ *
+ * Display determinate task progress by setting a minimum/maximum range and updating the current value as
+ * work completes. Values are clamped to the range; reset() returns to the minimum. Painting derives the
+ * filled portion from the retained range and value.
+ *
+ * The bar does not run a task, estimate remaining time or advance itself. Keep work asynchronous so the
+ * browser can repaint between updates. For activity without a known completion amount, use
+ * {@link Widgets/CBusyIndicator!CBusyIndicator | CBusyIndicator} or a loading overlay instead of inventing percentage progress.
+ */
 export class CProgressBar extends CWidget {
 	#m_minimum = 0;
 	#m_maximum = 100;

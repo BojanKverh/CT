@@ -1,6 +1,14 @@
 /** @module GUI/CColor */
 /**
  * Represents an RGBA color value.
+ *
+ * Stores red, green, blue and alpha channels for palette colors and CSS conversion. Construct numeric
+ * channels or update from supported hexadecimal text, and use toCss() when passing a color to painting
+ * APIs. Alpha uses 0 for transparency and 255 for opacity.
+ *
+ * The hexadecimal parser accepts #RRGGBB and #RRGGBBAA; a six-digit update preserves the existing alpha.
+ * Constructor channels are clamped, but setAlpha() retains the supplied number directly. This is a small
+ * mutable color value, not a general CSS color parser or color-space conversion API.
  */
 export class CColor {
 	#m_red: number;

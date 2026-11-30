@@ -59,7 +59,18 @@ class CComboLineEdit extends CLineEdit {
 	}
 }
 
-/** Drop-down choice control with optional editable text and completion. */
+/**
+ * Drop-down choice control with optional editable text and completion.
+ *
+ * Populate choices, select a current index and connect currentIndexChanged/currentTextChanged to observe
+ * state. activated identifies a user-accepted choice, whereas programmatic selection also changes current
+ * state. A popup list supplies the available items.
+ *
+ * Enable editable mode when users may type text instead of choosing an existing entry; lineEdit() exposes
+ * its owned editor for validation or completion. Editable text can differ from a registered item, so do
+ * not assume every currentText() has a matching index. The control stores choices locally rather than
+ * using the item-model view contract.
+ */
 export class CComboBox extends CWidget {
     /** Maximum number of rows presented before popup scrolling is needed. */
     static readonly MaxVisibleItems = 10;

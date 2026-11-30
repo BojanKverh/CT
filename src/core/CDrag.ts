@@ -5,6 +5,15 @@ import { CDropAction } from "../events/CDropAction.js";
 
 /**
  * Represents an application drag-and-drop operation.
+ *
+ * Describes a toolkit drag source, MIME payload and supported copy/move actions. Configure the payload
+ * before starting, then use the application's drag APIs to coordinate target discovery and pointer-driven
+ * delivery.
+ *
+ * exec() records an active operation; it is not a blocking browser-native drag loop. finish() records a
+ * supported result and cancel() finishes with IgnoreAction. Source and target code remain responsible for
+ * modifying their data. Native file drops from the operating system use the application's separate
+ * file-drop integration.
  */
 export class CDrag extends CObject {
 	#m_source: CObject;

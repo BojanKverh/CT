@@ -6,7 +6,17 @@ import { CAbstractButton } from "./CAbstractButton.js";
 import { CWidget } from "./CWidget.js";
 import { CStyleOptionCheckBox } from "../gui/CStyleOptionCheckBox.js";
 
-/** Checkable boolean control emitting toggled when its state changes. */
+/**
+ * Checkable boolean control emitting toggled when its state changes.
+ *
+ * Use this boolean control for independent options that can be enabled or disabled separately. Assign text
+ * through the inherited button API, read/set the checked state, and connect toggled when application state
+ * should follow either user or programmatic changes.
+ *
+ * Pointer activation and Space operate the check state while the inherited clicked signal describes
+ * activation. It is a two-state checkbox, not a tri-state model. For mutually exclusive choices use radio
+ * buttons with {@link Widgets/CButtonGroup!CButtonGroup | CButtonGroup} rather than coordinating unrelated checkbox handlers manually.
+ */
 export class CCheckBox extends CAbstractButton {
 
     /**

@@ -11,8 +11,15 @@ import type { CWidget } from "../widgets/CWidget.js";
 /**
  * Layout that arranges widgets in a row-and-column grid.
  *
- * Widgets may span multiple cells, and rows and columns may be assigned
- * independent stretch factors.
+ * Widgets may span multiple cells, and rows and columns may be assigned independent stretch factors.
+ *
+ * Place widgets at zero-based row/column positions, optionally spanning several rows or columns. Configure
+ * independent row and column stretch to let the main content grow while labels or auxiliary panels retain
+ * their preferred dimensions.
+ *
+ * The grid combines child hints, explicit bounds, size policies and per-item alignment. Wrapped content
+ * can contribute height-for-width sizing. Unlike a form layout, it does not assign label/field meaning or
+ * automatically stack fields at a width threshold; use {@link Layouts/CFormLayout!CFormLayout | CFormLayout} for those semantics.
  */
 export class CGridLayout extends CLayout
 {

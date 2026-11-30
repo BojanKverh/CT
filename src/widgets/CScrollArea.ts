@@ -8,7 +8,18 @@ import { COrientation } from "../gui/COrientation.js";
 import { CScrollBar } from "./CScrollBar.js";
 import { CWheelEvent } from "../events/CWheelEvent.js";
 
-/** Clipped content viewport with synchronized scroll bars, wheel scrolling and axis-locked touch panning. */
+/**
+ * Clipped content viewport with synchronized scroll bars, wheel scrolling and axis-locked touch panning.
+ *
+ * Install one content widget with setWidget() to display it through a clipped viewport. Scrollbars appear
+ * as needed from the content size, and scrollTo()/axis setters keep offsets within range. The preferred
+ * size incorporates the content hint and frame for automatic dialog sizing.
+ *
+ * The base area does not automatically resize content to fit its viewport. Size the content explicitly or
+ * implement a width-dependent resizing policy in a subclass, then update scrollbar geometry when needed.
+ * Replacing content detaches and returns the old widget; the caller decides whether to reuse or destroy
+ * it.
+ */
 export class CScrollArea extends CFrame {
     /** Logical thickness reserved for a visible scroll bar. */
     static readonly ScrollBarExtent = 16;

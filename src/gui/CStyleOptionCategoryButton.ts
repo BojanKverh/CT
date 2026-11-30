@@ -25,7 +25,16 @@ export interface CCategoryButtonSegment {
     rect: CRect;
 }
 
-/** Snapshot of the segments and the composite control's interaction state. */
+/**
+ * Snapshot of the segments and the composite control's interaction state.
+ *
+ * Provides an ordered list of segment captions, icons, enabled flags and rectangles, plus current, hovered
+ * and pressed indexes. This describes the entire segmented control in one rendering pass.
+ *
+ * Copying the option duplicates segment rectangles while retaining icon references. The renderer can
+ * emphasize selection and disabled segments without implementing mutual exclusion or keyboard navigation;
+ * {@link Widgets/CCategoryButton!CCategoryButton | CCategoryButton} owns those interactions and its current-index signal.
+ */
 export class CStyleOptionCategoryButton extends CStyleOption {
     /** Segment snapshots used to paint captions, icons and availability. */
     segments: CCategoryButtonSegment[] = [];

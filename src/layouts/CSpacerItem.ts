@@ -4,7 +4,17 @@ import { CSize } from "../geometry/CSize.js";
 import { CRect } from "../geometry/CRect.js";
 import { CSizePolicy, CSizePolicyType } from "../geometry/CSizePolicy.js";
 
-/** Empty layout space; no widget, painting, focus, or application is required. */
+/**
+ * Empty layout space; no widget, painting, focus, or application is required.
+ *
+ * Use a spacer when a layout needs a fixed gap or flexible empty region without an extra control.
+ * Preferred dimensions and separate horizontal/vertical policies determine which axes stay fixed or absorb
+ * space.
+ *
+ * It has no parent widget, event handling or drawing surface. changeSize() updates its sizing
+ * configuration, after which the containing layout must be updated. Box-layout addSpacing()/addStretch()
+ * helpers cover common cases; explicit spacers can also occupy grid cells.
+ */
 export class CSpacerItem extends CBoxLayoutItem {
     #width = 0;
     #height = 0;

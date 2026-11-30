@@ -28,7 +28,18 @@ type CDockPreview = {
 	area: CDockWidgetArea;
 };
 
-/** Arranges docked panels around a central widget and calculates docking regions. */
+/**
+ * Arranges docked panels around a central widget and calculates docking regions.
+ *
+ * Lays out registered dock panels along the four edges and assigns the remaining rectangle to central
+ * content. It also calculates candidate docking regions and draws drag-preview feedback used by the main
+ * window.
+ *
+ * Applications normally use {@link Widgets/CMainWindow!CMainWindow | CMainWindow}.addDockWidget()/setCentralWidget() rather than
+ * coordinating this container themselves. Dock membership and panel extent determine geometry;
+ * floating-window lifecycle and serialized workspace restoration are handled by {@link Widgets/CMainWindow!CMainWindow | CMainWindow} and
+ * {@link Widgets/CDockWidget!CDockWidget | CDockWidget}.
+ */
 export class CDockArea extends CWidget {
     /** Default logical gap between adjacent items. */
     static readonly Spacing = 2;

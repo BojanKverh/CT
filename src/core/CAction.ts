@@ -6,6 +6,16 @@ import type { CWidget } from "../widgets/CWidget.js";
 
 /**
  * Represents a reusable user action with text, icon, enabled and checked state.
+ *
+ * Define one action and present it in menus, toolbars or action-aware buttons so its text, icon, enabled
+ * state and check state stay consistent. Connect triggered for execution and toggled for changes to a
+ * checkable action; trigger() respects the enabled flag.
+ *
+ * Actions are borrowed by their presentations rather than owned by them. Manage the action's lifetime
+ * explicitly and configure shortcutParent() when installing a keyboard binding shared across
+ * presentations; that widget scopes the shortcut rather than adopting the action into {@link Core/CObject!CObject | CObject}
+ * ownership. Destroying the action releases that binding; it does not perform the business operation
+ * automatically.
  */
 export class CAction {
 	#m_text: string;

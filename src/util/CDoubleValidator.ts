@@ -1,7 +1,17 @@
 /** @module Utilities/CDoubleValidator */
 import { CValidator, CValidatorState } from "./CValidator.js";
 
-/** Validates floating-point text within a configurable range. */
+/**
+ * Validates floating-point text within a configurable range.
+ *
+ * Checks signed decimal text against a numeric range and a maximum fractional-digit count. It accepts
+ * ordinary decimal-point notation; incomplete sign/decimal prefixes and finite values outside the range
+ * can remain Intermediate during editing.
+ *
+ * Malformed text, excess fractional digits and non-finite values are Invalid. The decimal separator is a
+ * period rather than a locale-aware parser, and exponent syntax is not part of the accepted pattern.
+ * Validation classifies text without rounding or rewriting it.
+ */
 export class CDoubleValidator extends CValidator {
 	#m_bottom = -Number.MAX_VALUE;
 	#m_top = Number.MAX_VALUE;

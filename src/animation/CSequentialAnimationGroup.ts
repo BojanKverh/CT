@@ -3,10 +3,18 @@ import { CAbstractAnimation, CAnimationState, CAnimationDirection } from "./CAbs
 import { CAnimationGroup } from "./CAnimationGroup.js";
 import { CSignal } from "../core/CSignal.js";
 
-/** Runs members in insertion order. Duration is the sum of member durations.
- * Only the active member plays. Completed values are retained; future members
- * do not write to their targets until reached. All elapsed time comes from the
- * group's clock, including frame overshoot into subsequent members.
+/**
+ * Runs members in insertion order. Duration is the sum of member durations. Only the active member plays.
+ * Completed values are retained; future members do not write to their targets until reached. All elapsed
+ * time comes from the group's clock, including frame overshoot into subsequent members.
+ *
+ * Use this group for ordered effects such as fade-out, a pause and fade-in. Its timeline is the sum of
+ * member durations and loops; currentAnimationChanged identifies the member currently occupying the active
+ * segment.
+ *
+ * Only the active member plays. Completed target values remain, and later members do not write early;
+ * seeking or a long frame can move across segment boundaries using the same clock. Configure membership
+ * while stopped and let the group own and schedule its members.
  */
 export class CSequentialAnimationGroup extends CAnimationGroup {
     #current: CAbstractAnimation | null = null;

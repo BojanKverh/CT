@@ -8,8 +8,17 @@ import { CStyleOptionBusyIndicator } from "../gui/CStyleOptionBusyIndicator.js";
 import type { CPainter } from "../painting/CPainter.js";
 import { CWidget } from "./CWidget.js";
 
-/** Indeterminate progress using the shared animation driver.
- * Hidden ancestors suspend animation. Stopping leaves layout geometry intact.
+/**
+ * Indeterminate progress using the shared animation driver. Hidden ancestors suspend animation. Stopping
+ * leaves layout geometry intact.
+ *
+ * Use this spinner when work is in progress but a completion percentage is unknown. start()/stop() or
+ * setRunning() control the requested state; cycle duration and preferred diameter configure the visual
+ * feedback.
+ *
+ * The shared animation driver suspends delivery under hidden ancestors. isRunning() can therefore remain
+ * true while isAnimating() is false. Stopping leaves layout geometry intact, and the indicator does not
+ * launch, cancel or measure the task itself. Use {@link Widgets/CProgressBar!CProgressBar | CProgressBar} for known bounded progress.
  */
 export class CBusyIndicator extends CWidget {
     #animation = new CVariantAnimation(this);

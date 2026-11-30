@@ -6,7 +6,9 @@ The current release candidate is **1.0.0-rc.1**. Its date records preparation in
 
 ## Unreleased
 
-No changes recorded yet.
+### Changed
+
+- Expanded all 196 exported class overviews with practical usage, ownership and behavior details, related-class links and five additional compiled examples. Corrected the CTextBrowser overview to describe its actual link interaction without claiming navigation history.
 
 ## 1.0.0-rc.1 — 2026-11-30
 

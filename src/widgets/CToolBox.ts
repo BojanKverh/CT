@@ -13,7 +13,17 @@ interface CToolBoxItem
 	button: CToolBoxButton;
 }
 
-/** Accordion-style container displaying one enabled page beneath its header. */
+/**
+ * Accordion-style container displaying one enabled page beneath its header.
+ *
+ * Add pages with captions to create an accordion in which one enabled page is visible below its header.
+ * setCurrentIndex()/setCurrentWidget() request a page; currentChanged reports the resulting index.
+ * Disabling the open item selects another available enabled page where possible.
+ *
+ * Header focus supports keyboard activation, including Enter, and opening one page hides the previous page
+ * without discarding its controls. Use independent collapsible {@link Widgets/CGroupBox!CGroupBox | CGroupBox} containers when several
+ * sections should remain open at once. Removed pages can be reused separately from the tool box.
+ */
 export class CToolBox extends CWidget
 {
 	#m_items: CToolBoxItem[] = [];

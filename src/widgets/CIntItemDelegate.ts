@@ -37,7 +37,17 @@ class CIntItemDelegateSpinBox extends CSpinBox {
 	}
 }
 
-/** Item delegate using a spin box for integer values. */
+/**
+ * Item delegate using a spin box for integer values.
+ *
+ * Assign this delegate to a view, row or column when editable model values should use a {@link Widgets/CSpinBox!CSpinBox | CSpinBox}.
+ * Configure the range and step before editors are created; setEditorData() initializes the control and
+ * setModelData() writes its numeric result.
+ *
+ * The delegate is an editing/presentation adapter, not the value's permanent owner. The model must permit
+ * editing and accept the write; numeric constraints on the editor do not imply remote persistence. Use
+ * {@link Widgets/CDoubleItemDelegate!CDoubleItemDelegate | CDoubleItemDelegate} for fractional values.
+ */
 export class CIntItemDelegate extends CAbstractItemDelegate {
 	#m_minimum = 0;
 	#m_maximum = 100;

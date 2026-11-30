@@ -16,7 +16,18 @@ export type CLineEditSection = {
 	length: number;
 };
 
-/** Shared editing surface for structured date and time sections. */
+/**
+ * Shared editing surface for structured date and time sections.
+ *
+ * A structured-input helper used by date/time controls to navigate named text sections. Configure section
+ * offsets/lengths and track currentSection(); digitEntered and stepRequested let the owning control
+ * interpret edits for its actual date/time value.
+ *
+ * Left/right navigation and section-change signals operate on the declared section structure, not an
+ * unrestricted text document. The helper does not parse or validate a complete date by itself. Application
+ * forms should normally use {@link Widgets/CDateEdit!CDateEdit | CDateEdit}, {@link Widgets/CTimeEdit!CTimeEdit | CTimeEdit} or {@link Widgets/CDateTimeEdit!CDateTimeEdit | CDateTimeEdit} instead of
+ * wiring this low-level surface directly.
+ */
 export class CSectionLineEdit extends CLineEdit
 {
     /**

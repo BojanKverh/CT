@@ -18,7 +18,32 @@ type CMenuItem =
 	| { type: "menu"; text: string; menu: CMenu }
 	| { type: "separator" };
 
-/** Popup action list supporting enabled items, separators, keyboard navigation and submenus. */
+/**
+ * Popup action list supporting enabled items, separators, keyboard navigation and submenus.
+ *
+ * Populate a menu with reusable {@link Core/CAction!CAction | CAction} instances, separators and submenus, then exec() it at a
+ * canvas position or attach it to a menu bar/button. Enabled entries support pointer and keyboard
+ * navigation, including opening nested submenus.
+ *
+ * exec() returns immediately rather than waiting for a selected result; connect action.triggered for the
+ * operation and closed for popup lifecycle. Actions are borrowed and should have an appropriate lifetime
+ * owner. Menu presentation does not implement the action's business behavior or turn its caption into a
+ * keyboard binding automatically.
+ *
+ * @example
+ * Given an existing application and a configured action, open a non-blocking context menu at canvas coordinates. The caller retains responsibility for the action's lifetime.
+ * ```ts
+ * import { CWidget, CMenu, CAction, CPoint } from "canvas-toolkit-lib";
+ *
+ * function showDocumentMenu(owner: CWidget, action: CAction, x: number, y: number): CMenu {
+ *     const menu = new CMenu();
+ *     menu.setParent(owner);
+ *     menu.addAction(action);
+ *     menu.exec(new CPoint(x, y));
+ *     return menu;
+ * }
+ * ```
+ */
 export class CMenu extends CPopupWidget {
     /** Default logical height of a list or menu entry. */
     static readonly ItemHeight = 28;

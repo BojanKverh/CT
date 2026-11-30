@@ -2,7 +2,17 @@
 import { CAbstractAnimation, CAnimationState } from "./CAbstractAnimation.js";
 import type { CObject } from "../core/CObject.js";
 
-/** Owns its members. Edit membership only while stopped; takeAnimation transfers ownership. */
+/**
+ * Owns its members. Edit membership only while stopped; takeAnimation transfers ownership.
+ *
+ * The base for coordinated animation collections owns member animations and controls their timing through
+ * one external clock. Add members while stopped and choose a parallel or sequential concrete group for the
+ * playback arrangement.
+ *
+ * Group duration is derived from finite member durations, not assigned independently. takeAnimation()
+ * transfers a member out without destroying it; clear() destroys retained members. Repeat the containing
+ * group when the complete arrangement should loop, and avoid editing membership during playback.
+ */
 export abstract class CAnimationGroup extends CAbstractAnimation {
     #members: CAbstractAnimation[] = [];
     #disconnect = new Map<CAbstractAnimation, () => void>();

@@ -67,6 +67,14 @@ function standardButtonIcon(accept: boolean): CIcon | null {
 
 /**
  * Widget that manages a standard set of dialog buttons and emits semantic button signals.
+ *
+ * Create a standard response-button row from a CStandardButton bitmask, such as Ok and Cancel. Connect
+ * accepted/rejected to the containing dialog's accept()/reject() methods; the box itself does not infer or
+ * close its parent dialog.
+ *
+ * clicked identifies an individual standard response when application logic needs more detail.
+ * Standard-button membership and semantic signals avoid hard-coding button captions for control flow. The
+ * surrounding layout determines the box's allocated geometry and position.
  */
 export class CDialogButtonBox extends CWidget
 {

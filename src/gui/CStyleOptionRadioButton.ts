@@ -4,6 +4,13 @@ import type { CRadioButton } from "../widgets/CRadioButton.js";
 
 /**
  * Contains style information used to render a radio button.
+ *
+ * Supplies the radio caption and shared button-state flags to the radio renderer. initFromRadioButton()
+ * records the source control's checked state alongside geometry, font and palette.
+ *
+ * Use the snapshot to render the indicator and label consistently with other controls. Exclusive selection
+ * is handled by the button/group logic, not the option object, so drawing one radio must not change the
+ * state of its peers.
  */
 export class CStyleOptionRadioButton extends CStyleOptionButton {
     /**

@@ -31,7 +31,18 @@ export enum CSizePolicyType {
     Ignored = 13
 }
 
-/** Value object describing horizontal and vertical layout preferences. */
+/**
+ * Value object describing horizontal and vertical layout preferences.
+ *
+ * Configure how a layout treats a widget's sizeHint() independently on each axis: Fixed keeps the
+ * preferred extent, Preferred allows resizing, and expanding policies request surplus space. Explicit
+ * widget minimum and maximum sizes still constrain the resulting geometry.
+ *
+ * Set per-axis stretch factors to influence relative allocation, and mark height-for-width when the
+ * control computes a width-dependent preferred height. {@link Widgets/CWidget!CWidget | CWidget}.sizePolicy() returns a copy;
+ * modify that copy and pass it to setSizePolicy() to apply changes. A policy describes allocation
+ * preferences, not an immediate resize request.
+ */
 export class CSizePolicy {
     #horizontal: CSizePolicyType;
     #vertical: CSizePolicyType;

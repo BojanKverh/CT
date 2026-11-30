@@ -8,7 +8,18 @@ import type { CWidget } from "./CWidget.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CStyleOptionToolBoxButton } from "../gui/CStyleOptionToolBoxButton.js";
 
-/** Focusable page header used by CToolBox; Enter activates the associated page. */
+/**
+ * Focusable page header used by {@link Widgets/CToolBox!CToolBox | CToolBox}; Enter activates the associated page.
+ *
+ * An interactive header for one {@link Widgets/CToolBox!CToolBox | CToolBox} page, retaining whether that page is current and whether
+ * the header is hovered/pressed. It uses shared button activation while presenting the accordion's
+ * page-selection state.
+ *
+ * The tool box creates/manages these headers and opens the associated page on activation, including Enter.
+ * setCurrent() updates presentation rather than independently controlling page visibility. Applications
+ * should normally configure pages through {@link Widgets/CToolBox!CToolBox | CToolBox} instead of constructing a separate header
+ * controller.
+ */
 export class CToolBoxButton extends CAbstractButton
 {
 	static readonly #HEIGHT = 28;

@@ -9,7 +9,17 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CCursorShape } from "../gui/CCursorShape.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CStyleOptionSplitterHandle } from "../gui/CStyleOptionSplitterHandle.js";
-/** Focusable splitter handle supporting mouse dragging and axis-specific arrow-key movement. */
+/**
+ * Focusable splitter handle supporting mouse dragging and axis-specific arrow-key movement.
+ *
+ * Represents the divider between neighboring {@link Widgets/CSplitter!CSplitter | CSplitter} panes, with an orientation, owning splitter
+ * and handle index. Pointer dragging and axis-specific arrow keys request movement through the splitter's
+ * legal-position calculation.
+ *
+ * Handles are created and managed by the splitter rather than manually added as ordinary pane content.
+ * Their focusability makes resizing available from the keyboard. Use the splitter APIs to configure pane
+ * sizes, collapse policy and handle behavior; painting a custom grip does not change those constraints.
+ */
 export class CSplitterHandle extends CWidget
 {
 	#m_orientation: COrientation;

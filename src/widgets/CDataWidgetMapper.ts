@@ -32,7 +32,17 @@ type CMapping = {
 	section: number;
 };
 
-/** Maps columns from one model row onto editor widgets.
+/**
+ * Maps columns from one model row onto editor widgets.
+ *
+ * Map editor widgets to columns, set a model, and select a row with toFirst() or setCurrentIndex() to
+ * build a record form without manually populating each field. The mapper supports specific editor types
+ * and keeps them synchronized with model notifications.
+ *
+ * AutoSubmit is the default; ManualSubmit retains edits until submit(). Submission validates the mapped
+ * editors and reports failure through its return value/validationFailed. revert() reloads the model
+ * values. Submitting to the model is not the same as committing a SQL adapter's pending changes or
+ * completing a server write.
  *
  * @example
  * Given an existing application, parent widget and editable model whose column 0 contains names, map an editor before selecting a row. ManualSubmit writes to the model only when submit() is called; backend persistence, if any, is a separate model operation.

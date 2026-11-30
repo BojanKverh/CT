@@ -4,8 +4,17 @@ import { CSignal } from "./CSignal.js";
 import { CUndoCommand } from "./CUndoCommand.js";
 
 /**
- * Linear undo history. Commands must execute synchronously.
- * Do not call stack mutation methods from a command's undo()/redo()/mergeWith().
+ * Linear undo history. Commands must execute synchronously. Do not call stack mutation methods from a
+ * command's undo()/redo()/mergeWith().
+ *
+ * Use push() to apply a new command, undo()/redo() to traverse retained history, and the availability and
+ * text signals to update editing actions. Pushing after an undo discards the former redo branch.
+ * Compatible commands may merge, so one history entry need not correspond to one user gesture.
+ *
+ * setClean() records the current history position as the saved document state; isClean() and cleanChanged
+ * support modified-state indicators. clear() forgets history without reverting application data. Execute
+ * asynchronous persistence outside command callbacks: the stack models synchronous local changes, not
+ * server transactions.
  */
 export class CUndoStack extends CObject {
     /**

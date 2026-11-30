@@ -20,6 +20,15 @@ export enum CBoxLayoutDirection {
 
 /**
  * Layout that arranges widgets and stretches in a single row or column.
+ *
+ * Choose a horizontal or vertical direction, add controls in display order, and install the layout on
+ * their container. addWidget(widget, stretch, alignment) uses its second argument for relative stretch and
+ * its third for alignment; pass zero for stretch when supplying only alignment.
+ *
+ * Positive stretch receives surplus space before zero-stretch siblings, subject to bounds. A stretched
+ * Fixed control can retain its own preferred extent inside a larger allocated cell. addSpacing() inserts a
+ * fixed gap, while addStretch() reserves flexible empty space. Width-dependent child heights are
+ * considered during vertical allocation.
  */
 export class CBoxLayout extends CLayout {
 	#m_direction: CBoxLayoutDirection;

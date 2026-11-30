@@ -7,7 +7,17 @@ import { CAbstractItemDelegate } from "./CAbstractItemDelegate.js";
 import { CItemDelegate } from "./CItemDelegate.js";
 import { CWidget } from "./CWidget.js";
 
-/** Base for model-backed views, with selection, delegates and editor lifecycle handling. */
+/**
+ * Base for model-backed views, with selection, delegates and editor lifecycle handling.
+ *
+ * Connect a model to create its associated selection model, then use delegates to paint cells and manage
+ * temporary editors. The base coordinates model notifications, current-index changes and the commit/close
+ * editor lifecycle shared by list, table and tree views.
+ *
+ * Concrete views provide geometry, hit testing and scrolling. Per-row/per-column delegates can override
+ * the default editor, but editing still requires a valid editable model index. The view does not copy an
+ * external model's data into private item objects or guarantee remote persistence of accepted edits.
+ */
 export abstract class CAbstractItemView extends CWidget {
 	#m_model: CAbstractItemModel | null = null;
 	#m_selectionModel: CItemSelectionModel | null = null;

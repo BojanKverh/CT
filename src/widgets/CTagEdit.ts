@@ -70,9 +70,19 @@ class TagChip extends CWidget {
     }
 }
 
-/** Multi-tag editor. Tags are trimmed, single-line and unique (case-sensitive).
- * Enter commits, the remove glyph deletes a tag, and Backspace on empty input
- * deletes the last tag. Programmatic setters remain available in read-only mode.
+/**
+ * Multi-tag editor. Tags are trimmed, single-line and unique (case-sensitive). Enter commits, the remove
+ * glyph deletes a tag, and Backspace on empty input deletes the last tag. Programmatic setters remain
+ * available in read-only mode.
+ *
+ * Maintains a collection of normalized unique tags with a trailing line editor for new values and a remove
+ * affordance on each chip. Read tags() or connect tagsChanged; lineEdit() exposes the owned input for
+ * field-specific settings.
+ *
+ * An optional borrowed completer supplies suggestions and excludes already selected tags without replacing
+ * its original source. Enter commits pending input; duplicate input is cleared rather than added again.
+ * Read-only mode blocks user additions/removals while leaving programmatic setters available. The widget
+ * manages tags, not their backend lookup or persistence.
  *
  * @example
  * With an existing application and parent widget, initialize tags before observing subsequent changes. Add the editor to the parent layout.

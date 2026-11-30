@@ -1,6 +1,14 @@
 /** @module Core/CObject */
 /**
  * Base class for objects that participate in the Canvas Toolkit parent-child ownership hierarchy.
+ *
+ * Use this ownership tree for toolkit resources whose lifetime follows a container. Passing a parent to
+ * the constructor, or calling setParent(), registers the object with that owner; moving it to another
+ * parent transfers ownership rather than copying it. children() exposes the direct descendants.
+ *
+ * Call destroy() when the object is no longer needed: it recursively destroys children and detaches the
+ * object. Subclasses releasing timers, subscriptions or browser resources should perform their cleanup and
+ * call super.destroy(). Ownership does not itself define widget geometry or keyboard focus.
  */
 export class CObject {
     #m_parent: CObject | null = null;

@@ -15,7 +15,17 @@ import type { CWidget } from "./CWidget.js";
 
 type ButtonPart = "main" | "menu" | null;
 
-/** A push button with a separate trailing menu arrow. Menus and actions are borrowed.
+/**
+ * A push button with a separate trailing menu arrow. Menus and actions are borrowed.
+ *
+ * Use the main region for a primary action and the trailing arrow for related menu choices. A default
+ * {@link Core/CAction!CAction | CAction} can supply the main caption/icon/state, while an assigned {@link Widgets/CMenu!CMenu | CMenu} opens
+ * independently from the menu region.
+ *
+ * Menus and actions are borrowed: assign them suitable lifetime owners. The two regions have separate
+ * hover/pressed feedback so opening alternatives does not trigger the primary operation. Use
+ * {@link Widgets/CPushButton!CPushButton | CPushButton} for one action or {@link Widgets/CToolButton!CToolButton | CToolButton} for a compact toolbar presentation without a
+ * split menu region.
  *
  * @example
  * With an existing application and parent widget, assign the main action separately from the arrow menu. Keep the borrowed actions and menu available for the lifetime of the button.

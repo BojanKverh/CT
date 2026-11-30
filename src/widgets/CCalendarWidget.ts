@@ -9,7 +9,18 @@ import { CWidget } from "./CWidget.js";
 import { CRect } from "../geometry/CRect.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 
-/** Month calendar supporting date selection and navigation within configured date limits. */
+/**
+ * Month calendar supporting date selection and navigation within configured date limits.
+ *
+ * Use this month-grid picker to select a local-calendar date within configured minimum/maximum dates.
+ * Month/year navigation changes the displayed page independently from the currently selected day;
+ * currentPageChanged identifies the displayed year and one-based month.
+ *
+ * Date accessors return copies. Connect selectionChanged for selected-date changes and clicked for the
+ * implemented pointer activation notification; the declared activated signal is currently reserved rather
+ * than a substitute for clicked. Use {@link Widgets/CDateEdit!CDateEdit | CDateEdit} when a compact section editor plus popup calendar
+ * is more appropriate.
+ */
 export class CCalendarWidget extends CWidget
 {
     /**

@@ -4,6 +4,32 @@ import { CSignal } from "./CSignal.js";
 
 /**
  * Provides single-shot and repeating timer functionality.
+ *
+ * Connect timeout and call start() to schedule repeated callbacks, or set single-shot mode for one
+ * timeout. Changing the interval while active restarts the schedule; stop() cancels pending delivery and
+ * destroy() stops the timer before releasing owned objects.
+ *
+ * Intervals are measured in milliseconds but are subject to the browser's event loop and background
+ * throttling. Keep callbacks short and use elapsed time rather than timeout counts for precise duration
+ * tracking. The static singleShot() helper is convenient when a separately configured timer object is
+ * unnecessary.
+ *
+ * @example
+ * With an existing application, keep a repeating timer owned by the panel whose label it updates.
+ * ```ts
+ * import { CWidget, CTimer, CLabel } from "canvas-toolkit-lib";
+ *
+ * function startElapsedDisplay(panel: CWidget, label: CLabel): CTimer {
+ *     const started = performance.now();
+ *     const timer = new CTimer(panel);
+ *     timer.setInterval(100);
+ *     timer.timeout.connect(() => {
+ *         label.setText(((performance.now() - started) / 1000).toFixed(1) + " s");
+ *     });
+ *     timer.start();
+ *     return timer;
+ * }
+ * ```
  */
 export class CTimer extends CObject
 {

@@ -7,6 +7,17 @@ export type CSlot<TArgs extends unknown[]> = (...args: TArgs) => void;
 
 /**
  * Type-safe signal that invokes connected slots when emitted.
+ *
+ * Connect a callback with connect() and emit the typed argument tuple with emit(). Connections are stored
+ * by function identity: connecting the same function twice produces one callback, while two separately
+ * created arrow functions are distinct slots. connect() returns a disconnect function suitable for
+ * subscription cleanup.
+ *
+ * Delivery is synchronous and uses a snapshot of the connections taken at the start of emission.
+ * Disconnecting a slot during delivery affects later emissions; an exception propagates to the caller and
+ * stops the remaining callbacks. Async callbacks are not awaited. Disconnect listeners when their lifetime
+ * is shorter than the signal's lifetime.
+ *
  * @typeParam TArgs Tuple containing the signal argument types.
  */
 export class CSignal<TArgs extends unknown[] = []> {

@@ -27,6 +27,15 @@ export enum CInputDialogInputMode {
 
 /**
  * Dialog for requesting a text or integer value from the user.
+ *
+ * Use this dialog to request one short text or integer value with a prompt and standard confirmation
+ * controls. Configure the value and integer range/step before opening, or use the corresponding
+ * convenience helper.
+ *
+ * ValueChanged signals describe edits while the dialog is open; valueSelected signals describe accepted
+ * input. The dialog returns control to JavaScript immediately, so process acceptance through signals
+ * rather than expecting a synchronous modal result. Use a custom form dialog when several fields need
+ * joint validation.
  */
 export class CInputDialog extends CDialog
 {

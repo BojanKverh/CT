@@ -37,7 +37,16 @@ class CDoubleItemDelegateSpinBox extends CDoubleSpinBox {
 	}
 }
 
-/** Item delegate using a double spin box for floating-point values. */
+/**
+ * Item delegate using a double spin box for floating-point values.
+ *
+ * Creates {@link Widgets/CDoubleSpinBox!CDoubleSpinBox | CDoubleSpinBox} cell editors with configured range, step and decimal precision. Install
+ * it as the default or a row/column delegate on an item view to keep numeric editing rules consistent.
+ *
+ * The editor normalizes its value before the delegate passes a number to model.setItemData(). Model
+ * editability and persistence are still controlled by the model. Precision here is an input/display policy
+ * rather than a guarantee of arbitrary-precision decimal arithmetic.
+ */
 export class CDoubleItemDelegate extends CAbstractItemDelegate {
 	#m_minimum = 0;
 	#m_maximum = 99.99;

@@ -1,5 +1,14 @@
 /** @module Models/CSqlRelation */
-/** Describes a foreign-key relation used by CSqlRelationalTableModel. */
+/**
+ * Describes a foreign-key relation used by {@link Models/CSqlRelationalTableModel!CSqlRelationalTableModel | CSqlRelationalTableModel}.
+ *
+ * Configure a related table, its key column and the label column used to display a foreign-key value.
+ * Assign the relation to a {@link Models/CSqlRelationalTableModel!CSqlRelationalTableModel | CSqlRelationalTableModel} column before loading relational data.
+ *
+ * Names are trimmed and isValid() checks that the three names are present; it does not query a database
+ * schema. The relation is metadata, not the related row collection. The relational model loads the records
+ * and its delegate converts displayed choices back into stored keys.
+ */
 export class CSqlRelation {
 	#m_tableName: string;
 	#m_indexColumn: string;

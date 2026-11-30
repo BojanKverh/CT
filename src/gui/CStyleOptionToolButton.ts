@@ -8,6 +8,13 @@ import type { CToolButton } from "../widgets/CToolButton.js";
 
 /**
  * Contains style information used to render a tool button.
+ *
+ * Captures a tool button's caption, icon, icon size, text/icon arrangement and auto-raise setting, plus
+ * checked, hovered and pressed state. Initialize it from the button when implementing a custom renderer.
+ *
+ * The toolButtonStyle selects how content is presented; it does not determine the action invoked by the
+ * button. Icon objects remain shared references when copied. Changes made to this paint snapshot do not
+ * update the source action or tool button.
  */
 export class CStyleOptionToolButton extends CStyleOptionButton {
     /**

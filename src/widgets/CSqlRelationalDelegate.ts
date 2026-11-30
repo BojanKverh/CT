@@ -16,7 +16,17 @@ type EditorDelegate = {
 	relationColumn: number | null;
 };
 
-/** Uses combo-box editors for relations and line editors for other columns. */
+/**
+ * Uses combo-box editors for relations and line editors for other columns.
+ *
+ * Use with {@link Models/CSqlRelationalTableModel!CSqlRelationalTableModel | CSqlRelationalTableModel} so a related column presents loaded relation labels in a combo
+ * while committing the corresponding key. Non-related columns use line editors. The displayed choice and
+ * stored foreign-key value therefore remain distinct.
+ *
+ * Configure and load relations before editing so the delegate has the relation rows/key mapping. It does
+ * not create backend joins or enforce referential integrity. As with other delegates, a local edit request
+ * is separate from the model's asynchronous persistence result.
+ */
 export class CSqlRelationalDelegate extends CAbstractItemDelegate {
 	#m_defaultDelegate = new CItemDelegate(this);
 	#m_editorDelegates = new WeakMap<CWidget, EditorDelegate>();

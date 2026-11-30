@@ -5,6 +5,13 @@ import type { CScrollBar } from "../widgets/CScrollBar.js";
 
 /**
  * Contains style information used to render a scroll bar.
+ *
+ * Contains the scrollbar orientation and calculated button, track and thumb geometry. initFromScrollBar()
+ * obtains the same extents used by the control's input logic.
+ *
+ * Custom styles can draw the scrollbar from these coordinates without duplicating range-to-thumb
+ * calculations. The option contains geometry rather than scroll ownership: moving content, clamping values
+ * and handling drag input remain in {@link Widgets/CScrollBar!CScrollBar | CScrollBar} and its enclosing scroll area.
  */
 export class CStyleOptionScrollBar extends CStyleOption {
     /**

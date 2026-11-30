@@ -4,7 +4,17 @@ import { CSignal } from "./CSignal.js";
 import type { CKeyEvent } from "../events/CKeyEvent.js";
 import type { CWidget } from "../widgets/CWidget.js";
 
-/** A single key combination active in its parent widget and descendants. */
+/**
+ * A single key combination active in its parent widget and descendants.
+ *
+ * Attach a shortcut to a widget to handle one normalized key combination while that widget or a descendant
+ * has toolkit focus. Connect activated for the command and use setEnabled() to suspend it without losing
+ * the sequence. This is not a multi-step chord recorder.
+ *
+ * Bindings are checked within the active input scope; external HTML controls and modal boundaries prevent
+ * unrelated activation. Duplicate matches on the same owner emit activatedAmbiguously instead of silently
+ * choosing one handler. Keep the shortcut owned by the scope whose lifetime it follows.
+ */
 export class CShortcut extends CObject {
     /** Validates and canonicalizes the single-combination shortcut syntax. */
     static normalizeSequence(key: string): string { return normalizeSequence(key); }

@@ -44,6 +44,14 @@ export enum CStyleState {
 
 /**
  * Contains common state passed from a widget to a style drawing operation.
+ *
+ * Widgets initialize this drawing snapshot with initFrom() to supply the current rectangle, palette, font
+ * and basic enabled/focus flags. More specialized options add the values needed by individual
+ * {@link GUI/CStyle!CStyle | CStyle} rendering methods.
+ *
+ * Use an option inside a style override as the input for one paint operation. Copy construction duplicates
+ * the base geometry, palette and font values. Changing an option does not change the source widget, and
+ * retaining it does not subscribe to subsequent widget state changes.
  */
 export class CStyleOption {
     /**

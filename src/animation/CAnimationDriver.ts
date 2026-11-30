@@ -1,4 +1,7 @@
-/** @module Animation/CAnimationDriver */
+/**
+ * @module Animation/CAnimationDriver
+ * @internal
+ */
 /** @internal One scheduler shared by all running animations. No application is required. */
 export class CAnimationDriver {
     static #ticks = new Set<(now: number) => void>();

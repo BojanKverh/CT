@@ -83,7 +83,18 @@ class CListContentWidget extends CWidget
 	}
 }
 
-/** Item-based list and icon grid owning CListWidgetItem entries and their selection state. */
+/**
+ * Item-based list and icon grid owning {@link Widgets/CListWidgetItem!CListWidgetItem | CListWidgetItem} entries and their selection state.
+ *
+ * Use this item-based list when a collection of {@link Widgets/CListWidgetItem!CListWidgetItem | CListWidgetItem} objects is simpler than
+ * implementing an external model. Add strings or item objects, choose list/icon arrangement, and configure
+ * the selection mode explicitly when multiple selections are wanted.
+ *
+ * The current row and selected rows are related but distinct; use activation signals for commands and
+ * selection signals for retained choices. Items are owned while retained by the list, and takeItem()
+ * transfers responsibility to the caller. Use {@link Widgets/CListView!CListView | CListView} when a separate model should supply or
+ * share the data.
+ */
 export class CListWidget extends CScrollArea
 {
     /** Default logical height of a list or menu entry. */

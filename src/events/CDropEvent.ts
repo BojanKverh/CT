@@ -4,7 +4,17 @@ import { CPoint } from "../geometry/CPoint.js";
 import { CMimeData } from "../core/CMimeData.js";
 import { CDropAction } from "./CDropAction.js";
 
-/** Event containing data and actions for a drag-and-drop operation. */
+/**
+ * Event containing data and actions for a drag-and-drop operation.
+ *
+ * Provides the payload and target-relative position for drag negotiation and the final drop.
+ * possibleActions() describes what the source permits, proposedAction() its preference, and dropAction()
+ * the action currently selected by the target.
+ *
+ * Use setDropAction() to choose a supported action, or acceptProposedAction() to select and accept the
+ * proposal together. The event does not copy or delete application records by itself: handlers must
+ * implement the chosen copy/move semantics and reject unsupported payloads.
+ */
 export class CDropEvent extends CEvent {
 	#m_pos: CPoint;
 	#m_mimeData: CMimeData;

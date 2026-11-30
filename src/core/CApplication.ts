@@ -81,7 +81,17 @@ export type CApplicationPaintDevice = CPaintDevice & {
 };
 
 /**
- * Owns the canvas event loop, widget roots, focus and input dispatch. Construct it before widgets and call run() to begin painting.
+ * Owns the canvas event loop, widget roots, focus and input dispatch. Construct it before widgets and call
+ * run() to begin painting.
+ *
+ * Create the single application instance with the target canvas before constructing widgets, then call
+ * run() to enable scheduled repainting. The application coordinates logical viewport sizing, paint-device
+ * scaling, default style/font/palette, input dispatch and the window, popup and modal stacks.
+ *
+ * Canvas widgets share this dispatcher instead of registering their own DOM controls. External HTML
+ * controls retain their input; ordinary Tab traversal can leave the canvas, while modal scopes retain
+ * focus. Use destroy() to remove listeners and application state. run() enables repaint updates rather
+ * than entering a blocking loop.
  */
 export class CApplication extends CObject {
 	static #m_instance: CApplication | null = null;

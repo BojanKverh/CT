@@ -117,9 +117,18 @@ type CToolBarPreview = {
 };
 
 /**
- * Application window managing menus, toolbars, dock panels, central content and a status bar.
- * Add a central widget with its own layout. Available central geometry updates when
- * the window resizes or surrounding controls change.
+ * Application window managing menus, toolbars, dock panels, central content and a status bar. Add a
+ * central widget with its own layout. Available central geometry updates when the window resizes or
+ * surrounding controls change.
+ *
+ * Build a complete application surface by explicitly installing a menu bar, central widget and status bar
+ * and registering toolbars/dock panels. Put application content in the central widget's own layout rather
+ * than mixing it into the window's reserved chrome regions.
+ *
+ * Toolbars and dock widgets can move between managed areas and floating presentation.
+ * saveState()/restoreState() use a JSON string and match registered components by stable workspaceId;
+ * workspace helpers add browser-storage persistence. The window coordinates geometry, while action
+ * behavior and the application's data remain separate.
  *
  * @example
  * Create CApplication first, then build the top-level window and size it to the application viewport. The central widget manages its children through a grid layout.

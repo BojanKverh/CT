@@ -12,9 +12,17 @@ import type { CIcon } from "../gui/CIcon.js";
 import { CIconPosition, CStyleOptionPushButton } from "../gui/CStyleOptionPushButton.js";
 
 /**
- * Captioned action button supporting mouse, Space and Enter activation.
- * The inherited clicked signal reports activation. An optional CIcon appears
- * beside the caption; iconPosition() chooses its side.
+ * Captioned action button supporting mouse, Space and Enter activation. The inherited clicked signal
+ * reports activation. An optional {@link GUI/CIcon!CIcon | CIcon} appears beside the caption; iconPosition() chooses its
+ * side.
+ *
+ * Set a caption, optionally assign an icon and connect clicked to the application action. The inherited
+ * checkable and auto-repeat features come from {@link Widgets/CAbstractButton!CAbstractButton | CAbstractButton}. setDefault() registers an
+ * explicit default action button with the containing dialog for Enter handling.
+ *
+ * sizeHint() recommends a content-based width and a 30-pixel height; these are layout preferences rather
+ * than hard dimensions. Use bounds or size policies when a particular allocation is required. Changing
+ * text or icon updates preferred geometry; assigning an icon does not asynchronously load its image.
  *
  * @example
  * Create CApplication first. This factory loads a same-origin icon before returning a button; replace the logging callback with the application save operation.

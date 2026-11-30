@@ -7,7 +7,17 @@ import { CWidget } from "./CWidget.js";
 import { CAbstractButton } from "./CAbstractButton.js";
 import { CStyleOptionRadioButton} from "../gui/CStyleOptionRadioButton.js";
 
-/** Checkable option control used for exclusive choices. */
+/**
+ * Checkable option control used for exclusive choices.
+ *
+ * Use a radio button to present one option in an exclusive choice. It supplies the radio indicator and
+ * caption with the common checked state, activation and toggled signals inherited from
+ * {@link Widgets/CAbstractButton!CAbstractButton | CAbstractButton}.
+ *
+ * Register related buttons with {@link Widgets/CButtonGroup!CButtonGroup | CButtonGroup} and use its exclusive policy to enforce the choice
+ * relationship. The visual radio indicator alone is not a data-binding or persistence mechanism. Use
+ * independent checkboxes or toggle switches when several options may be selected at once.
+ */
 export class CRadioButton extends CAbstractButton {
 
     /**

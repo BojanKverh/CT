@@ -34,6 +34,14 @@ import { CStyleOptionToolTipWidget } from "../gui/CStyleOptionToolTipWidget.js";
 
 /**
  * Provides the default visual style used to render Canvas Toolkit widgets.
+ *
+ * The application's standard style renders controls with palette colors and toolkit geometry, including
+ * text, focus indications, frames and interactive states. It supplies default metrics such as handle and
+ * arrow extents.
+ *
+ * Subclass it to change selected draw methods while retaining the remaining controls. Use the option
+ * passed to each method instead of querying unrelated widget state, and use {@link Painting/CPainter!CPainter | CPainter}.setPen()/setBrush() for drawing. Install a custom instance through {@link Core/CApplication!CApplication | CApplication}.setStyle();
+ * changing a palette is sufficient when only theme colors should differ.
  */
 export class CDefaultStyle extends CStyle {
 

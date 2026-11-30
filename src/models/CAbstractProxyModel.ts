@@ -6,6 +6,14 @@ import { CModelIndex } from "./CModelIndex.js";
 
 /**
  * Base class for models that expose a transformed view of another model.
+ *
+ * A proxy presents another model through a different index mapping while forwarding data, editability,
+ * headers and supported edit operations. Subclasses define mapToSource()/mapFromSource() and rebuild their
+ * mapping when source notifications arrive.
+ *
+ * Install the source with setSourceModel(), then give the proxy to the view. An index created by the proxy
+ * is not interchangeable with a source index. Batch edits resolve their source positions before applying
+ * changes that could reorder the proxy; source lifetime remains an application concern.
  */
 export abstract class CAbstractProxyModel extends CAbstractItemModel {
 	#m_sourceModel: CAbstractItemModel | null = null;

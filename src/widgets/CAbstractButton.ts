@@ -4,7 +4,18 @@ import { CWidget } from "./CWidget.js";
 import { CTimer } from "../core/CTimer.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 
-/** Shared caption, check state, activation signals and repeat timers for button controls. */
+/**
+ * Shared caption, check state, activation signals and repeat timers for button controls.
+ *
+ * Provides the shared caption, optional checked state and activation/check-change signals used by concrete
+ * button controls. Applications normally instantiate {@link Widgets/CPushButton!CPushButton | CPushButton}, {@link Widgets/CCheckBox!CCheckBox | CCheckBox},
+ * {@link Widgets/CRadioButton!CRadioButton | CRadioButton} or another concrete presentation instead of this base.
+ *
+ * Subclasses implement pointer/keyboard activation and pair auto-repeat start/stop with their interaction
+ * lifecycle. clicked describes activation; toggled describes a changed logical check state, including
+ * programmatic changes. Disabling checkability clears a checked value. A button state alone does not
+ * define an action's business behavior.
+ */
 export abstract class CAbstractButton extends CWidget {
 	#m_text = "";
 	#m_checkable = false;

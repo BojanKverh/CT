@@ -4,6 +4,12 @@ import type { CCheckBox } from "../widgets/CCheckBox.js";
 
 /**
  * Contains style information used to render a check box.
+ *
+ * Contains the checkbox caption and inherited checked/enabled/focus flags used by {@link GUI/CStyle!CStyle | CStyle}.drawCheckBox(). Initialize it with initFromCheckBox() before drawing a custom checkbox surface.
+ *
+ * The On flag represents the boolean check state. This rendering option does not introduce a tri-state
+ * data model or implement toggling; {@link Widgets/CCheckBox!CCheckBox | CCheckBox} handles input and emits its state signals. Use the
+ * supplied palette so checked and disabled appearances remain theme-aware.
  */
 export class CStyleOptionCheckBox extends CStyleOptionButton {
     /**

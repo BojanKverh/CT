@@ -5,7 +5,17 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CWidget } from "./CWidget.js";
 import { CTimer } from "../core/CTimer.js";
 
-/** Bottom status area supporting temporary messages, normal widgets and permanent widgets. */
+/**
+ * Bottom status area supporting temporary messages, normal widgets and permanent widgets.
+ *
+ * Use normal widgets for routine status information and permanent widgets for indicators that must remain
+ * visible beside temporary messages. showMessage() hides normal status widgets and optionally schedules
+ * clearing after a timeout.
+ *
+ * clearMessage() restores the normal presentation. Install the bar on {@link Widgets/CMainWindow!CMainWindow | CMainWindow} to reserve
+ * bottom space automatically. Status text is display-only and its timeout is not task completion logic;
+ * keep progress, errors and other application state in their appropriate owners.
+ */
 export class CStatusBar extends CWidget {
     /** Default preferred logical height. */
     static readonly DefaultHeight = 24;

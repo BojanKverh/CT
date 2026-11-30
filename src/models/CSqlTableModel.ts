@@ -13,7 +13,18 @@ import {
 	type CSqlSelectRequest
 } from "./CSqlTableAdapter.js";
 
-/** A flat editable model backed by an asynchronous SQL table adapter. */
+/**
+ * A flat editable model backed by an asynchronous SQL table adapter.
+ *
+ * Configure the adapter, table, primary key and ordered columns, then await select() before displaying
+ * loaded records. Views can request additional batches with canFetchMore()/fetchMore(); rowCount()
+ * describes loaded rows while totalRowCount() includes the adapter's unpaged total.
+ *
+ * The default OnFieldChange edit strategy starts asynchronous writes; other strategies retain changes for
+ * submission. A successful local setItemData() is not confirmation of server persistence. Observe
+ * loadingChanged/errorOccurred, await explicit submissions or whenIdle(), and use revertAll() only for
+ * changes not already submitted successfully.
+ */
 export class CSqlTableModel extends CAbstractTableModel {
     /**
     * Emitted with true while an adapter request is active and false when loading settles.

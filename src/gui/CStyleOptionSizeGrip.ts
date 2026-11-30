@@ -4,6 +4,13 @@ import type { CSizeGrip } from "../widgets/CSizeGrip.js";
 
 /**
  * Contains style information used to render a size grip.
+ *
+ * Uses the base rectangle, state and palette to describe a {@link Widgets/CSizeGrip!CSizeGrip | CSizeGrip} drawing operation.
+ * initFromSizeGrip() initializes that context for the style's resize-handle renderer.
+ *
+ * No resize target or mouse gesture is stored in this option. {@link Widgets/CSizeGrip!CSizeGrip | CSizeGrip} handles target constraints
+ * and dragging; a custom style should only draw a recognizable grip inside the supplied rectangle. Copy
+ * construction copies the inherited painting values.
  */
 export class CStyleOptionSizeGrip extends CStyleOption {
     /**

@@ -231,7 +231,19 @@ class CTreeWidgetModel extends CAbstractItemModel {
 	}
 }
 
-/** Item-based hierarchy owning CTreeWidgetItem nodes through an internal tree model. */
+/**
+ * Item-based hierarchy owning {@link Widgets/CTreeWidgetItem!CTreeWidgetItem | CTreeWidgetItem} nodes through an internal tree model.
+ *
+ * Build a hierarchy from {@link Widgets/CTreeWidgetItem!CTreeWidgetItem | CTreeWidgetItem} objects and let the internal model expose it through
+ * {@link Widgets/CTreeView!CTreeView | CTreeView} behavior. Add root items, configure header labels and use
+ * itemFromIndex()/indexFromItem() when crossing between object-oriented item APIs and inherited model-view
+ * APIs.
+ *
+ * Current-item and selected-item accessors return the retained objects rather than record copies.
+ * takeTopLevelItem() transfers a root out for caller reuse; child ownership follows the item tree. Choose
+ * {@link Widgets/CTreeView!CTreeView | CTreeView} with a separate model when the data already lives elsewhere or should be shared
+ * independently.
+ */
 export class CTreeWidget extends CTreeView {
 	#m_treeModel: CTreeWidgetModel;
 

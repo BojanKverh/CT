@@ -1,5 +1,14 @@
 /** @module Widgets/CTableWidgetItem */
-/** Cell text, editability and presentation metadata for a CTableWidget. */
+/**
+ * Cell text, editability and presentation metadata for a {@link Widgets/CTableWidget!CTableWidget | CTableWidget}.
+ *
+ * Stores a cell's value and editable flag for {@link Widgets/CTableWidget!CTableWidget | CTableWidget} 's internal model. Assign it with
+ * setItem(row, column, item); subsequent setters notify the owning model so views can update.
+ *
+ * text() is the cell's textual representation, while data()/setData() allow retaining the underlying
+ * value. Editability controls user-facing writes rather than providing server-side permissions. takeItem()
+ * on the table detaches the same object for reuse; geometry and selection belong to the table view.
+ */
 export class CTableWidgetItem {
 	#m_data: unknown;
 	#m_editable = true;

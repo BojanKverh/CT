@@ -10,7 +10,18 @@ import { CSignal } from "../core/CSignal.js";
 import { CDockWidgetArea } from "./CDockArea.js";
 import type { CMainWindow } from "./CMainWindow.js";
 
-/** Named panel that can be docked inside a main window or displayed as a floating panel. */
+/**
+ * Named panel that can be docked inside a main window or displayed as a floating panel.
+ *
+ * Wrap one content widget in a titled panel and register it with {@link Widgets/CMainWindow!CMainWindow | CMainWindow} on a chosen dock
+ * edge. Movable panels can be dragged or floated; closability controls the title-bar close affordance.
+ * Dock extents and the last dock edge support re-docking.
+ *
+ * Assign a stable workspaceId when the arrangement should survive save/restore. topLevelChanged and
+ * dockLocationChanged report placement changes. The main window manages dock/floating geometry, so use its
+ * APIs to change placement rather than treating a registered panel as an independently positioned ordinary
+ * child.
+ */
 export class CDockWidget extends CWidget {
     /** Logical height reserved for a dock panel's title bar. */
     static readonly TitleBarHeight = 24;

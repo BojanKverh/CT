@@ -13,7 +13,16 @@ import type { CPixmap } from "../painting/CPixmap.js";
 import type { CPainter } from "../painting/CPainter.js";
 import { CWidget } from "./CWidget.js";
 
-/** A frameless, non-modal startup window. Yield to the event loop while loading.
+/**
+ * A frameless, non-modal startup window. Yield to the event loop while loading.
+ *
+ * Show a lightweight startup surface with an optional pixmap and status message while initialization
+ * proceeds. Call the application run loop and yield during asynchronous loading so the splash can actually
+ * paint.
+ *
+ * finish(mainWindow, duration) hands off to the main window with the supported transition; close()
+ * dismisses on failure or early exit. A splash is non-modal and does not move long computations off the
+ * main JavaScript thread. Keep loading logic and error recovery in the application.
  *
  * @example
  * Create CApplication before calling this startup function. Start its run loop so the splash can paint while initialize() performs asynchronous application setup.

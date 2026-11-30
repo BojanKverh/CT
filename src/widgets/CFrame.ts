@@ -5,7 +5,18 @@ import { CWidget } from "./CWidget.js";
 import { CFrameShape, CFrameShadow } from "../gui/CFrameStyle.js"
 import { CStyleOptionFrame } from "../gui/CStyleOptionFrame.js";
 
-/** Widget with configurable frame shape, shadow and content inset. */
+/**
+ * Widget with configurable frame shape, shadow and content inset.
+ *
+ * Use a frame as a visual container or separator, or subclass it when a control needs a standard border.
+ * Configure shape, shadow and main/middle line widths; frameWidth() describes the inset reserved by those
+ * settings.
+ *
+ * Install child layouts against contentsRect() so content stays inside the border. Subclasses can override
+ * frameChanged() when changed framing requires geometry updates. The frame draws a surface boundary rather
+ * than providing scrolling, page selection or a title; combine it with the appropriate higher-level
+ * container for those behaviors.
+ */
 export class CFrame extends CWidget {
 	#m_frameShape = CFrameShape.NoFrame;
 	#m_frameShadow = CFrameShadow.Plain;

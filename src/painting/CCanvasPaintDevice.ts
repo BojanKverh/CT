@@ -2,7 +2,17 @@
 import { CPaintDevice } from "./CPaintDevice.js";
 import { CCanvasPaintEngine } from "./CCanvasPaintEngine.js";
 
-/** Paint device backed by an HTML canvas element. */
+/**
+ * Paint device backed by an HTML canvas element.
+ *
+ * Wrap an HTMLCanvasElement to use the toolkit's Canvas 2D paint engine. width()/height() report logical
+ * CSS-pixel dimensions; resize() synchronizes the bitmap for the requested device-pixel ratio without
+ * changing the canvas's CSS size.
+ *
+ * {@link Core/CApplication!CApplication | CApplication} normally manages this device and viewport synchronization. Custom drawing code
+ * should use its {@link Painting/CPainter!CPainter | CPainter} rather than manipulate the underlying context, because the engine
+ * maintains drawing state and coordinate scaling for the logical surface.
+ */
 export class CCanvasPaintDevice extends CPaintDevice {
     #m_canvas: HTMLCanvasElement;
     #m_width: number;

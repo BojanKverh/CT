@@ -7,6 +7,14 @@ import { CFont } from "../gui/CFont.js";
 
 /**
  * High-level painting interface that forwards drawing operations to a paint device.
+ *
+ * Use the painter supplied to paintEvent() to render a custom widget in logical coordinates. setBrush()
+ * controls filled shapes; setPen() controls text, lines and outlines. Fonts, alignment, opacity,
+ * translation and clipping affect later drawing operations on the same device.
+ *
+ * Bracket temporary changes with save()/restore(), especially when applying transforms or clipping.
+ * Drawing updates pixels rather than widget geometry or event handling: request repainting through the
+ * widget when its visual state changes. The paint device determines the concrete rendering backend.
  */
 export class CPainter {
     #m_device: CPaintDevice;

@@ -1,5 +1,15 @@
 /** @module Widgets/CTreeWidgetItem */
-/** Hierarchical row data and child ownership for CTreeWidget. */
+/**
+ * Hierarchical row data and child ownership for {@link Widgets/CTreeWidget!CTreeWidget | CTreeWidget}.
+ *
+ * Stores text for a hierarchical row and owns its child-item collection. Build branches with
+ * addChild()/insertChild(), then install roots in {@link Widgets/CTreeWidget!CTreeWidget | CTreeWidget} so the internal model can render and
+ * track the hierarchy.
+ *
+ * The item's parent() is another tree item, not a visual widget. Text changes notify the attached tree
+ * model. Taking a child detaches and returns that item for reuse; expansion, current selection, scrolling
+ * and editors remain view state rather than properties of this data node.
+ */
 export class CTreeWidgetItem {
 	#m_texts: string[];
 	#m_parent: CTreeWidgetItem | null = null;

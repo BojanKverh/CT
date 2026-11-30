@@ -31,7 +31,44 @@ export enum CDialogResult {
 /**
  * Base class for top-level dialog windows.
  *
- * Provides modal and non-modal display, a title bar, acceptance/rejection semantics, and basic window dragging.
+ * Provides modal and non-modal display, a title bar, acceptance/rejection semantics, and basic window
+ * dragging.
+ *
+ * Use open() for a non-modal window or exec() to make it modal; both return immediately in the browser.
+ * Add child widgets and a layout, then connect accepted/rejected or explicit action buttons rather than
+ * expecting a blocking return value. accept()/reject() close with a result, while close() preserves the
+ * current result.
+ *
+ * Unset dimensions are initialized from content hints within min/max bounds before optional canvas
+ * centering. Layout-backed resizable dialogs have an automatic size grip unless overridden. Focus
+ * restoration and modal nesting are application-managed; a parent is a lifetime owner, not the canvas
+ * region used for centering.
+ *
+ * @example
+ * With an existing application, open a layout-sized modal dialog and handle its response asynchronously through signals.
+ * ```ts
+ * import { CWidget, CDialog, CLineEdit, CPushButton, CVBoxLayout, CAlignment } from "canvas-toolkit-lib";
+ *
+ * function requestName(parent: CWidget, onAccepted: (name: string) => void): CDialog {
+ *     const dialog = new CDialog(parent);
+ *     dialog.setWindowTitle("Your name");
+ *     dialog.setMinimumSize(320, 120);
+ *     const layout = new CVBoxLayout();
+ *     const name = new CLineEdit(dialog);
+ *     name.setPlaceholderText("Display name");
+ *     layout.addWidget(name);
+ *     const ok = new CPushButton(dialog);
+ *     ok.setText("OK");
+ *     ok.setMaximumSize(100, 30);
+ *     ok.setDefault(true);
+ *     ok.clicked.connect(() => dialog.accept());
+ *     layout.addWidget(ok, 0, CAlignment.Right);
+ *     dialog.setLayout(layout);
+ *     dialog.accepted.connect(() => onAccepted(name.text()));
+ *     dialog.exec();
+ *     return dialog;
+ * }
+ * ```
  */
 export class CDialog extends CWidget
 {

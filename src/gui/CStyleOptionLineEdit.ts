@@ -4,6 +4,14 @@ import type { CLineEdit } from "../widgets/CLineEdit.js";
 
 /**
  * Contains style information used to render a line edit.
+ *
+ * Carries displayed text, placeholder, horizontal offset, caret visibility/position and selection
+ * endpoints for a {@link Widgets/CLineEdit!CLineEdit | CLineEdit} drawing operation. The inherited rectangle, font and palette determine
+ * the editor's visual context.
+ *
+ * initFromLineEdit() captures the current editor state. A renderer uses these values for selection and
+ * caret presentation; it must not interpret this snapshot as the editable document or input controller.
+ * Modifying cursor fields here cannot move the actual editor caret.
  */
 export class CStyleOptionLineEdit extends CStyleOption {
     /**

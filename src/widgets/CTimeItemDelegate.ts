@@ -43,7 +43,16 @@ class CTimeItemDelegateEditor extends CTimeEdit {
 	}
 }
 
-/** Item delegate that edits model values with a time editor. */
+/**
+ * Item delegate that edits model values with a time editor.
+ *
+ * Uses {@link Widgets/CTimeEdit!CTimeEdit | CTimeEdit} for time-valued cells and a shared display pattern for painting and editing. It
+ * transfers the editor's time value to the model through the normal item-edit contract.
+ *
+ * Time is represented with Date-based local time-of-day components; persistence code must decide how to
+ * serialize them. Assign the delegate to the appropriate view column and keep model editability checks in
+ * place. A formatted time caption alone is not a durable timestamp.
+ */
 export class CTimeItemDelegate extends CAbstractItemDelegate {
 	#m_displayFormat = "HH:mm";
 

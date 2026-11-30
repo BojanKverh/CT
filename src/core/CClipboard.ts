@@ -5,6 +5,15 @@ import { CMimeData } from "./CMimeData.js";
 
 /**
  * Stores application clipboard data in MIME-based form.
+ *
+ * The application exposes a shared toolkit clipboard with {@link Core/CMimeData!CMimeData | CMimeData} storage and change signals.
+ * Text editors and item views use it for local copy/paste while native clipboard events bridge to the
+ * browser's real clipboard when available.
+ *
+ * readSystemText()/writeSystemText() are asynchronous browser operations that can require user permission
+ * or fail; inspect the result and errorOccurred rather than assuming access. A failed read does not
+ * substitute stale local text. Arbitrary MIME payloads retained by the toolkit are distinct from system
+ * plain-text synchronization.
  */
 export class CClipboard extends CObject {
     /**

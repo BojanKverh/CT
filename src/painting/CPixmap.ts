@@ -1,5 +1,15 @@
 /** @module Painting/CPixmap */
-/** Raster image together with its logical dimensions. */
+/**
+ * Raster image together with its logical dimensions.
+ *
+ * Wraps an existing browser image source and its dimensions for use by painters, labels and icons.
+ * fromUrl() loads asynchronously and resolves only after the image is available; assign the resulting
+ * pixmap to the control after awaiting that promise.
+ *
+ * Relative URLs follow the browser document's URL rules, while absolute URLs can identify another host
+ * subject to browser restrictions. Loading errors reject the promise. A pixmap does not fetch a file from
+ * an arbitrary local disk path or create its own widget.
+ */
 export class CPixmap {
 	#m_image: CanvasImageSource;
 	#m_width: number;

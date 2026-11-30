@@ -18,7 +18,17 @@ export interface CNavigationPathSegment {
     rect: CRect;
 }
 
-/** Geometry and interaction state for a navigation path. */
+/**
+ * Geometry and interaction state for a navigation path.
+ *
+ * Contains the visible breadcrumb segments and their rectangles together with current, hovered, pressed
+ * and keyboard-focused indexes. The navigation control builds this geometry, including its overflow
+ * presentation, before rendering.
+ *
+ * Copy construction clones segment rectangles, allowing a style to adjust temporary drawing geometry.
+ * Segment indexes describe the path used by the control; the snapshot does not request navigation, change
+ * the path or fetch destination content.
+ */
 export class CStyleOptionNavigationPath extends CStyleOption {
     /** Segment snapshots used to paint captions, icons and availability. */
     segments: CNavigationPathSegment[] = [];

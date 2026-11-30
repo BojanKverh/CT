@@ -35,6 +35,14 @@ import type { CStyleOptionToolTipWidget } from "../gui/CStyleOptionToolTipWidget
 
 /**
  * Defines the abstract interface used to render Canvas Toolkit widgets.
+ *
+ * Implement this rendering interface to replace the toolkit's visual treatment of controls. Widgets
+ * populate style-option objects and pass them with a {@link Painting/CPainter!CPainter | CPainter} to drawing methods; metric methods
+ * provide dimensions shared by painting and interaction geometry.
+ *
+ * For a partial theme, subclass {@link GUI/CDefaultStyle!CDefaultStyle | CDefaultStyle} and override only the required operations. Install
+ * the style on {@link Core/CApplication!CApplication | CApplication} through setStyle(). A style changes drawing and metrics, while widgets
+ * retain their input, state and ownership behavior; use palettes for color-only customization.
  */
 export abstract class CStyle {
     /** Connected segments share a border and retain one keyboard focus indicator. */

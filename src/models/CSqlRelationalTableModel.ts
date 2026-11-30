@@ -5,7 +5,17 @@ import type { CSqlRow } from "./CSqlTableAdapter.js";
 import { CSqlTableAdapter } from "./CSqlTableAdapter.js";
 import { CSqlTableModel } from "./CSqlTableModel.js";
 
-/** SQL table model that displays foreign keys through related tables.
+/**
+ * SQL table model that displays foreign keys through related tables.
+ *
+ * Extends the table model with configured foreign-key lookups. data() presents relation labels while
+ * rawData() exposes the stored keys; relationRows()/relationKeyAt() support editors that must preserve the
+ * key rather than save the visible label.
+ *
+ * Configure each relation before select(), which loads the main table and relation records through the
+ * adapter. Use {@link Widgets/CSqlRelationalDelegate!CSqlRelationalDelegate | CSqlRelationalDelegate} for key-aware combo editors. These lookups are model-side
+ * presentation mappings, not automatic server joins or referential-integrity enforcement, and persistence
+ * still follows the inherited asynchronous edit strategy.
  *
  * @example
  * Create CApplication first. This offline example loads a department lookup before displaying foreign keys as department names.

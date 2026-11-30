@@ -16,9 +16,18 @@ import { CWidget } from "./CWidget.js";
 
 type Segment = { text: string; icon: CIcon | null; enabled: boolean };
 
-/** A single Tab stop with mutually exclusive segments. Arrows select immediately and wrap.
- * The first item is selected automatically. -1 explicitly clears the selection.
- * currentIndexChanged includes programmatic changes; activated reports user activation.
+/**
+ * A single Tab stop with mutually exclusive segments. Arrows select immediately and wrap. The first item
+ * is selected automatically. -1 explicitly clears the selection. currentIndexChanged includes programmatic
+ * changes; activated reports user activation.
+ *
+ * Presents mutually exclusive categories as segments inside one keyboard focus stop. Add text/icon choices
+ * and handle currentIndexChanged for retained selection changes or activated for user actions;
+ * programmatic selection also emits the former.
+ *
+ * Arrow keys select immediately and wrap past eligible segments; disabled segments cannot be activated.
+ * Segments share surplus width and shrink proportionally when constrained. This is a category selector,
+ * not a page container: application code decides what content changes after selection.
  */
 export class CCategoryButton extends CWidget {
     #items: Segment[] = [];

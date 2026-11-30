@@ -5,7 +5,17 @@ import { CAbstractItemModel } from "./CAbstractItemModel.js";
 import { CAbstractProxyModel } from "./CAbstractProxyModel.js";
 import { CModelIndex } from "./CModelIndex.js";
 
-/** Provides sorting and text filtering for flat item models.
+/**
+ * Provides sorting and text filtering for flat item models.
+ *
+ * Place this proxy between a flat source model and a view to filter and sort without rearranging the
+ * source's records. Fixed-string filtering searches all columns by default (-1), and text
+ * filtering/sorting are case-insensitive unless configured otherwise.
+ *
+ * Use mapToSource() before reading an underlying record identity or performing source-specific actions.
+ * Dynamic updates rebuild mappings when source changes require it; invalidate() explicitly rebuilds.
+ * Override filterAcceptsRow()/lessThan() for custom predicates and comparison rather than copying rows
+ * into a second application store.
  *
  * @example
  * Create CApplication first. Supply a flat source model with names in column 0 and cities in column 1. The view receives proxy indexes; map them before accessing source data.

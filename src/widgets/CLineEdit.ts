@@ -79,7 +79,18 @@ class CLineEditUndoCommand extends CUndoCommand {
     }
 }
 
-/** Single-line editor with selection, validation, echo modes, native text input and undo history.
+/**
+ * Single-line editor with selection, validation, echo modes, native text input and undo history.
+ *
+ * Use this editor for a single text value, with optional placeholder, clear control, validator and
+ * {@link Widgets/CCompleter!CCompleter | CCompleter}. textChanged includes programmatic replacements, while textEdited identifies user
+ * edits; connect the latter for typing-driven behavior. setText() replaces the value and resets edit
+ * history.
+ *
+ * Selection, clipboard and undo/redo are built in. Read-only mode retains selection/copy, whereas
+ * password/no-echo presentation restricts clipboard disclosure. Cursor offsets are UTF-16 positions with
+ * grapheme-aware interactive movement. Browser-supported native text input is integrated by
+ * {@link Core/CApplication!CApplication | CApplication}; this control does not itself submit or persist field values.
  *
  * @example
  * Create CApplication first. Pass an existing parent widget and place the returned editor in its layout.

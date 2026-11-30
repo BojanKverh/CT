@@ -3,7 +3,17 @@ import { CSignal } from "../core/CSignal.js";
 import type { CWizardDialog } from "../dialogs/CWizardDialog.js";
 import { CWidget } from "./CWidget.js";
 
-/** A wizard step; its child controls and data survive Back and Skip for now. */
+/**
+ * A wizard step; its child controls and data survive Back and Skip for now.
+ *
+ * Subclass a page to describe one step's content, completeness and validation. initializePage() runs on
+ * the first visit of a run; validatePage() gates forward progress, while nextId() can choose a branch or
+ * end the normal route.
+ *
+ * Back and permitted deferral retain the existing page widgets and their entered data. Mark a page
+ * deferrable only when it may be postponed; the wizard tracks deferred work separately. The page describes
+ * rules, while {@link Dialogs/CWizardDialog!CWizardDialog | CWizardDialog} owns navigation history, buttons and final acceptance.
+ */
 export class CWizardPage extends CWidget {
     #title = "";
     #subTitle = "";

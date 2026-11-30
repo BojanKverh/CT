@@ -36,8 +36,15 @@ class CNumberItemDelegateEditor extends CNumberEdit {
 }
 
 /**
- * Optional arithmetic editor for item views. Writes only the numeric result;
- * formulas are local to an editing session and are not stored in the model.
+ * Optional arithmetic editor for item views. Writes only the numeric result; formulas are local to an
+ * editing session and are not stored in the model.
+ *
+ * Creates arithmetic-expression editors for model-view cells while committing only the evaluated number.
+ * It is useful when a numeric table cell should accept a short calculation without storing a formula in
+ * the model.
+ *
+ * The expression belongs to the temporary editing session; reopening a cell starts from its numeric model
+ * value. A failed commit must not write an invalid result. Use {@link Widgets/CIntItemDelegate!CIntItemDelegate | CIntItemDelegate}/{@link Widgets/CDoubleItemDelegate!CDoubleItemDelegate | CDoubleItemDelegate} when expression entry is unnecessary and a bounded step editor is preferred.
  */
 export class CNumberItemDelegate extends CAbstractItemDelegate {
     #m_decimals = 2;

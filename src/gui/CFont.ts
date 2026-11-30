@@ -110,8 +110,16 @@ export enum CFontCapitalization {
 /**
  * Describes a font independently of a paint device.
  *
- * The object can be converted to the CSS font shorthand accepted by
- * CanvasRenderingContext2D.font.
+ * The object can be converted to the CSS font shorthand accepted by CanvasRenderingContext2D.font.
+ *
+ * Configure family, logical pixel size, weight, style and related font preferences, then assign the font
+ * to an application, widget or painter. Construction can copy another CFont; the default is normal
+ * 14-pixel sans-serif.
+ *
+ * Use {@link GUI/CFontMetrics!CFontMetrics | CFontMetrics} for measurement and toCss() when a backend needs a Canvas 2D font string.
+ * Parsing with fromCss() supports common shorthand rather than the entire CSS grammar. The object
+ * describes a font; loading a web font and ensuring it is available remain browser/application
+ * responsibilities.
  */
 export class CFont {
 	#m_family = "sans-serif";

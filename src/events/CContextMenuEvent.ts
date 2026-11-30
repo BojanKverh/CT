@@ -10,7 +10,17 @@ export enum CContextMenuReason {
     Keyboard
 }
 
-/** Describes a request to open a context menu. */
+/**
+ * Describes a request to open a context menu.
+ *
+ * A context-menu request includes its reason and both receiver-relative and canvas-relative positions. It
+ * can originate from a pointer gesture or keyboard navigation, so do not require a preceding mouse click
+ * in a custom handler.
+ *
+ * Use pos() for local hit testing and globalPos() to position a popup on the canvas. Handle the request in
+ * contextMenuEvent(), show the appropriate menu, and accept it. A request event does not construct or
+ * populate a menu automatically.
+ */
 export class CContextMenuEvent extends CEvent {
 	#m_reason: CContextMenuReason;
 	#m_pos: CPoint;

@@ -2,7 +2,17 @@
 import { CPoint } from "../geometry/CPoint.js";
 import { CEvent, CEventType } from "./CEvent.js";
 
-/** Event containing horizontal and vertical wheel scrolling deltas. */
+/**
+ * Event containing horizontal and vertical wheel scrolling deltas.
+ *
+ * Carries horizontal and vertical scrolling deltas, optional receiver-relative position, and Shift state.
+ * Scrollable widgets consume movement they can apply and ignore unhandled movement so enclosing scroll
+ * areas can continue scrolling.
+ *
+ * Use deltaX()/deltaY() for movement and pos() only after checking for null: legacy delta-only
+ * construction has no position. These values describe input movement, not an absolute scroll offset; range
+ * clamping and direction handling belong to the receiving control.
+ */
 export class CWheelEvent extends CEvent {
 	#m_deltaX: number;
 	#m_deltaY: number;

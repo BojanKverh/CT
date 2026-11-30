@@ -17,6 +17,15 @@ export type CItemTextEditError = { editIndex: number; message: string };
 
 /**
  * Abstract base class for models that expose data to item views.
+ *
+ * Subclass this contract to expose application data to list, table and tree views. Implement rowCount(),
+ * columnCount() and data(); opt into editing with isEditable()/setItemData(), and into batch text edits or
+ * undo support only when the model can honor those operations.
+ *
+ * Notify views of mutations with dataChanged, paired row insertion/removal notifications, layout changes
+ * or modelReset as appropriate. A view's acceptance of an edit is separate from remote persistence.
+ * Hierarchical models also implement parent/index relationships; flat list/table bases simplify that work
+ * for non-tree data.
  */
 export abstract class CAbstractItemModel extends CObject {
     /**

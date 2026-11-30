@@ -87,7 +87,18 @@ class CToolBarSeparator extends CWidget {
 	}
 }
 
-/** Action strip with buttons, separators, custom widgets and docking integration. */
+/**
+ * Action strip with buttons, separators, custom widgets and docking integration.
+ *
+ * Add actions, separators and custom widgets to create an ordered command strip. Action entries use tool
+ * buttons that reflect action state; orientation determines whether entries run horizontally or
+ * vertically.
+ *
+ * Register the toolbar with {@link Widgets/CMainWindow!CMainWindow | CMainWindow} for docking, dragging and floating management. Give it a
+ * stable workspaceId before saving/restoring an arrangement. Actions remain borrowed; adding a
+ * presentation does not transfer the command's lifetime to the toolbar. Use the window's management APIs
+ * instead of independently positioning a managed toolbar.
+ */
 export class CToolBar extends CWidget {
     /** Default toolbar thickness along its cross axis. */
     static readonly DefaultExtent = 36;

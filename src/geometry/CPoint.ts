@@ -1,6 +1,14 @@
 /** @module Geometry/CPoint */
 /**
  * Represents a two-dimensional point using Cartesian coordinates.
+ *
+ * Stores mutable numeric x/y coordinates without assuming a particular widget or canvas. Construct an
+ * origin or an explicit point, read the components with x()/y(), and use move() or moveBy() to replace or
+ * translate them. Fractional coordinates are retained.
+ *
+ * A point does not convert between coordinate systems. Use the relevant widget mapping methods when moving
+ * between parent-relative and canvas coordinates, and create a separate CPoint when an independent value
+ * is needed rather than sharing a mutable instance.
  */
 export class CPoint {
     #m_x: number;

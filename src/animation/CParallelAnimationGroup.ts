@@ -3,7 +3,17 @@ import { CAnimationState, CAnimationDirection } from "./CAbstractAnimation.js";
 import { CAnimationGroup } from "./CAnimationGroup.js";
 import type { CAbstractAnimation } from "./CAbstractAnimation.js";
 
-/** Runs finite members together, including their loops. The group supplies one clock. */
+/**
+ * Runs finite members together, including their loops. The group supplies one clock.
+ *
+ * Use this group when several property/value animations should begin together. Its duration covers the
+ * longest finite member, including member loops; shorter members reach their endpoints while the shared
+ * group clock continues.
+ *
+ * Add configured animations while stopped, then start or seek the group rather than its members
+ * independently. The group owns them and coordinates pause/resume and direction. takeAnimation() is the
+ * way to retain a member when removing it from group ownership.
+ */
 export class CParallelAnimationGroup extends CAnimationGroup {
     #started = new Set<CAbstractAnimation>();
     #run = 0;

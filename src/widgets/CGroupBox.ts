@@ -13,7 +13,36 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CRect } from "../geometry/CRect.js";
 import { CStyleOptionGroupBox } from "../gui/CStyleOptionGroupBox.js";
 
-/** Titled content container with optional independent collapsing and keyboard activation. */
+/**
+ * Titled content container with optional independent collapsing and keyboard activation.
+ *
+ * Place related child controls in a titled container and install their layout on the group. Enable
+ * collapsing when its header should hide/show the content without discarding the fields' values or their
+ * ownership. Separate groups collapse independently.
+ *
+ * Collapsible headers support pointer and keyboard activation and emit collapsedChanged; hidden contents
+ * are excluded from normal focus interaction. The group changes its preferred height when collapsed, so
+ * enclosing layouts should manage its position. Use {@link Widgets/CToolBox!CToolBox | CToolBox} when exactly one page should be open
+ * rather than several independent groups.
+ *
+ * @example
+ * With an existing application, group a field under a collapsible heading; collapsing retains the editor and its value.
+ * ```ts
+ * import { CWidget, CGroupBox, CFormLayout, CLineEdit } from "canvas-toolkit-lib";
+ *
+ * function createContactGroup(parent: CWidget): CGroupBox {
+ *     const group = new CGroupBox("Contact details", parent);
+ *     const form = new CFormLayout();
+ *     const email = new CLineEdit(group);
+ *     email.setPlaceholderText("name@example.com");
+ *     form.addRow("Email:", email);
+ *     group.setLayout(form);
+ *     group.setCollapsible(true);
+ *     group.collapsedChanged.connect(collapsed => console.log("Collapsed:", collapsed));
+ *     return group;
+ * }
+ * ```
+ */
 export class CGroupBox extends CWidget {
 	#m_title: string;
     #collapsible = false;

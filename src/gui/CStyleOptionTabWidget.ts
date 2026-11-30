@@ -34,6 +34,13 @@ export interface CStyleOptionTab {
 
 /**
  * Contains style information used to render a tab widget.
+ *
+ * Contains the tab-header height and an ordered array of caption, width, enabled, current, hover and
+ * pressed values. initFromTabWidget() rebuilds that array from the current tabs.
+ *
+ * The renderer uses the array to draw headers while the stacked container manages pages. Copy construction
+ * duplicates the tab records, so temporary drawing changes need not mutate the original snapshot. The
+ * option neither owns page widgets nor performs tab activation.
  */
 export class CStyleOptionTabWidget extends CStyleOption {
     /**

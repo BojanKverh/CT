@@ -5,7 +5,17 @@ import { CSize } from "../geometry/CSize.js";
 import { CWidget } from "./CWidget.js";
 import { CStyleOptionToolTipWidget } from "../gui/CStyleOptionToolTipWidget.js";
 
-/** Transient text popup managed by the application's hover tooltip timer. */
+/**
+ * Transient text popup managed by the application's hover tooltip timer.
+ *
+ * Displays transient text near a hovered widget as part of {@link Core/CApplication!CApplication | CApplication} 's tooltip timing and
+ * positioning. Configure a control's tooltip with {@link Widgets/CWidget!CWidget | CWidget}.setToolTip() for ordinary use rather
+ * than scheduling a separate popup yourself.
+ *
+ * The widget provides text, preferred size and styled painting; hover ownership and dismissal belong to
+ * the application. It is not a focusable replacement for a dialog or an interactive help panel, and its
+ * visibility should not be used as application state.
+ */
 export class CToolTipWidget extends CWidget {
 	#m_text = "";
 

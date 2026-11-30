@@ -77,6 +77,14 @@ export enum CPaletteColorRole {
 
 /**
  * Stores colors used to render widgets for different semantic roles.
+ *
+ * Assign colors by semantic role, such as Window, Text, Button or Highlight, instead of embedding
+ * theme-specific colors in widget painting. Applications and widgets expose palettes so controls and
+ * custom styles can use the same theme.
+ *
+ * Construction supplies the default light colors or copies another palette. Change a role with setColor()
+ * and apply the palette through the application or widget API to request updated rendering. A palette
+ * holds color choices; it does not draw controls or observe CSS changes automatically.
  */
 export class CPalette {
 	#m_colors = new Map<CPaletteColorRole, CColor>();

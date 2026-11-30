@@ -30,7 +30,17 @@ export interface CFetchSqlTableAdapterOptions {
     credentials?: RequestCredentials;
 }
 
-/** An HTTP failure returned by CFetchSqlTableAdapter. */
+/**
+ * An HTTP failure returned by {@link Models/CFetchSqlTableAdapter!CFetchSqlTableAdapter | CFetchSqlTableAdapter}.
+ *
+ * Captures a non-success HTTP response from {@link Models/CFetchSqlTableAdapter!CFetchSqlTableAdapter | CFetchSqlTableAdapter}, including status, status text,
+ * requested URL and retained response body. It extends the ordinary Error contract for transport
+ * diagnostics.
+ *
+ * Applications may encounter it as the original error wrapped by {@link Models/CSqlError!CSqlError | CSqlError}. Inspect status to
+ * distinguish an HTTP rejection from other failures, and avoid treating its body as trusted display
+ * markup. Constructing or inspecting this error neither retries the request nor changes model state.
+ */
 export class CFetchSqlError extends Error {
     /** HTTP response status captured when the request failed. */
     readonly status: number;
@@ -68,11 +78,17 @@ export class CFetchSqlError extends Error {
 /**
  * SQL table adapter backed by a conventional JSON REST API.
  *
- * Endpoints:
- * - GET    /:table?offset=&limit=&columns=
- * - POST   /:table
- * - PATCH  /:table/:primaryKey
- * - DELETE /:table/:primaryKey
+ * Endpoints: - GET /:table?offset=&limit=&columns= - POST /:table - PATCH /:table/:primaryKey - DELETE
+ * /:table/:primaryKey
+ *
+ * Connects the table-model contract to a JSON HTTP service using fetch. Configure the base URL and
+ * optional fetch implementation, headers, credentials or cancellation providers so requests fit the
+ * hosting application's environment.
+ *
+ * The server must implement the documented endpoint and query/payload conventions; this adapter does not
+ * expose a database directly from the browser. Non-success HTTP responses retain diagnostic response
+ * details in {@link Models/CFetchSqlTableAdapter!CFetchSqlError | CFetchSqlError}. Authentication, authorization and database transactions remain
+ * backend responsibilities.
  */
 export class CFetchSqlTableAdapter extends CSqlTableAdapter {
 	#m_baseUrl: string;

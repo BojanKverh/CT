@@ -13,7 +13,41 @@ interface CTab {
 	enabled: boolean;
 }
 
-/** Tabbed page container with enabled tabs, pointer activation and arrow-key navigation. */
+/**
+ * Tabbed page container with enabled tabs, pointer activation and arrow-key navigation.
+ *
+ * Use addTab(page, caption) to group related pages behind a horizontal tab strip. Only the current page is
+ * shown; each page can contain its own layout and retains its fields while another page is active.
+ * setCurrentIndex()/setCurrentWidget() select a registered enabled page.
+ *
+ * Pages are owned through the internal {@link Widgets/CStackedWidget!CStackedWidget | CStackedWidget}. removeTab() detaches and returns a page
+ * without destroying it. currentChanged reports a changed current index, while tabClicked reports pointer
+ * activation of a tab. Arrow-key navigation skips disabled tabs; disabling the current tab selects an
+ * available enabled neighbor. Use {@link Widgets/CStackedWidget!CStackedWidget | CStackedWidget} when page selection should be supplied by a
+ * different navigation UI.
+ *
+ * @example
+ * With an existing application, create two owned pages and observe selection separately from pointer clicks.
+ * ```ts
+ * import { CWidget, CTabWidget, CVBoxLayout, CLineEdit } from "canvas-toolkit-lib";
+ *
+ * function createSettingsTabs(parent: CWidget): CTabWidget {
+ *     const tabs = new CTabWidget(parent);
+ *     const general = new CWidget();
+ *     const form = new CVBoxLayout();
+ *     const name = new CLineEdit(general);
+ *     name.setPlaceholderText("Display name");
+ *     form.addWidget(name);
+ *     general.setLayout(form);
+ *     tabs.addTab(general, "General");
+ *     tabs.addTab(new CWidget(), "Advanced");
+ *     tabs.currentChanged.connect(index => console.log("Current page:", index));
+ *     tabs.tabClicked.connect(index => console.log("Clicked tab:", index));
+ *     tabs.setCurrentIndex(0);
+ *     return tabs;
+ * }
+ * ```
+ */
 export class CTabWidget extends CWidget {
 	static readonly #TAB_HEIGHT = 24;
 	static readonly #TAB_PADDING = 6;

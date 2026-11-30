@@ -62,13 +62,21 @@ function interpolate(start: number, end: number, progress: number): number {
 }
 
 /**
- * Interpolates numbers or all components of a geometry value without rounding.
- * Numbers remain the default. The first endpoint or key fixes the runtime value kind;
- * configure a geometry value before using a geometry animation. The other
- * endpoint defaults to all zeroes (start) or all ones (end) of the same kind.
- * Key steps use effective progress after the easing curve is applied.
- * Inputs, getters and signal values are copied to protect stored geometry.
- * Elastic extrapolation is preserved, including negative size components.
+ * Interpolates numbers or all components of a geometry value without rounding. Numbers remain the default.
+ * The first endpoint or key fixes the runtime value kind; configure a geometry value before using a
+ * geometry animation. The other endpoint defaults to all zeroes (start) or all ones (end) of the same
+ * kind. Key steps use effective progress after the easing curve is applied. Inputs, getters and signal
+ * values are copied to protect stored geometry. Elastic extrapolation is preserved, including negative
+ * size components.
+ *
+ * Configure start/end values and optional intermediate keys, then connect valueChanged to apply
+ * interpolated results. The supported runtime value kinds include numbers and toolkit geometry;
+ * endpoint/key configuration must establish a consistent kind.
+ *
+ * An easing curve transforms progress before key interpolation, so elastic curves may extrapolate rather
+ * than stay between endpoint components. Geometry values are copied across configuration and notification
+ * boundaries. Use {@link Animation/CPropertyAnimation!CPropertyAnimation | CPropertyAnimation} when the result should be delivered directly to a setter
+ * instead of a signal handler.
  */
 export class CVariantAnimation<T extends CAnimationValue = number> extends CAbstractAnimation {
     #start: CAnimationValue = 0;

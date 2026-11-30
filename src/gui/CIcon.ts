@@ -55,6 +55,14 @@ state: CIconState;
 
 /**
  * Stores pixmaps used to represent an icon in different modes and states.
+ *
+ * Register one or more {@link Painting/CPixmap!CPixmap | CPixmap} images with mode/state variants, then assign the icon to a button,
+ * action or another icon-aware control. The requested size and enabled/checked presentation determine
+ * which stored image is selected.
+ *
+ * Load image files first with {@link Painting/CPixmap!CPixmap | CPixmap}.fromUrl(); an icon does not fetch URLs itself. pixmap()
+ * chooses among available representations rather than generating a complete icon theme. Reusing one icon
+ * across controls is useful, but later changes to that shared object require the controls to be repainted.
  */
 export class CIcon {
 	#m_pixmaps: CIconPixmap[] = [];

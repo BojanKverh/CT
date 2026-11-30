@@ -5,7 +5,18 @@ import { CFrame } from "./CFrame.js";
 import { CPaletteColorRole } from "../gui/CPalette.js";
 import { CPainter } from "../painting/CPainter.js";
 
-/** Base popup window registered with application stacking and focus restoration. */
+/**
+ * Base popup window registered with application stacking and focus restoration.
+ *
+ * Use as a base for transient canvas surfaces registered above ordinary windows, such as menus and
+ * completion choices. open() registers/shows the popup and normally transfers focus; close() removes it
+ * and restores preceding focus when applicable.
+ *
+ * open(false) keeps keyboard input with the original owner, which is important for typing while completion
+ * suggestions remain visible. This exception does not bypass an unrelated modal dialog or a higher
+ * focusing popup. Popup stacking/lifecycle differ from ordinary child visibility, so use open()/close()
+ * instead of only show()/hide().
+ */
 export class CPopupWidget extends CFrame {
 	#m_open = false;
     #m_takeFocus = true;

@@ -3,7 +3,16 @@ import { CSignal } from "../core/CSignal.js";
 import { CWidget } from "./CWidget.js";
 import { CFrame } from "./CFrame.js";
 
-/** Page container presenting one child page at a time and hiding the others.
+/**
+ * Page container presenting one child page at a time and hiding the others.
+ *
+ * Add page widgets and select one with setCurrentIndex() or setCurrentWidget(). The first page becomes
+ * current; the stack resizes the active page to its content area and hides other registered pages without
+ * destroying their child state.
+ *
+ * The stack provides no page-selector UI. Use {@link Widgets/CTabWidget!CTabWidget | CTabWidget} for visible tabs or connect an
+ * application's navigation controls yourself. Added pages are reparented into the stack; removing a page
+ * detaches it for caller reuse. currentChanged reports the zero-based current index.
  *
  * @example
  * With an existing application and parent widget, add pages to the stack and retain the returned indexes for navigation. Each page can have its own layout.

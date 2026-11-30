@@ -57,7 +57,18 @@ class CTreeViewContentWidget extends CWidget {
 	}
 }
 
-/** Virtualized hierarchical model view with expansion, selection and item editing. */
+/**
+ * Virtualized hierarchical model view with expansion, selection and item editing.
+ *
+ * Supply a hierarchical model to display expandable rows with indentation, column headers, selection and
+ * delegate editing. Expansion controls which descendants enter the virtualized visible-row mapping;
+ * expanded/collapsed identify the affected model index.
+ *
+ * The model must supply meaningful index/parent relationships and announce structural mutations.
+ * Collapsing a row hides descendants rather than deleting their model data; a model reset rebuilds the
+ * view's expansion state. Use {@link Widgets/CTreeWidget!CTreeWidget | CTreeWidget} when a hierarchy of owned item objects is simpler than
+ * implementing a model.
+ */
 export class CTreeView extends CAbstractItemView {
     /** Logical height allocated to each model-view row. */
     static readonly RowHeight = 24;

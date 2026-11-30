@@ -1,8 +1,17 @@
 /** @module Core/CSettings */
-/** Namespaced JSON settings backed by localStorage.
- * Storage errors switch this instance to an in-memory cache of values already
- * read or written. Those changes last for this instance's lifetime only.
- * Pass null as storage to explicitly use memory (also the default outside browsers).
+/**
+ * Namespaced JSON settings backed by localStorage. Storage errors switch this instance to an in-memory
+ * cache of values already read or written. Those changes last for this instance's lifetime only. Pass null
+ * as storage to explicitly use memory (also the default outside browsers).
+ *
+ * Use an application-specific namespace to save small JSON-compatible preferences such as theme choice or
+ * window state. value() accepts a fallback for missing or unreadable entries, and setValue() stores an
+ * independent JSON snapshot rather than retaining a live object.
+ *
+ * Browser storage is optional: blocked or failing storage switches the instance to its in-memory fallback,
+ * which cannot survive its lifetime. Check isPersistent() when persistence matters. The generic result
+ * type is a caller assertion, not schema validation; do not store secrets or expect settings to
+ * synchronize with a server.
  */
 export class CSettings {
     #m_namespace: string;

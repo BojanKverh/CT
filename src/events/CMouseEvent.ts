@@ -36,7 +36,17 @@ export enum CKeyboardModifier {
     MetaModifier = 1 << 3
 }
 
-/** Event describing mouse input at a widget-relative position. */
+/**
+ * Event describing mouse input at a widget-relative position.
+ *
+ * Read x(), y() or pos() inside a widget mouse handler to locate the pointer in that receiver's
+ * coordinates. button(), modifiers() and clickCount() distinguish activation, modified selection and
+ * consecutive clicks.
+ *
+ * The position is relative to the receiving widget, not a browser page coordinate. Use widget mapping
+ * methods when comparing it with another control's geometry. Accept a handled interaction, or ignore it to
+ * allow the toolkit's dispatch behavior to continue.
+ */
 export class CMouseEvent extends CEvent {
     #m_pos: CPoint;
     #m_button: CMouseButton;

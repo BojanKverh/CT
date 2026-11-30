@@ -1,6 +1,14 @@
 /** @module Geometry/CSize */
 /**
  * Represents a two-dimensional size defined by width and height.
+ *
+ * Stores a mutable width and height pair for preferred sizes, viewport dimensions and other geometric
+ * values. Construction defaults both components to zero; resize() replaces both components and the
+ * accessors return the stored numbers.
+ *
+ * The value object does not enforce widget layout constraints or choose a pixel scale. Minimum/maximum
+ * clamping belongs to the control or layout consuming it. Use a new CSize when subsequent changes must not
+ * affect another holder of the same instance.
  */
 export class CSize {
     #m_width: number;

@@ -13,7 +13,17 @@ import { CIcon } from "../gui/CIcon.js";
 import { CStyleOptionToolButton } from "../gui/CStyleOptionToolButton.js";
 import { CStyleState } from "../gui/CStyleOption.js";
 
-/** Compact action control supporting icon-only, text-only and combined presentation. */
+/**
+ * Compact action control supporting icon-only, text-only and combined presentation.
+ *
+ * Use this compact button for an action strip or toolbar, choosing icon-only, text-only or combined
+ * presentation. setDefaultAction() mirrors a borrowed {@link Core/CAction!CAction | CAction} 's presentation/state and routes
+ * activation to it, keeping several presentations of one command consistent.
+ *
+ * setIcon() selects icon-only presentation, while setTextAndIcon() selects text-under-icon;
+ * toolButtonStyle can be adjusted explicitly. autoRaise suppresses normal framing until interaction. The
+ * button owns its visual state but does not own the default action's lifetime.
+ */
 export class CToolButton extends CAbstractButton {
 	#m_down = false;
 	#m_hovered = false;

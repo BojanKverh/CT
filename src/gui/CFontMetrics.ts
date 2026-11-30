@@ -4,6 +4,14 @@ import { CFont } from "./CFont.js";
 
 /**
  * Provides measurements for text rendered with a specific font.
+ *
+ * Measure text using a particular {@link GUI/CFont!CFont | CFont} before choosing preferred widget geometry or positioning
+ * painted text. The class exposes width and line-related measurements so layouts and renderers can use the
+ * same font assumptions.
+ *
+ * Measurements follow the available canvas/browser font backend and its fallback behavior. Ensure required
+ * web fonts are loaded before relying on their final dimensions. Metrics describe text extents; wrapping,
+ * padding, clipping and widget size constraints must be handled by the consuming control.
  */
 export class CFontMetrics {
     static #contexts = new WeakMap<Document, CanvasRenderingContext2D>();

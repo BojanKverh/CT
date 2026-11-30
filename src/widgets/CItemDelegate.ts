@@ -145,6 +145,14 @@ class CItemDelegateDateEdit extends CDateEdit {
 
 /**
  * Default item delegate choosing an editor from the model value type.
+ *
+ * The standard delegate selects an editor from the model value type and transfers data through the
+ * item-model contract. It supplies a useful default when cells contain ordinary text or numeric values and
+ * no column-specific editor has been assigned.
+ *
+ * Assign specialized delegates for explicit numeric bounds, date/time formats, arithmetic expressions or
+ * fixed-choice values. The view manages editor lifetime and focus, while the model validates writes. A
+ * delegate's accepted edit is not confirmation that an asynchronous data source has saved the value.
  */
 export class CItemDelegate extends CAbstractItemDelegate {
 	#m_checkBox = new CCheckBox();

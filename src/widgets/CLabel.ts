@@ -18,7 +18,17 @@ import { CSize } from "../geometry/CSize.js";
 import { CWidget } from "./CWidget.js";
 import { CStyleOptionLabel } from "../gui/CStyleOptionLabel.js";
 
-/** Text, pixmap and limited-link display with wrapping, alignment and optional buddy focus. */
+/**
+ * Text, pixmap and limited-link display with wrapping, alignment and optional buddy focus.
+ *
+ * Use a label for explanatory text, a field caption or an image instead of an editable control.
+ * setWordWrap() enables width-dependent text height, setAlignment() positions content, and assigning a
+ * pixmap switches the presentation from text to image.
+ *
+ * A buddy links a field caption to its editor for focus transfer and mnemonic handling. Supported link
+ * markup can emit linkActivated; external navigation is separately controlled by openExternalLinks. This
+ * is a limited canvas label renderer, not a browser HTML/CSS layout engine or a rich-text editing surface.
+ */
 export class CLabel extends CFrame {
 	#m_text = "";
     #openExternalLinks = false;

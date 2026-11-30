@@ -7,7 +7,17 @@ import { CKeyEvent } from "../events/CKeyEvent.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CStyleOptionSlider } from "../gui/CStyleOptionSlider.js";
 
-/** Linear range selector supporting pointer and keyboard step changes. */
+/**
+ * Linear range selector supporting pointer and keyboard step changes.
+ *
+ * Use the slider for choosing a numeric position in an inclusive range through dragging or keyboard steps.
+ * setValue() clamps to the configured limits and valueChanged reports actual stored-value changes,
+ * including programmatic ones.
+ *
+ * singleStep and pageStep determine keyboard increments. The control exposes a value rather than a text
+ * editor, so application code should format any numeric label and persist the result separately. Use a
+ * spin box when precise typed numeric entry is more important than continuous positioning.
+ */
 export class CSlider extends CWidget {
 	#m_minimum = 0;
 	#m_maximum = 100;

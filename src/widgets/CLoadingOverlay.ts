@@ -10,7 +10,16 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CBusyIndicator } from "./CBusyIndicator.js";
 import { CWidget } from "./CWidget.js";
 
-/** A local input shield with a spinner and message. The target owns this child.
+/**
+ * A local input shield with a spinner and message. The target owns this child.
+ *
+ * Construct it for the widget subtree that should be temporarily blocked, then start(message) while
+ * asynchronous work runs and stop() when it settles. The target owns the overlay, whose geometry follows
+ * it; neighboring panels can remain editable.
+ *
+ * The overlay combines busy feedback with an input shield rather than disabling the whole application.
+ * Keep stop() in a finally path so errors do not leave the target blocked. It does not start work, cancel
+ * requests or safely interrupt synchronous code; application code controls the operation's lifecycle.
  *
  * @example
  * With an existing application and parent widget, shield only the target panel during an asynchronous operation. A finally block releases input even if the operation fails.

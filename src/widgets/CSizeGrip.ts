@@ -8,7 +8,16 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CStyleOptionSizeGrip } from "../gui/CStyleOptionSizeGrip.js";
 
-/** Drag handle that resizes its target widget within configured constraints. */
+/**
+ * Drag handle that resizes its target widget within configured constraints.
+ *
+ * Place this small drag affordance on a resizable target to change its dimensions within minimum/maximum
+ * constraints. Dialogs can create and reserve space for a grip automatically when a layout is installed.
+ *
+ * The grip is a control for pointer resizing rather than a layout spacer or window manager. Hiding or
+ * disabling it terminates an active resize. Use the target's size bounds to define legal dimensions
+ * instead of reproducing constraint logic in mouse handlers.
+ */
 export class CSizeGrip extends CWidget
 {
 	#m_pressed = false;

@@ -4,6 +4,13 @@ import type { CSlider } from "../widgets/CSlider.js";
 
 /**
  * Contains style information used to render a slider.
+ *
+ * Captures the slider's minimum, maximum and current value for rendering the range and handle.
+ * initFromSlider() also initializes the shared rectangle, palette, font and focus/enabled flags.
+ *
+ * Use this as input to {@link GUI/CStyle!CStyle | CStyle}.drawSlider(), keeping rendering consistent with the style's slider
+ * metrics. Keyboard stepping, drag state and value-change notification belong to {@link Widgets/CSlider!CSlider | CSlider}; editing
+ * this snapshot does not move its actual value.
  */
 export class CStyleOptionSlider extends CStyleOption {
     /**

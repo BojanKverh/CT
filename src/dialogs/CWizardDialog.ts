@@ -42,7 +42,17 @@ export enum CWizardButton {
 }
 type Visit = { id: number; deferred: number[]; completed: number[] };
 
-/** A branching wizard with history and a FIFO queue of deferred steps. */
+/**
+ * A branching wizard with history and a FIFO queue of deferred steps.
+ *
+ * Register pages by stable numeric IDs, configure a start page and open the dialog to run a branching
+ * workflow. Next/Finish honor completeness and validation; Back follows retained history, and Skip for now
+ * queues allowed deferred steps for later completion.
+ *
+ * Restarting resets navigation rather than recreating page contents. Pages are owned while registered;
+ * removePage() detaches a page and restarts navigation. Optional transitions and a step list affect
+ * presentation, not validation. Acceptance cannot bypass remaining normal or deferred steps.
+ */
 export class CWizardDialog extends CDialog {
     #pages = new Map<number, CWizardPage>();
     #disconnect = new Map<number, Array<() => void>>();

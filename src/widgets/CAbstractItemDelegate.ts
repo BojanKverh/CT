@@ -8,7 +8,17 @@ import { CModelIndex } from "../models/CModelIndex.js";
 import { CPainter } from "../painting/CPainter.js";
 import { CWidget } from "./CWidget.js";
 
-/** Creates editors and transfers values between view cells and item models. */
+/**
+ * Creates editors and transfers values between view cells and item models.
+ *
+ * Subclass this adapter to customize cell painting or create an appropriate editor for model data. The
+ * view calls createEditor(), setEditorData(), geometry updates and setModelData(); commitData/closeEditor
+ * signals request the corresponding lifecycle steps.
+ *
+ * Keep editor widgets temporary and let the view position/close them. The model owns the underlying value
+ * and decides whether a write is accepted. Returning a custom editor does not by itself enable editing on
+ * a read-only model or establish a backend transaction.
+ */
 export abstract class CAbstractItemDelegate extends CObject {
     /**
     * Emitted when an editor wants its value written to the model.

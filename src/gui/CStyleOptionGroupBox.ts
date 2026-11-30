@@ -4,6 +4,13 @@ import type { CGroupBox } from "../widgets/CGroupBox.js";
 
 /**
  * Contains style information used to render a group box.
+ *
+ * Supplies the title, collapsible/collapsed flags and header height for a {@link Widgets/CGroupBox!CGroupBox | CGroupBox} rendering
+ * operation. initFromGroupBox() captures those values and the usual font, rectangle and palette.
+ *
+ * Use the flags to distinguish a normal titled frame from an expandable header. Hiding child content and
+ * responding to header activation are handled by the group box itself. A style should draw the state it
+ * receives rather than toggle collapse while painting.
  */
 export class CStyleOptionGroupBox extends CStyleOption {
     /**

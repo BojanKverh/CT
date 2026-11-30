@@ -9,7 +9,15 @@ import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CMouseButton, CMouseEvent } from "../events/CMouseEvent.js";
 import { CStyleOptionKeySequenceEdit } from "../gui/CStyleOptionKeySequenceEdit.js";
 
-/** Captures a keyboard shortcut and formats its key sequence for display.
+/**
+ * Captures a keyboard shortcut and formats its key sequence for display.
+ *
+ * Use this field in shortcut preferences to record and display a key combination. While recording it
+ * captures shortcut input so that the same combination does not also activate an application command.
+ *
+ * keySequenceChanged reports the formatted retained sequence and editingFinished identifies the end of
+ * editing. The recorder does not install an active command binding; apply the result to {@link Core/CShortcut!CShortcut | CShortcut}
+ * or {@link Core/CAction!CAction | CAction} after validation. clear() removes the configured sequence.
  *
  * @example
  * With an existing application and parent widget, use the recorded sequence to configure a shortcut owned by that parent. An empty sequence disables matching.

@@ -42,8 +42,16 @@ export interface CMargins {
 /**
  * Abstract base class for geometry managers that arrange child widgets.
  *
- * A layout owns an ordered collection of layout items and provides common
- * spacing, content-margin and parent-widget management.
+ * A layout owns an ordered collection of layout items and provides common spacing, content-margin and
+ * parent-widget management.
+ *
+ * Install a concrete layout with {@link Widgets/CWidget!CWidget | CWidget}.setLayout() to arrange child controls using margins,
+ * spacing, preferred sizes and size policies. Adding a widget reparents it to the managed container when a
+ * parent widget is assigned; the container's object ownership controls widget lifetime.
+ *
+ * Layout membership and object ownership are separate: removing or clearing layout items does not destroy
+ * the widgets. Implement sizeHint(), update() and width-dependent sizing as needed for a custom layout.
+ * Geometry assigned manually to a managed widget can be replaced by the next layout update.
  */
 export abstract class CLayout {
 	#m_parentWidget: CWidget | null = null;

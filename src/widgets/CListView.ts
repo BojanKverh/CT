@@ -51,7 +51,18 @@ class CListViewContentWidget extends CWidget {
 	}
 }
 
-/** Virtualized model-backed list supporting item selection, editing and icon layout. */
+/**
+ * Virtualized model-backed list supporting item selection, editing and icon layout.
+ *
+ * Install a model with setModel() to display a flat item sequence without copying it into view-owned item
+ * objects. The view paints visible content, exposes its selection model and uses delegates to open editors
+ * for editable indexes.
+ *
+ * List and icon-grid modes have configurable spacing and icon/grid geometry; setIconProvider() supplies
+ * icons without adding a new model data-role system. The view owns presentation and scroll state, while
+ * the model owns data and edit support. Use {@link Widgets/CListWidget!CListWidget | CListWidget} when an internal item collection is more
+ * convenient.
+ */
 export class CListView extends CAbstractItemView {
     /** Default logical height of a list or menu entry. */
     static readonly ItemHeight = 24;

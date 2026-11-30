@@ -4,6 +4,14 @@ import { CPixmap } from "./CPixmap.js"
 
 /**
  * Paint engine that maps Canvas Toolkit drawing operations to a 2D canvas context.
+ *
+ * Adapts toolkit primitives to a supplied CanvasRenderingContext2D, including clipping, transforms, text
+ * and raster images. {@link Painting/CCanvasPaintDevice!CCanvasPaintDevice | CCanvasPaintDevice} creates and exposes this engine for ordinary browser
+ * rendering.
+ *
+ * Drawing uses the current saved state: fill color, pen color, font, opacity and text alignment affect
+ * subsequent operations. Use {@link Painting/CPainter!CPainter | CPainter} for custom widgets and bracket temporary state with
+ * save()/restore(); direct context changes can bypass the engine's state conventions.
  */
 export class CCanvasPaintEngine extends CPaintEngine {
     #m_context: CanvasRenderingContext2D;

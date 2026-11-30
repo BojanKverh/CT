@@ -9,7 +9,17 @@ import { CPushButton } from "../widgets/CPushButton.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CStyleOptionScrollBar } from "../gui/CStyleOptionScrollBar.js";
 
-/** Range control whose thumb represents current scroll offset and page extent. */
+/**
+ * Range control whose thumb represents current scroll offset and page extent.
+ *
+ * Configure orientation, range, page step and current value to represent one scroll axis. The thumb size
+ * reflects page extent relative to the range; dragging, end buttons and page actions update the bounded
+ * value and emit valueChanged.
+ *
+ * Connect that value to the content offset when using a standalone bar. {@link Widgets/CScrollArea!CScrollArea | CScrollArea} performs this
+ * synchronization automatically for its embedded bars. The bar does not own or clip the scrolled content,
+ * and its displayed geometry should come from the control/style metrics rather than application guesses.
+ */
 export class CScrollBar extends CWidget {
 	#m_minimum = 0;
 	#m_maximum = 100;

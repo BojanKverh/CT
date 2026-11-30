@@ -20,7 +20,17 @@ export enum CCompleterCaseSensitivity {
     CaseSensitive
 }
 
-/** Provides popup completion for a line editor.
+/**
+ * Provides popup completion for a line editor.
+ *
+ * Attach it through {@link Widgets/CLineEdit!CLineEdit | CLineEdit}.setCompleter() and provide either a string list or a model/column
+ * as the candidate source. User textEdited updates the prefix; case sensitivity and an optional additional
+ * predicate control matching.
+ *
+ * The suggestions popup retains input in its original editor, allowing continued typing, deletion and
+ * paste while arrows/Enter navigate and accept a candidate. Programmatic setText() is not simulated
+ * typing: call complete() when suggestions should be refreshed explicitly. activated reports accepted
+ * text; hiding the popup does not destroy the source data.
  *
  * @example
  * With an existing application and parent widget, attach completion through the line editor. User typing opens matching suggestions; accepting one updates the editor text.

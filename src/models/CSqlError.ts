@@ -2,7 +2,17 @@
 /** Database operation during which an SQL model error occurred. */
 export type CSqlOperation = "select" | "insert" | "update" | "remove";
 
-/** Describes an error reported by a CSqlTableAdapter. */
+/**
+ * Describes an error reported by a {@link Models/CSqlTableAdapter!CSqlTableAdapter | CSqlTableAdapter}.
+ *
+ * Wraps a table operation failure with the operation name, a readable Error message and the original
+ * rejected value. {@link Models/CSqlTableModel!CSqlTableModel | CSqlTableModel} uses it for lastError() and errorOccurred so applications can
+ * distinguish read and write failures.
+ *
+ * Use from() when normalizing an unknown adapter rejection. The wrapper reports a failure; it does not
+ * retry, roll back completed writes or decide how to present a user-facing error. Preserve the original
+ * cause for diagnostics without exposing sensitive transport details indiscriminately.
+ */
 export class CSqlError extends Error {
     /** SQL operation associated with this error. */
     readonly operation: CSqlOperation;

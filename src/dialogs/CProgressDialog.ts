@@ -12,6 +12,14 @@ import {
 
 /**
  * Dialog that displays progress for a long-running operation and optionally allows cancellation.
+ *
+ * Show a long-running operation's label and determinate progress, and connect canceled when the task
+ * offers user cancellation. Configure the range before updating value; autoClose controls whether reaching
+ * completion accepts and closes the dialog.
+ *
+ * Cancellation changes dialog state and emits a request, but does not abort an HTTP request or computation
+ * by itself. Application code must stop the underlying work and avoid blocking the browser event loop so
+ * progress and cancellation input remain responsive.
  */
 export class CProgressDialog extends CDialog
 {

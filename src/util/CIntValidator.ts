@@ -1,7 +1,17 @@
 /** @module Utilities/CIntValidator */
 import { CValidator, CValidatorState } from "./CValidator.js";
 
-/** Validates integer text within a configurable range. */
+/**
+ * Validates integer text within a configurable range.
+ *
+ * Accepts signed decimal integer text within configured bounds. Empty text and suitable sign-only prefixes
+ * are Intermediate; syntactically valid safe integers outside the range are also Intermediate, allowing
+ * editing to continue toward an acceptable value.
+ *
+ * Malformed text and unsafe integers are Invalid. Assign it to a line editor to constrain user edits, and
+ * require Acceptable before final submission. This validator does not format numbers, insert grouping
+ * separators or clamp an application value into range.
+ */
 export class CIntValidator extends CValidator {
 	#m_bottom = Number.MIN_SAFE_INTEGER;
 	#m_top = Number.MAX_SAFE_INTEGER;

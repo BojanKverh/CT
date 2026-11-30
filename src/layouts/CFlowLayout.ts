@@ -7,9 +7,18 @@ import type { CLayoutItem } from "./CLayoutItem.js";
 type FlowCell = { item: CLayoutItem; width: number; height: number };
 type FlowRow = { cells: FlowCell[]; width: number; height: number };
 
-/** Left-to-right flow layout with wrapping and width-dependent height.
- * Preferred widths are retained; an oversized item shrinks only to its policy minimum.
- * Empty stretch items are ignored. Rows never distribute spare width to their items.
+/**
+ * Left-to-right flow layout with wrapping and width-dependent height. Preferred widths are retained; an
+ * oversized item shrinks only to its policy minimum. Empty stretch items are ignored. Rows never
+ * distribute spare width to their items.
+ *
+ * Use this layout for chips, filters or action buttons that retain their preferred widths and wrap into
+ * additional rows as the container narrows. Configure row alignment and separate horizontal/vertical gaps;
+ * heightForWidth() reports the packed rows' required height.
+ *
+ * It does not stretch each row's controls to fill spare width, and empty stretch items are ignored. A
+ * child too wide for a row is constrained by its policy minimum rather than silently clipped to any width.
+ * Choose a box or grid layout when proportional expansion is required.
  */
 export class CFlowLayout extends CLayout {
     #horizontalSpacing: number | null = null;

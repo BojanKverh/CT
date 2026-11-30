@@ -1,6 +1,15 @@
 /** @module Dialogs/CFileDialog */
 /**
  * Provides browser-native file selection helpers.
+ *
+ * Use the static helpers to request one or several local File objects through the browser's native file
+ * picker. Supply the supported selection options and await the result instead of reading arbitrary
+ * filesystem paths.
+ *
+ * Browser permissions and user cancellation govern access; the helper does not upload selected data or
+ * remember a general directory permission. For a retained, removable file collection with native
+ * drag-and-drop support, use {@link Widgets/CUploadWidget!CUploadWidget | CUploadWidget} and keep the subsequent processing action in
+ * application code.
  */
 export class CFileDialog
 {

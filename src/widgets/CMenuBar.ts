@@ -13,7 +13,18 @@ type CMenuBarItem =
 	| { type: "menu"; text: string; menu: CMenu }
 	| { type: "separator" };
 
-/** Application menu strip that opens and switches between popup menus. */
+/**
+ * Application menu strip that opens and switches between popup menus.
+ *
+ * Add caption/menu pairs to create a top-level strip, then install it on {@link Widgets/CMainWindow!CMainWindow | CMainWindow} or position
+ * it in another container. Selecting an entry opens its associated {@link Widgets/CMenu!CMenu | CMenu}; navigation can switch
+ * between menus without rebuilding their actions.
+ *
+ * The bar coordinates popup presentation and keyboard interaction, while each menu owns its entry
+ * structure and each action defines command state. Create menus explicitly rather than expecting
+ * setMenuBar() to populate them. Separators count as entries, so use menuAt() only after accounting for
+ * non-menu positions.
+ */
 export class CMenuBar extends CWidget
 {
     /** Default preferred logical height. */

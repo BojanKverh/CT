@@ -26,9 +26,19 @@ import { CDropEvent } from "../events/CDropEvent.js";
 import { CFont } from "../gui/CFont.js";
 
 /**
- * Base of all canvas controls, containers and custom-painted surfaces.
- * Coordinates use logical pixels. Ownership, layout, focus and palette inheritance
- * are shared by derived widgets. Create CApplication before constructing widgets.
+ * Base of all canvas controls, containers and custom-painted surfaces. Coordinates use logical pixels.
+ * Ownership, layout, focus and palette inheritance are shared by derived widgets. Create
+ * {@link Core/CApplication!CApplication | CApplication} before constructing widgets.
+ *
+ * Create a widget with a parent to make it part of that container's lifetime and rendering hierarchy.
+ * Install a layout for managed geometry, or set geometry explicitly for custom surfaces. Preferred size,
+ * size policy and min/max bounds are separate from current geometry; updateGeometry() notifies layouts
+ * when sizing preferences change.
+ *
+ * Subclass paintEvent() for custom {@link Painting/CPainter!CPainter | CPainter} drawing and the protected input handlers for
+ * interaction. update() schedules painting rather than painting immediately. Focus policy and optional
+ * proxies govern keyboard entry; disabled or hidden ancestry restricts interaction. Widget state is
+ * rendered on the canvas rather than represented by one native DOM control per widget.
  *
  * @example
  * Create CApplication first. Pass an existing parent widget to build a panel whose layout owns the button geometry.

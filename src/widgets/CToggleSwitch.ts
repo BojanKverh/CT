@@ -15,7 +15,18 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CAbstractButton } from "./CAbstractButton.js";
 import type { CWidget } from "./CWidget.js";
 
-/** Two-state switch. Space toggles on release; hidden/disabled controls snap to their logical state. */
+/**
+ * Two-state switch. Space toggles on release; hidden/disabled controls snap to their logical state.
+ *
+ * Use this checkable button for a boolean setting presented as a sliding switch. The inherited
+ * checked/toggled API is the logical value, while thumbPosition() is only the current animated
+ * presentation.
+ *
+ * Configure animationDuration() or disable motion with zero; hidden or disabled controls snap to the
+ * logical endpoint. Space activates on release and application state should follow toggled rather than
+ * animation frames. Use {@link Widgets/CCategoryButton!CCategoryButton | CCategoryButton} or an exclusive button group when more than two
+ * alternatives are required.
+ */
 export class CToggleSwitch extends CAbstractButton {
     #animation = new CVariantAnimation(this);
     #position = 0;

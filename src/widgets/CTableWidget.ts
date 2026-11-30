@@ -414,7 +414,18 @@ class CTableWidgetModel extends CAbstractItemModel {
 	}
 }
 
-/** Item-based editable table backed by an internal model and CTableWidgetItem objects. */
+/**
+ * Item-based editable table backed by an internal model and {@link Widgets/CTableWidgetItem!CTableWidgetItem | CTableWidgetItem} objects.
+ *
+ * Provides {@link Widgets/CTableView!CTableView | CTableView} behavior over a built-in editable item model. Set row/column counts, assign
+ * {@link Widgets/CTableWidgetItem!CTableWidgetItem | CTableWidgetItem} objects and header labels, and use currentItem()/selectedItems() when working
+ * directly with retained cells.
+ *
+ * Paste, direct edits, cut and clear operate through the internal model's validation/history support;
+ * clearing selected cells is grouped as one undo command. Non-editable cells can reject a batch. Use
+ * {@link Widgets/CTableView!CTableView | CTableView} instead when an external model should define storage, persistence or large-data
+ * access.
+ */
 export class CTableWidget extends CTableView {
 	#m_tableModel: CTableWidgetModel;
 

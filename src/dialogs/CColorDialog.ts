@@ -18,6 +18,14 @@ import { CPaletteColorRole } from "../gui/CPalette.js";
 
 /**
  * Dialog for interactively selecting an RGB color.
+ *
+ * Presents editable RGB color controls and a working selected color. currentColorChanged supports live
+ * preview, while colorSelected identifies an accepted choice; currentColor() returns a copy so callers do
+ * not mutate the working value accidentally.
+ *
+ * Use the dialog/convenience helper for asynchronous interaction rather than a blocking native color call.
+ * A preview handler should keep enough application state to undo a preview if the user cancels. This
+ * dialog edits RGB values rather than providing a general color-management workflow.
  */
 export class CColorDialog extends CDialog
 {

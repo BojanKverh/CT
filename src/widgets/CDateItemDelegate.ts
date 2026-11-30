@@ -44,7 +44,17 @@ class CDateItemDelegateEditor extends CDateEdit {
 	}
 }
 
-/** Item delegate that edits model values with a date editor. */
+/**
+ * Item delegate that edits model values with a date editor.
+ *
+ * Formats date values with a configurable pattern and creates {@link Widgets/CDateEdit!CDateEdit | CDateEdit} cell editors. Model Date
+ * values initialize the editor, and committing writes the editor's selected Date back through
+ * setItemData().
+ *
+ * Install it on the relevant model-view column rather than converting dates to display strings in every
+ * caller. The model remains responsible for acceptance and storage serialization. Formatting is based on
+ * the toolkit's local-calendar sections, not an automatic UTC or server wire format.
+ */
 export class CDateItemDelegate extends CAbstractItemDelegate {
 	#m_displayFormat = "dd.MM.yyyy";
 

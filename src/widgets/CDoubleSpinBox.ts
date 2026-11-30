@@ -9,7 +9,18 @@ import { CLineEdit } from "./CLineEdit.js";
 import { CPushButton } from "./CPushButton.js";
 import { CWidget } from "./CWidget.js";
 
-/** Floating-point editor with step buttons, precision and range constraints. */
+/**
+ * Floating-point editor with step buttons, precision and range constraints.
+ *
+ * Use this composite for decimal numeric values that can be typed or changed with step buttons. Configure
+ * decimals, range and single step together: changing precision rounds the retained bounds/value and
+ * refreshes formatted editor text.
+ *
+ * setValue() accepts finite numbers, rounds and clamps them, and emits valueChanged when the result
+ * changes. lineEdit() exposes the owned text input for presentation settings; numeric state should be read
+ * through value(). This is bounded decimal entry, not an arithmetic-expression editor or a locale-aware
+ * financial calculation type.
+ */
 export class CDoubleSpinBox extends CWidget {
 	#m_editor = new CLineEdit(this);
 	#m_upButton = new CPushButton(this);

@@ -36,10 +36,19 @@ export enum CAnimationDirection {
 
 /**
  * Forward playback time in milliseconds, with repeat and value-direction control.
- * currentTime()/setCurrentTime() use elapsed time across all loops, independent
- * of direction. currentLoopTime() is the directed position within one loop.
- * duration() is one loop; totalDuration() is all loops, or -1 for endless playback.
- * autoReverse alternates the value direction on odd loops. Each leg counts once.
+ * currentTime()/setCurrentTime() use elapsed time across all loops, independent of direction.
+ * currentLoopTime() is the directed position within one loop. duration() is one loop; totalDuration() is
+ * all loops, or -1 for endless playback. autoReverse alternates the value direction on odd loops. Each leg
+ * counts once.
+ *
+ * Provides playback lifecycle and shared-driver timing for concrete animations. Configure duration, loops
+ * and direction, then start(), pause()/resume() or stop(); finished signals a natural endpoint rather than
+ * an explicit stop.
+ *
+ * Subclass updateCurrentTime() to apply a value at the directed position. Total elapsed time and
+ * within-loop directed time have different meanings, especially with auto-reverse. Destroy animations when
+ * no longer used, and let an owning group control its members' clocks instead of starting independent
+ * schedules.
  */
 export abstract class CAbstractAnimation extends CObject {
     #state = CAnimationState.Stopped;

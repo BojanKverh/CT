@@ -36,6 +36,15 @@ format: CTextCharFormat;
 
 /**
  * Stores plain text together with character-format ranges.
+ *
+ * Represents editable text and its character-format runs independently of an editor widget. Insertions,
+ * removals and range formatting maintain the document's retained text/format structure; clone() makes a
+ * separate document value.
+ *
+ * {@link Widgets/CTextEdit!CTextEdit | CTextEdit} supplies the interactive selection, rendering, clipboard and undo behavior around this
+ * data. A document alone has no caret, scroll position or browser input integration. Positions and lengths
+ * follow JavaScript string offsets; use the editor's grapheme-aware operations for user-facing cursor
+ * movement.
  */
 export class CTextDocument {
 	#m_text = "";

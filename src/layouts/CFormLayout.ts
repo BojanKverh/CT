@@ -27,6 +27,15 @@ interface CFormLayoutRow {
 
 /**
  * Two-column layout for label/field forms, with support for spanning rows.
+ *
+ * Use addRow() with a label and field for aligned forms, or with one widget for a full-width row. A string
+ * label is created automatically and linked to its field as a buddy; explicitly supplied labels retain
+ * their own buddy setting.
+ *
+ * Label-column width and alignment, independent horizontal/vertical spacing and contents margins control
+ * presentation. setStackBelowWidth() can place labels above fields at narrow widths. The layout calculates
+ * the required height but does not create a scroll area: put the form in {@link Widgets/CScrollArea!CScrollArea | CScrollArea} when
+ * constrained space should scroll.
  */
 export class CFormLayout extends CLayout {
 	#m_rows: CFormLayoutRow[] = [];

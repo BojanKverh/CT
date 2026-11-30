@@ -131,7 +131,17 @@ export enum CTableSelectionMode {
     ExtendedSelection
 }
 
-/** Virtualized table for model data with headers, selection, cell editing and clipboard operations.
+/**
+ * Virtualized table for model data with headers, selection, cell editing and clipboard operations.
+ *
+ * Set a model to display virtualized rows/cells with synchronized row and column headers. Configure
+ * selection mode, delegate overrides and optional header-driven sorting; sorting requests model behavior
+ * rather than independently rewriting model records in the view.
+ *
+ * Copy serializes selected cells as tab-separated text. Paste requires a model supporting atomic text
+ * edits, and undo/redo require model-provided history; a read-only model does not gain writes merely by
+ * using this view. Map proxy indexes to the source before source-specific actions, and use
+ * {@link Widgets/CTableWidget!CTableWidget | CTableWidget} for an item-owned convenience table.
  *
  * @example
  * Create CApplication first. Supply an existing model and parent widget; the model remains responsible for the data displayed by the view.

@@ -15,7 +15,16 @@ import type { CPixmap } from "../painting/CPixmap.js";
 import { CScrollArea } from "./CScrollArea.js";
 import { CWidget } from "./CWidget.js";
 
-/** Image viewer with anchored wheel zoom, fit mode and drag panning.
+/**
+ * Image viewer with anchored wheel zoom, fit mode and drag panning.
+ *
+ * Assign a {@link Painting/CPixmap!CPixmap | CPixmap} to inspect a raster image with fit-to-window scaling, anchored wheel zoom and
+ * drag panning. actualSize(), zoom controls and fitToWindow() let the application expose explicit viewing
+ * commands; a checkerboard can show transparent regions.
+ *
+ * The viewer owns view state rather than image loading: await {@link Painting/CPixmap!CPixmap | CPixmap}.fromUrl() before assigning
+ * a downloaded image. Replacing/clearing the pixmap resets relevant display state. This is an image
+ * inspection widget, not an image editor or a general graphics scene.
  *
  * @example
  * With an existing application and parent widget, place the view in a layout before loading an image. Fit mode continues to adapt when the viewport changes size.

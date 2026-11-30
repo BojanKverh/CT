@@ -7,7 +7,17 @@ import { CKeyEvent } from "../events/CKeyEvent.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 import { CStyleOptionSlider } from "../gui/CStyleOptionSlider.js";
 
-/** Rotary numeric input constrained by a range and step. */
+/**
+ * Rotary numeric input constrained by a range and step.
+ *
+ * Offers a rotary way to choose a bounded numeric value, using a configured range and step. Pointer
+ * positioning and keyboard input update the stored value, and valueChanged lets an application synchronize
+ * a label or other control.
+ *
+ * The angular span maps to the numeric range rather than representing an unbounded rotation sensor. It
+ * does not provide typed text entry or persistence. Use a slider for a linear presentation or a spin
+ * editor for precise numeric typing.
+ */
 export class CDial extends CWidget {
     /** Starting angle used by rotary-control geometry. */
     static readonly StartAngle = 135;

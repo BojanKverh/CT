@@ -35,7 +35,17 @@ export enum CEventType {
     DragLeave
 }
 
-/** Base class for all Canvas Toolkit events. */
+/**
+ * Base class for all Canvas Toolkit events.
+ *
+ * Each event carries a CEventType discriminator and an accepted flag used by widget dispatch. Specialized
+ * subclasses add input data; override the corresponding widget handler to react to them rather than
+ * attaching independent browser listeners to each canvas control.
+ *
+ * Events initially count as accepted. accept() marks a handled event and ignore() allows the dispatch path
+ * to continue where supported. This toolkit flag is distinct from a native DOM event: {@link Core/CApplication!CApplication | CApplication}
+ * decides when a handled input requires preventing the browser's default action.
+ */
 export class CEvent {
     #m_type: CEventType;
     #m_accepted = true;

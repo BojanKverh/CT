@@ -12,7 +12,16 @@ import { CStyleOptionRatingWidget } from "../gui/CStyleOptionRatingWidget.js";
 import type { CPainter } from "../painting/CPainter.js";
 import { CWidget } from "./CWidget.js";
 
-/** An integer star rating. Hover previews a value; releasing the mouse commits it.
+/**
+ * An integer star rating. Hover previews a value; releasing the mouse commits it.
+ *
+ * Displays an integer number of filled stars within a configurable maximum. Hovering previews a
+ * prospective value, while committing input changes value() and emits valueChanged; setReadOnly()
+ * preserves display without allowing user changes.
+ *
+ * Configure star size and spacing for the surrounding layout rather than encoding a rating in glyph text.
+ * Values are integral and bounded, so fractional-star storage is not part of this control. Preview is
+ * temporary UI state and must not be persisted as the committed rating.
  *
  * @example
  * With an existing application and parent widget, configure the scale before assigning the initial rating.

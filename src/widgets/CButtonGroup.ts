@@ -8,7 +8,16 @@ type CButtonConnections = {
 	toggledSlot: (checked: boolean) => void;
 };
 
-/** Coordinates button membership and exclusive check state and forwards group activation signals.
+/**
+ * Coordinates button membership and exclusive check state and forwards group activation signals.
+ *
+ * Register buttons to coordinate their checked states without placing them in a new visual container.
+ * Exclusivity is enabled by default: checking one member clears the other checked members, and
+ * checkedButton() returns a selected member when present.
+ *
+ * buttonClicked and buttonToggled emit the actual button instance, so map buttons to application values
+ * explicitly rather than expecting numeric group IDs. Removing membership disconnects the group's
+ * coordination; the button's visual position and parent ownership remain separate from grouping.
  *
  * @example
  * With an existing application and parent widget, register the buttons before choosing the initial checked option. The group manages check state; add the buttons themselves to a layout.

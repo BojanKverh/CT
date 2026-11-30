@@ -23,12 +23,20 @@ const properties: ReadonlyArray<readonly [CPaletteColorRole, string]> = [
     [CPaletteColorRole.PlaceholderText, "--ct-placeholder-text"]
 ];
 
-/** A snapshot of CSS theme colors with CPalette defaults for unspecified roles.
- * Pass the application canvas to read its scoped and inherited custom properties.
- * Without an element, uses the first canvas or, if absent, the document root.
- * No DOM is required: in a non-browser environment the palette uses defaults.
- * reload() rereads CSS; reapply this palette to an application/widget afterwards
+/**
+ * A snapshot of CSS theme colors with {@link GUI/CPalette!CPalette | CPalette} defaults for unspecified roles. Pass the
+ * application canvas to read its scoped and inherited custom properties. Without an element, uses the
+ * first canvas or, if absent, the document root. No DOM is required: in a non-browser environment the
+ * palette uses defaults. reload() rereads CSS; reapply this palette to an application/widget afterwards
  * when its setPalette() stores a copy. No CSS queries occur during painting.
+ *
+ * Use this palette when the surrounding web page controls the toolkit theme with --ct-* CSS custom
+ * properties. It reads computed colors from the selected element and falls back to toolkit defaults for
+ * absent or invalid properties.
+ *
+ * Call reload() after changing a theme class or CSS variables, then reapply the palette where required to
+ * update retained copies and request repainting. Reload replaces manual role overrides as well. This is an
+ * explicit snapshot mechanism rather than a live CSS observer.
  */
 export class CCssPalette extends CPalette {
     #m_element: Element | null;

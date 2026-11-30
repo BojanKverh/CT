@@ -6,6 +6,14 @@ export type CTextFontWeight = "normal" | "bold";
 
 /**
  * Describes character-level formatting in a rich-text document.
+ *
+ * Build a character-run format with weight, italic/underline decoration, foreground, optional family and
+ * size overrides, and an optional hyperlink destination. Apply it to a {@link GUI/CTextDocument!CTextDocument | CTextDocument} range or
+ * through a rich-text editor's formatting API.
+ *
+ * Unset color/family/size values allow the surrounding text presentation to supply defaults. clone()
+ * creates an independent format for later modification. Rich-text weight uses CTextFontWeight, the
+ * normal/bold string type, rather than the numeric CFontWeight enum used by {@link GUI/CFont!CFont | CFont}.
  */
 export class CTextCharFormat {
 	#m_fontWeight: CTextFontWeight = "normal";

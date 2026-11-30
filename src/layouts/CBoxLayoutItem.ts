@@ -4,6 +4,13 @@ import { CWidgetItem } from "./CWidgetItem.js";
 
 /**
  * Layout item used by box layouts, with an associated stretch factor.
+ *
+ * Adds a non-negative stretch factor to the widget-backed layout-item contract used by {@link Layouts/CBoxLayout!CBoxLayout | CBoxLayout}. The containing box combines that factor with each axis's sizing bounds when distributing surplus
+ * space.
+ *
+ * Normally create membership through addWidget(widget, stretch, alignment). If manipulating an item
+ * directly, changing stretch or alignment requires a layout update. Stretch describes the cell's
+ * allocation priority; it is not an instruction to ignore the wrapped widget's fixed-size policy.
  */
 export class CBoxLayoutItem extends CWidgetItem {
 	#m_stretch: number;

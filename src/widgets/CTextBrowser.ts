@@ -9,13 +9,17 @@ import {
 } from "../events/CMouseEvent.js";
 
 /**
- * Read-only rich-text viewer built on CTextEdit's shared rich-text engine.
+ * Read-only rich-text viewer with text selection and link activation.
  *
- * CTextEdit owns the document, HTML parsing/serialization, layout,
- * painting and formatted hit testing.  CTextBrowser adds only permanent
- * read-only behaviour and hyperlink interaction.
+ * Use this read-only rich-text surface for formatted explanatory content and link activation. It builds on
+ * the text editor's display and selection behavior, with editing disabled and anchorClicked reporting
+ * activated links.
+ *
+ * Application code supplies content with setPlainText()/setHtml() and decides what navigation or loading a
+ * link should request. The control does not provide source loading or back/forward history. It renders the
+ * toolkit's supported rich-text subset rather than executing scripts or laying out arbitrary HTML/CSS
+ * pages. Use {@link Widgets/CTextEdit!CTextEdit | CTextEdit} when the user should edit the document.
  */
-/** Read-only rich-text surface supporting link activation and navigation history. */
 export class CTextBrowser extends CTextEdit {
     /**
     * Emitted with the destination of a hyperlink activated in the text browser.

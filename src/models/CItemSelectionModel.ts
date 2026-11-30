@@ -17,6 +17,15 @@ function cellKey(index: CModelIndex): string {
 
 /**
  * Tracks the current index and selected indexes for an item model.
+ *
+ * Maintains a current index independently from the set of selected indexes. Views use currentChanged for
+ * navigation and selectionChanged for newly selected/deselected items; applications can query the retained
+ * indexes without inspecting painted highlights.
+ *
+ * clearSelection() deliberately preserves the current index, while clear() removes both. Only indexes from
+ * the associated model are accepted. Layout-change remapping can preserve meaningful positions, but a row
+ * number is not a durable record identifier across arbitrary resets; restore by application keys when
+ * needed.
  */
 export class CItemSelectionModel extends CObject {
     /**

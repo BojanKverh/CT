@@ -7,6 +7,15 @@ import type { CWidget } from "../widgets/CWidget.js";
 
 /**
  * Abstract base class for items managed by a layout.
+ *
+ * This is the geometry-allocation abstraction used by layouts for both widgets and non-widget spaces. A
+ * concrete item supplies preferred/minimum/maximum sizes, policy, geometry and optionally a wrapped
+ * widget.
+ *
+ * Alignment controls how content is placed inside an allocated cell; zero preserves ordinary
+ * size-policy-driven filling. Use {@link Layouts/CWidgetItem!CWidgetItem | CWidgetItem} for a control or {@link Layouts/CSpacerItem!CSpacerItem | CSpacerItem} for empty
+ * space. When directly changing an item's configuration, update the containing layout so the allocated
+ * geometry is recomputed.
  */
 export abstract class CLayoutItem {
     #alignment: CAlignment | 0 = 0;

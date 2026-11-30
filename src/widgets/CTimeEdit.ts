@@ -21,7 +21,17 @@ type CTimeSectionInfo = {
 	length: number;
 };
 
-/** Section-based bounded time input with stepping and display formatting. */
+/**
+ * Section-based bounded time input with stepping and display formatting.
+ *
+ * Edits a local time of day through formatted sections and step buttons. Configure the display pattern and
+ * minimum/maximum times, then read time() or connect timeChanged; returned/emitted Date values are
+ * independent copies.
+ *
+ * lineEdit() exposes the owned section editor for presentation customization. The Date is a carrier for
+ * time-of-day components, not a complete scheduled timestamp or automatic timezone conversion. Use
+ * {@link Widgets/CDateTimeEdit!CDateTimeEdit | CDateTimeEdit} when a calendar date and time must be constrained together.
+ */
 export class CTimeEdit extends CWidget
 {
     /**

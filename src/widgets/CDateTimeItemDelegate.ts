@@ -44,7 +44,17 @@ class CDateTimeItemDelegateEditor extends CDateTimeEdit {
 	}
 }
 
-/** Item delegate that edits model values with a date-time editor. */
+/**
+ * Item delegate that edits model values with a date-time editor.
+ *
+ * Provides combined date/time cell presentation and editing with independently configured date and time
+ * patterns. It creates {@link Widgets/CDateTimeEdit!CDateTimeEdit | CDateTimeEdit} and transfers the resulting Date value back to the model on
+ * commit.
+ *
+ * Use it when a cell represents one combined value rather than two unrelated display columns. The delegate
+ * does not define timezone conversion or remote persistence; the model/adapter must preserve the intended
+ * timestamp semantics and report rejected writes.
+ */
 export class CDateTimeItemDelegate extends CAbstractItemDelegate {
 	#m_dateDisplayFormat = "dd.MM.yyyy";
 	#m_timeDisplayFormat = "HH:mm";

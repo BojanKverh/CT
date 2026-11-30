@@ -50,10 +50,18 @@ export interface CSqlSelectResult {
 }
 
 /**
- * Backend-independent data access used by CSqlTableModel.
+ * Backend-independent data access used by {@link Models/CSqlTableModel!CSqlTableModel | CSqlTableModel}.
  *
- * Browser applications can implement this interface using fetch(), SQLite
- * WASM or any other asynchronous storage mechanism.
+ * Browser applications can implement this interface using fetch(), SQLite WASM or any other asynchronous
+ * storage mechanism.
+ *
+ * Implement this asynchronous storage boundary for selecting batches and inserting, updating or deleting
+ * records. {@link Models/CSqlTableModel!CSqlTableModel | CSqlTableModel} supplies table/query information and consumes returned rows and total
+ * counts; the adapter decides how those requests reach storage.
+ *
+ * The abstraction does not create a SQL connection inside the browser or run arbitrary SQL text.
+ * Implementations may use HTTP, an in-memory store or a local database bridge. Return persisted records,
+ * including generated keys, and propagate failures so the model can expose useful diagnostics.
  */
 export abstract class CSqlTableAdapter {
     /**

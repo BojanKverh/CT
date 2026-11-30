@@ -20,6 +20,14 @@ export enum CIconPosition {
 
 /**
  * Contains style information used to render a push button.
+ *
+ * Provides the caption, corner radius, default-button flag and optional icon/placement for
+ * {@link Widgets/CPushButton!CPushButton | CPushButton} rendering, along with inherited check and widget state. initFromPushButton() also
+ * captures hover and pressed appearance.
+ *
+ * Use it in {@link GUI/CStyle!CStyle | CStyle}.drawPushButton() to draw the button's current presentation. IconExtent and
+ * IconSpacing define the shared icon geometry. Copying the option retains the icon reference; the snapshot
+ * does not load image assets or activate the button's clicked signal.
  */
 export class CStyleOptionPushButton extends CStyleOptionButton {
     /**

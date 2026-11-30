@@ -8,7 +8,17 @@ import {
 import { CSortOrder } from "../gui/CSortOrder.js";
 import { CSqlFilterOperator, type CSqlFilter } from "./CSqlFilter.js";
 
-/** An in-memory SQL table adapter useful for demos and tests. */
+/**
+ * An in-memory SQL table adapter useful for demos and tests.
+ *
+ * Provides the asynchronous table-adapter contract over copied in-memory records, making it useful for
+ * executable examples and deterministic tests. Set initial tables or replace them with setTable(); rows()
+ * returns record copies for inspection.
+ *
+ * Selection supports the adapter's structured query contract and writes update the memory store. An
+ * optional auto-increment column generates insertion keys. Data is not durable and the adapter is not a
+ * general SQL interpreter, network service or substitute for server-side authorization.
+ */
 export class CMemorySqlTableAdapter extends CSqlTableAdapter {
 	#m_tables = new Map<string, CSqlRow[]>();
 	#m_autoIncrementColumns = new Map<string, string | null>();

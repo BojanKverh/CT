@@ -5,6 +5,14 @@ import type { CToolBoxButton } from "../widgets/CToolBoxButton.js";
 
 /**
  * Contains style information used to render a tool box button.
+ *
+ * Carries the page-header caption, current-page flag and inherited button state for a
+ * {@link Widgets/CToolBoxButton!CToolBoxButton | CToolBoxButton}. Initialization includes hover and pressed feedback in addition to the base
+ * widget state.
+ *
+ * A style can emphasize the active accordion header without querying or changing the tool box. Opening a
+ * page and closing the previous one remain control behavior. The current flag identifies presentation
+ * state, not an independently toggleable checkbox.
  */
 export class CStyleOptionToolBoxButton extends CStyleOptionButton {
     /**

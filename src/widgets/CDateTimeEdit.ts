@@ -8,7 +8,17 @@ import { CTimeEdit } from "./CTimeEdit.js";
 import { CWidget } from "./CWidget.js";
 import { CFocusPolicy } from "../gui/CFocusPolicy.js";
 
-/** Composite date and time editor sharing a single bounded value. */
+/**
+ * Composite date and time editor sharing a single bounded value.
+ *
+ * Combines owned date and time editors into one bounded local date/time value. setDateTime() updates both
+ * portions, while setDate()/setTime() retain the other portion and apply the combined bounds.
+ *
+ * Separate date/time formats and the date portion's calendar popup can be configured without creating a
+ * second model value. The accessors expose independent Date values and focus can reside in either embedded
+ * editor. Serialize timestamps and handle timezone requirements in application code rather than inferring
+ * them from formatted sections.
+ */
 export class CDateTimeEdit extends CWidget
 {
     /**

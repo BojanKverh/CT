@@ -141,7 +141,17 @@ class FileList extends CScrollArea {
     }
 }
 
-/** Collects local files for an application to use later.
+/**
+ * Collects local files for an application to use later.
+ *
+ * Lets users choose files with a native picker or drop them from the operating system into the widget.
+ * Configure accepted MIME types/extensions and setMaxFileCount(); duplicates are rejected and each
+ * retained file has a removal affordance. The collection has no selectable subset.
+ *
+ * files() returns all retained File objects and filesChanged reports collection changes. The widget does
+ * not upload or process files automatically: an application-owned button should read that collection and
+ * perform the chosen action. A lowered file-count limit keeps existing files while limiting further
+ * additions; type filtering is not a server-side security check.
  *
  * @example
  * Create CApplication first. Place the returned picker and action button in the parent layout. Selection only collects files; the separate button initiates an application action.

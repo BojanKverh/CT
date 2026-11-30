@@ -43,7 +43,17 @@ class CComboBoxItemDelegateEditor extends CComboBox {
 	}
 }
 
-/** Item delegate using a combo box with a predefined set of values. */
+/**
+ * Item delegate using a combo box with a predefined set of values.
+ *
+ * Use this delegate for cells whose value should be chosen from a configured string collection.
+ * setItems()/addItem() define choices and setEditable() decides whether an editor may accept text outside
+ * that collection.
+ *
+ * The view creates and positions the temporary combo editor, and the delegate transfers data between it
+ * and the model. These choices are plain values rather than foreign-key/label pairs; use
+ * {@link Widgets/CSqlRelationalDelegate!CSqlRelationalDelegate | CSqlRelationalDelegate} when selecting a label must store a different relation key.
+ */
 export class CComboBoxItemDelegate extends CAbstractItemDelegate {
 	#m_items: string[] = [];
 	#m_editable = false;

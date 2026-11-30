@@ -5,6 +5,14 @@ import { CPoint } from "./CPoint.js";
  * Represents an axis-aligned rectangle defined by its position and size.
  *
  * The right and bottom edges are exclusive for point containment tests.
+ *
+ * Use this mutable value object for bounds, clipping regions and hit testing in a chosen coordinate
+ * system. setGeometry() replaces the origin and extents; right() and bottom() are computed from the origin
+ * plus size. center() and intersection() return derived geometry.
+ *
+ * contains() includes the left/top boundaries and excludes right/bottom; intersects() requires positive
+ * overlap, so touching edges do not count. Dimensions are not automatically normalized: supply meaningful
+ * extents and perform widget coordinate conversion separately.
  */
 export class CRect {
     #m_x: number;

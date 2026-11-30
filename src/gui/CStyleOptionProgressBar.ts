@@ -4,6 +4,14 @@ import type { CProgressBar } from "../widgets/CProgressBar.js";
 
 /**
  * Contains style information used to render a progress bar.
+ *
+ * Provides the progress minimum, maximum and current value with the common drawing context.
+ * initFromProgressBar() reads the current range so the style can compute a bounded fill and progress
+ * presentation.
+ *
+ * This describes determinate progress; the style does not run the task or advance its value. Use
+ * {@link Widgets/CBusyIndicator!CBusyIndicator | CBusyIndicator} when progress is unknown. Keep all progress drawing relative to the supplied
+ * rectangle instead of assuming the widget's dimensions are fixed.
  */
 export class CStyleOptionProgressBar extends CStyleOption {
     /**

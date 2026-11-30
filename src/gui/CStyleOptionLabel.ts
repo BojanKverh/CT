@@ -6,6 +6,14 @@ import type { CLabel } from "../widgets/CLabel.js";
 
 /**
  * Contains style information used to render a label.
+ *
+ * Carries label text, mnemonic position, alignment and an optional pixmap for the standard label renderer.
+ * initFromLabel() uses the label's displayed mnemonic-aware text rather than treating the mnemonic marker
+ * as a literal caption character.
+ *
+ * Use the snapshot for label presentation within the supplied rectangle. Buddy focus, link handling and
+ * wrapping decisions belong to {@link Widgets/CLabel!CLabel | CLabel}; changing alignment or pixmap on the option affects only
+ * that paint operation. Copied options share their pixmap reference.
  */
 export class CStyleOptionLabel extends CStyleOption {
     /**

@@ -10,7 +10,16 @@ import { CAbstractItemModel } from "../models/CAbstractItemModel.js";
 import { CPainter } from "../painting/CPainter.js";
 import { CWidget } from "./CWidget.js";
 
-/** Model-view header supporting section sizes, offsets, sorting indicators and section activation. */
+/**
+ * Model-view header supporting section sizes, offsets, sorting indicators and section activation.
+ *
+ * Shows row/column captions from a model and manages section sizes, scroll offset and an optional sort
+ * marker. Table and tree views expose their managed headers for resizing and presentation customization.
+ *
+ * sectionClicked/sectionResized let the enclosing view react; setSortIndicator() and visibility changes
+ * affect the marker, not the actual model ordering. Use the view's sorting API to request sorting. Header
+ * coordinates account for section offsets, which should remain synchronized with the content viewport.
+ */
 export class CHeaderView extends CWidget {
     /** Default logical width of a horizontal header section. */
     static readonly DefaultSectionWidth = 120;

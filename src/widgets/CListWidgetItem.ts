@@ -1,7 +1,16 @@
 /** @module Widgets/CListWidgetItem */
 import type { CIcon } from "../gui/CIcon.js";
 import { CSignal } from "../core/CSignal.js";
-/** Text and presentation metadata for an entry owned by a CListWidget. */
+/**
+ * Text and presentation metadata for an entry owned by a {@link Widgets/CListWidget!CListWidget | CListWidget}.
+ *
+ * Represents an entry's caption, optional icon and enabled state without creating another visual widget.
+ * Add the item to {@link Widgets/CListWidget!CListWidget | CListWidget} so the list handles geometry, rendering and selection.
+ *
+ * Property setters emit changed so an owning list can refresh presentation. Selection and current-row
+ * state belong to the list, not this object. When removing with takeItem(), the caller receives the same
+ * item for reuse rather than a copy of its text.
+ */
 export class CListWidgetItem
 {
 	#m_text = "";

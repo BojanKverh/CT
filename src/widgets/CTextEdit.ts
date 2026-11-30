@@ -149,9 +149,18 @@ class CTextEditUndoCommand extends CUndoCommand {
 }
 
 /**
- * Multiline rich-text editor with selection, clipboard, formatting and undo history.
- * Programmatic replacement resets history; incremental edits can be undone.
- * Find operations select literal matches without wrapping.
+ * Multiline rich-text editor with selection, clipboard, formatting and undo history. Programmatic
+ * replacement resets history; incremental edits can be undone. Find operations select literal matches
+ * without wrapping.
+ *
+ * Use this editor for multiline text with supported character-level rich formatting, selection, scrolling
+ * and local undo/redo. setPlainText()/setHtml() replace the document and reset history; insertions,
+ * deletion and formatting operations participate in editing history.
+ *
+ * The HTML API handles the toolkit's supported subset rather than a browser document layout engine.
+ * Clipboard operations use plain text, and read-only mode retains selection/copy. Find/replace uses
+ * literal matching without automatic wrapping. Choose {@link Widgets/CPlainTextEdit!CPlainTextEdit | CPlainTextEdit} when formatting must not be
+ * retained or {@link Widgets/CTextBrowser!CTextBrowser | CTextBrowser} for read-only navigation content.
  *
  * @example
  * Create CApplication first. Initialize text before selecting a range and applying character formatting.

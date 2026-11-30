@@ -33,7 +33,17 @@ export enum CEasingCurveType {
     OutBounce
 }
 
-/** Clamps input time to [0, 1]. Elastic output may exceed that interval. */
+/**
+ * Clamps input time to [0, 1]. Elastic output may exceed that interval.
+ *
+ * Maps normalized elapsed progress to the interpolation progress used by a value animation. Choose a
+ * supported curve type, with additional oscillation/damping configuration for elastic behavior, then
+ * assign the curve to the animation.
+ *
+ * Input progress is clamped to zero through one and the endpoints are exact, but elastic output can
+ * overshoot that interval. Custom consumers must decide how overshoot affects bounded properties. Copy
+ * construction retains curve settings; the curve itself has no timer or target object.
+ */
 export class CEasingCurve {
     #type = CEasingCurveType.Linear;
     #oscillations = 2.25;

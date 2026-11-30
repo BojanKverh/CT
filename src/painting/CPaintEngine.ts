@@ -2,9 +2,18 @@
 import { CPixmap } from "./CPixmap.js";
 
 /**
- * Abstract low-level rendering interface used by CPainter.
+ * Abstract low-level rendering interface used by {@link Painting/CPainter!CPainter | CPainter}.
  *
  * Concrete engines translate these operations to a particular drawing backend.
+ *
+ * This is the backend extension interface beneath {@link Painting/CPainter!CPainter | CPainter}: implementations supply drawing
+ * primitives, text measurement, clipping and rendering-state operations. Implement it together with a
+ * {@link Painting/CPaintDevice!CPaintDevice | CPaintDevice} when adding another rendering target.
+ *
+ * Widget and application painting code should normally call {@link Painting/CPainter!CPainter | CPainter}.setBrush()/setPen() and its
+ * drawing methods. Engine-level setFillStyle()/setStrokeStyle() remain backend operations. Preserve
+ * save()/restore() behavior and logical coordinate conventions so a widget's drawing state does not leak
+ * into other controls.
  */
 export abstract class CPaintEngine {
     /** Saves the current rendering state. */

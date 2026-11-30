@@ -1,7 +1,16 @@
 /** @module Core/CUndoCommand */
 /**
- * Reversible operation. push() executes redo() before storing the command.
- * Once pushed, a command belongs to its stack and must not be pushed again.
+ * Reversible operation. push() executes redo() before storing the command. Once pushed, a command belongs
+ * to its stack and must not be pushed again.
+ *
+ * Subclass this class to describe one reversible application change, implementing redo() and undo() and
+ * optionally providing an action label. Pass a new command to {@link Core/CUndoStack!CUndoStack | CUndoStack}.push(); the stack calls
+ * redo() itself, so callers must not apply the change a second time.
+ *
+ * Override id() and mergeWith() to coalesce compatible consecutive changes. A successful merge absorbs the
+ * incoming command's already-applied effect into the retained command. Commands must be synchronous and
+ * must not mutate the stack from their callbacks; their retained state must be sufficient to reverse and
+ * reapply the operation.
  */
 export class CUndoCommand {
     #m_text: string;

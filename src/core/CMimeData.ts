@@ -3,6 +3,14 @@ import { CObject } from "./CObject.js";
 
 /**
  * Container for data represented by MIME type.
+ *
+ * Use this payload container to offer several representations of the same clipboard or drag data.
+ * setText()/text() are conveniences for text/plain; setData()/data() work with binary values under
+ * explicit MIME-type keys.
+ *
+ * Binary data is copied when stored and retrieved, so a caller cannot modify retained bytes through an
+ * exposed buffer. formats() enumerates available representations. The container itself does not access the
+ * system clipboard, serialize application objects or start a drag.
  */
 export class CMimeData extends CObject {
 	#m_data = new Map<string, Uint8Array>();

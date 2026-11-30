@@ -35,7 +35,7 @@ class PatternParser {
     #sequence(): Node {
         const children: Node[] = [];
         while (this.#at < this.#source.length && !"|)".includes(this.#source[this.#at]!)) children.push(this.#repeated());
-        return children.length === 0 ? { type: "empty" } : children.length === 1 ? children[0]! : { type: "sequence", children };
+        return children.length === 0 ? { type: "empty" }: children.length === 1 ? children[0]! : { type: "sequence", children };
     }
     #repeated(): Node {
         const child = this.#atom();
@@ -55,7 +55,7 @@ class PatternParser {
         }
         // Greedy and lazy quantifiers describe the same language.
         if (repeated && this.#source[this.#at] === "?") ++this.#at;
-        return repeated ? { type: "repeat", child, min, max } : child;
+        return repeated ? { type: "repeat", child, min, max }: child;
     }
     #atom(): Node {
         const start = this.#at, char = this.#source[this.#at++]!;
@@ -169,13 +169,21 @@ function closure(program: Program, seeds: Iterable<number>): Set<number> {
 }
 
 /**
- * Full-value JavaScript RegExp validation with exact append-prefix Intermediate.
- * Supports literals, dot, classes, ordinary/noncapturing groups, alternatives,
- * greedy/lazy ?, *, + and {m,n}, and optional outer ^/$ anchors.
- * Uses UTF-16 matching (without u/v). Flags i/s work normally; d/g/m/y do not
- * change full-value matching. Lookarounds, backreferences, boundary assertions,
- * named groups, scoped modifiers and legacy identity/octal escapes are rejected.
- * Compilation is bounded to 4096 states, 64 nested groups and repeat counts 1024.
+ * Full-value JavaScript RegExp validation with exact append-prefix Intermediate. Supports literals, dot,
+ * classes, ordinary/noncapturing groups, alternatives, greedy/lazy ?, *, + and {m,n}, and optional outer
+ * ^/$ anchors. Uses UTF-16 matching (without u/v). Flags i/s work normally; d/g/m/y do not change
+ * full-value matching. Lookarounds, backreferences, boundary assertions, named groups, scoped modifiers
+ * and legacy identity/octal escapes are rejected. Compilation is bounded to 4096 states, 64 nested groups
+ * and repeat counts 1024.
+ *
+ * Use this validator when an editor must match a whole structured string and incomplete input should be
+ * recognized precisely. Acceptable means the complete value matches; Intermediate means appending text can
+ * still complete a match.
+ *
+ * The implementation compiles a bounded supported subset of JavaScript regular expressions rather than
+ * executing every possible RegExp feature. Unsupported patterns are rejected when configured, leaving the
+ * previous validator intact. Check the syntax restrictions above before adapting a general-purpose
+ * JavaScript pattern.
  */
 export class CRegularExpressionValidator extends CValidator {
     #expression: RegExp;

@@ -34,6 +34,14 @@ export enum CMessageBoxIcon {
 
 /**
  * Dialog for displaying short messages with standard response buttons.
+ *
+ * Configure message text, optional informative text/icon and a standard-button set for a short
+ * notification or question. The convenience factories create/show common variants; use
+ * buttonClicked/clickedButton() and dialog signals to process responses.
+ *
+ * Display is asynchronous: opening a canvas dialog does not block JavaScript until the user responds.
+ * Distinguish individual standard buttons when a question has more than a simple accept/reject outcome.
+ * Keep longer workflows in a custom {@link Dialogs/CDialog!CDialog | CDialog} instead of encoding them in message text.
  */
 export class CMessageBox extends CDialog
 {

@@ -1,7 +1,18 @@
 /** @module Events/CKeyEvent */
 import { CEvent, CEventType } from "./CEvent.js";
 
-/** Event describing a keyboard key press or release. */
+/**
+ * Event describing a keyboard key press or release.
+ *
+ * Read key() for the logical browser key value, such as Enter, ArrowLeft or a printable character, and
+ * code() when the physical key position matters. Modifier accessors include AltGraph so text entry can be
+ * distinguished from command shortcuts.
+ *
+ * Widgets receive this event through toolkit dispatch after external DOM controls have been excluded.
+ * Accept keys handled by the control and ignore unrelated ones. Native composition/text updates can use
+ * the application's text-input integration, so a key event is not a complete representation of every text
+ * edit.
+ */
 export class CKeyEvent extends CEvent {
 	#m_key: string;
 	#m_code: string;

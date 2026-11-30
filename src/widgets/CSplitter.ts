@@ -13,7 +13,17 @@ interface CSplitterItem
 	collapsible: boolean | null;
 }
 
-/** Resizable pane container whose handles honor pane bounds and collapse policies.
+/**
+ * Resizable pane container whose handles honor pane bounds and collapse policies.
+ *
+ * Add child panes in order and choose horizontal side-by-side or vertical stacked arrangement. Handles
+ * resize neighboring panes while respecting size bounds and per-pane collapse policy; setSizes() and
+ * setStretchFactor() configure initial/current distribution.
+ *
+ * Mouse dragging and focusable handle keyboard movement share the same legal-position rules. A collapsed
+ * pane retains its contents, unlike removal. Use replaceWidget() to exchange a pane and retain the
+ * returned previous widget. The splitter manages pane geometry rather than accepting another layout to
+ * place those same children.
  *
  * @example
  * Create CApplication first. Add both panes before assigning their initial sizes, and place the returned splitter in the parent layout.

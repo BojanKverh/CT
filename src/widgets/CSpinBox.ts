@@ -11,6 +11,15 @@ import { CIntValidator } from "../util/CIntValidator.js";
 
 /**
  * Integer spin editor with configurable bounds, stepping, text validation and a valueChanged signal.
+ *
+ * Use this composite editor for bounded integer input with both direct typing and increment/decrement
+ * buttons. Configure the range and single-step amount, then connect valueChanged to react to changes in
+ * the numeric value rather than parse display text.
+ *
+ * The embedded lineEdit() exposes text-specific customization, while the spin box owns numeric validation,
+ * clamping and stepping. Programmatic values are normalized through the bounded setter. Choose
+ * {@link Widgets/CDoubleSpinBox!CDoubleSpinBox | CDoubleSpinBox} for fractional values or {@link Widgets/CNumberEdit!CNumberEdit | CNumberEdit} for arithmetic expressions rather
+ * than plain integer entry.
  */
 export class CSpinBox extends CWidget {
     #m_editor = new CLineEdit(this);

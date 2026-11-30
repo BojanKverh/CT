@@ -17,8 +17,18 @@ import type { CPainter } from "../painting/CPainter.js";
 import { CMenu } from "./CMenu.js";
 import { CWidget } from "./CWidget.js";
 
-/** A hierarchy path with clickable ancestors and an overflow menu.
- * Activation requests navigation; it never changes the path automatically.
+/**
+ * A hierarchy path with clickable ancestors and an overflow menu. Activation requests navigation; it never
+ * changes the path automatically.
+ *
+ * Set an ordered breadcrumb path to show the current location and its ancestors. When width is
+ * constrained, hidden segments become available through an overflow menu; keyboard Left/Right navigates
+ * visible choices and Down opens the hidden-step choices.
+ *
+ * activated requests navigation with the path index/text but never changes the retained path
+ * automatically. The application should update its data/view and call setPath() after accepting the
+ * request. Its vertical size policy is Fixed, allowing a layout to allocate extra cell space without
+ * making the breadcrumb strip itself taller.
  *
  * @example
  * With an existing application and parent widget, handle the navigation request explicitly. Updating the path is the application responsibility.
