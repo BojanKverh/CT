@@ -2,9 +2,15 @@
 
 Notable changes to Canvas Toolkit are recorded here. This history was reconstructed from Git; older entries summarize development milestones rather than every commit.
 
-The repository currently declares package version **0.9.0** and has no release tags. The date below records when that version was introduced in the repository, not a verified npm publication date. Changes after that baseline remain under **Unreleased** until included in a published release.
+The current release candidate is **1.0.0-rc.1**. Its date records preparation in this repository, not a verified npm publication date. The older 0.9.0 entry remains a reconstructed repository milestone.
 
 ## Unreleased
+
+No changes recorded yet.
+
+## 1.0.0-rc.1 — 2026-11-30
+
+First release candidate for 1.0. The entries below cover changes since the 0.9.0 repository baseline. Device checks for the on-screen keyboard on iOS and Android and Safari on macOS remain outstanding.
 
 ### Added
 
@@ -74,4 +80,4 @@ This baseline corresponds to commit `d5c91a9`, which changed the package version
 - Nested wheel scrolling passes unused movement to outer scroll areas at boundaries; Shift+wheel supports horizontal scrolling.
 - Dialog button-box response handling.
 
-[Unreleased changes](https://github.com/BojanKverh/CT/compare/d5c91a9..HEAD) · [0.9.0 repository baseline](https://github.com/BojanKverh/CT/commit/d5c91a9)
+[Changes since the 0.9.0 repository baseline](https://github.com/BojanKverh/CT/compare/d5c91a9..HEAD) · [0.9.0 repository baseline](https://github.com/BojanKverh/CT/commit/d5c91a9)

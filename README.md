@@ -2,7 +2,7 @@
 
 Canvas Toolkit is a framework-independent TypeScript UI toolkit that renders widgets directly onto an HTML `<canvas>`. Its object ownership, signals, widgets, layouts and model/view APIs are inspired by Qt. It does not require React, Vue or Angular.
 
-The package is currently version **0.9.0**. Before 1.0, the API is under active development and may change; see the [API stability policy](#api-stability-and-versioning). See the [changelog](CHANGELOG.md) for notable changes and migration notes.
+The current version is **1.0.0-rc.1**, the first release candidate for 1.0. Compatibility changes are still possible during the release-candidate phase; see the [API stability policy](#api-stability-and-versioning). See the [changelog](CHANGELOG.md) for notable changes and migration notes.
 
 ## Getting started
 
@@ -129,7 +129,7 @@ Import runtime classes, enums and public types from `canvas-toolkit-lib`. The en
 
 ## API stability and versioning
 
-The current 0.9.0 release is pre-1.0: breaking API changes are still possible and are recorded in the [changelog](CHANGELOG.md) with migration notes.
+The current 1.0.0-rc.1 candidate is pre-1.0: breaking API changes are still possible and are recorded in the [changelog](CHANGELOG.md) with migration notes.
 
 Starting with 1.0, Canvas Toolkit will follow semantic versioning for the supported public API described above:
 
@@ -138,6 +138,11 @@ Starting with 1.0, Canvas Toolkit will follow semantic versioning for the suppor
 - **Patch versions** fix bugs and correct documentation without intentionally breaking the supported API. A correction that restores documented behavior may still change an application's observed behavior; significant corrections will be noted in the changelog.
 
 These guarantees cover public and protected extension points exposed by the package entry point. Internal helpers, deep imports, generated documentation structure and undocumented implementation details are excluded. Exact pixel output is not a compatibility guarantee; significant layout and interaction changes will be documented.
+
+## Release-candidate limitations
+
+- CT does not currently provide a semantic DOM tree or ARIA mapping for its canvas-rendered controls. Screen readers cannot identify and operate those controls as native HTML controls. Keyboard navigation is supported, but does not provide screen-reader accessibility on its own.
+- On-screen keyboard behavior on iOS and Android, and Safari on macOS, still requires verification on real devices before the stable 1.0 release. Automated WebKit testing does not replace those checks.
 
 ## Documentation
 
