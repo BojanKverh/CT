@@ -1283,7 +1283,7 @@ function showLargeListDemo(parent: CWidget): void {
     const close = new CPushButton(dialog);
     close.setText("Close");
     close.clicked.connect(() => dialog.reject());
-    layout.addWidget(close);
+    layout.addWidget(close, 0, CAlignment.Right);
 
     dialog.setLayout(layout);
     dialog.open();
@@ -1361,7 +1361,7 @@ function showLargeTreeDemo(parent: CWidget): void {
     const close = new CPushButton(dialog);
     close.setText("Close");
     close.clicked.connect(() => dialog.reject());
-    layout.addWidget(close);
+    layout.addWidget(close, 0, CAlignment.Right);
 
     dialog.setLayout(layout);
     dialog.open();
@@ -1420,7 +1420,7 @@ function showWideTableDemo(parent: CWidget): void {
     const close = new CPushButton(dialog);
     close.setText("Close");
     close.clicked.connect(() => dialog.reject());
-    layout.addWidget(close);
+    layout.addWidget(close, 0, CAlignment.Right);
 
     dialog.setLayout(layout);
     dialog.open();
@@ -1502,7 +1502,7 @@ function showLargeTableDemo(parent: CWidget): void {
     const close = new CPushButton(dialog);
     close.setText("Close");
     close.clicked.connect(() => dialog.reject());
-    layout.addWidget(close);
+    layout.addWidget(close, 0, CAlignment.Right);
 
     dialog.setLayout(layout);
     dialog.open();
