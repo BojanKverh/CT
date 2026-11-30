@@ -16,6 +16,7 @@
     ],
     "scripts": {
         "build": "tsc -p tsconfig.build.json",
+        "build:browser": "esbuild src/index.ts --bundle --platform=browser --format=iife --global-name=CT --minify --outfile=dist/browser/canvas-toolkit.js",
         "build:demo": "vite build examples/basic --base ./",
         "typecheck": "tsc -p tsconfig.json --noEmit",
         "test": "vitest run",
@@ -37,6 +38,7 @@
     "license": "MIT",
     "sideEffects": false,
     "devDependencies": {
+        "esbuild": "0.28.2",
         "jsdom": "^30.0.1",
         "typedoc": "^0.28.20",
         "typescript": "^5.9.3",
